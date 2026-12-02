@@ -21,3 +21,8 @@ jeton*.txt
 # local notes
 CLAUDE.md
 *.bak*
+# native Apple application: generated (build-rust.sh, xcodegen)
+client-swift/VpnOverDnsFFI.xcframework/
+client-swift/VPNoverDNS/Generated/
+client-swift/VPNoverDNS.xcodeproj/
+xcuserdata/

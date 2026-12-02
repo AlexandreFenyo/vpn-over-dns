@@ -23,6 +23,8 @@ class SshTerminal {
   /// When the current SSH connection went through the tunnel (anonymous mode: cut by the server after
   /// [AppState.anonymousConnectionSeconds]).
   DateTime? connectedAt;
+  /// The first hop of the last connection went straight to the host (direct mode), not through the DNS tunnel.
+  bool direct = false;
 
   /// Seconds before the server cuts this terminal's connection (anonymous mode, terminal open), else null.
   int? get anonymousSecondsLeft => state == TermState.open ? app.anonymousLeft(connectedAt) : null;
@@ -186,10 +188,12 @@ class SshTerminal {
       // routed network: straight to the host, no DNS tunnel (no anonymous limit)
       _say('Connexion directe à ${h.host}:${h.port} (sans le tunnel DNS)…');
       connectedAt = null;
+      direct = true;
       socket = await SSHSocket.connect(h.host, h.port, timeout: const Duration(seconds: 20));
     } else {
       final f = await app.ephemeralForward(h.host, h.port);
       _ports.add(f.port);
+      direct = false;
       connectedAt = DateTime.now(); // the connection through the tunnel (anonymous limit counted from here)
       socket = await SSHSocket.connect('127.0.0.1', f.port, timeout: const Duration(seconds: 60));
     }

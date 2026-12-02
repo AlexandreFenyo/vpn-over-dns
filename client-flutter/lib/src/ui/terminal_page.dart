@@ -332,9 +332,9 @@ class TerminalPage extends StatelessWidget {
   List<(String, Color)> _status(SshTerminal t) {
     final left = t.anonymousSecondsLeft;
     return switch (t.state) {
-      TermState.connecting => [('connexion par le tunnel DNS…', C.muted)],
+      TermState.connecting => [(app.settings.direct ? 'connexion directe…' : 'connexion par le tunnel DNS…', C.muted)],
       TermState.open => [
-          ('via le tunnel DNS${t.host.fingerprint != null ? ' · empreinte vérifiée' : ''}', C.muted),
+          ('${t.direct ? 'SSH direct, sans DNS' : 'via le tunnel DNS'}${t.host.fingerprint != null ? ' · empreinte vérifiée' : ''}', C.muted),
           if (t.persistent) ('session persistante « ${t.sessionLabel} »', C.muted),
           if (left != null) ('connexion anonyme coupée dans ${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}', left <= 20 ? C.accent : C.warnText),
         ],
@@ -513,7 +513,7 @@ class TerminalPage extends StatelessWidget {
           const SizedBox(height: 14),
           const Text('Aucune session SSH ouverte', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
-          const Text('Choisissez un hôte : la connexion passe par le tunnel DNS.', style: TextStyle(color: C.muted)),
+          Text(app.settings.direct ? 'Choisissez un hôte : connexion SSH directe, sans le tunnel DNS.' : 'Choisissez un hôte : la connexion passe par le tunnel DNS.', style: const TextStyle(color: C.muted)),
           const SizedBox(height: 18),
           Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
             for (final h in app.store.hosts)
