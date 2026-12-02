@@ -1,0 +1,5 @@
+# VPN-over-DNS: monthly traffic quota of the v3 accounts, the traffic used is set back to 0 on the 1st of each
+# month at 00:05 (server time, UTC). Installed as /etc/cron.d/vpnoverdns-quota.
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+5 0 1 * * root /opt/vpnoverdns/manage.sh v3resetusage >> /var/log/vpnoverdns-quota.log 2>&1

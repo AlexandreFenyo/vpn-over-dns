@@ -1,0 +1,16 @@
+[package]
+name = "vpnoverdns_bridge"
+version = "3.0.0"
+edition = "2021"
+description = "Bridge between the Flutter application and the VPN-over-DNS core (flutter_rust_bridge)"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+vpnoverdns-core = { path = "../../client-rust/core" }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

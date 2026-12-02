@@ -1,0 +1,22 @@
+PODS:
+  - FlutterMacOS (1.0.0)
+  - vpnoverdns_bridge (0.0.1):
+    - FlutterMacOS
+
+DEPENDENCIES:
+  - FlutterMacOS (from `Flutter/ephemeral`)
+  - vpnoverdns_bridge (from `Flutter/ephemeral/.symlinks/plugins/vpnoverdns_bridge/macos`)
+
+EXTERNAL SOURCES:
+  FlutterMacOS:
+    :path: Flutter/ephemeral
+  vpnoverdns_bridge:
+    :path: Flutter/ephemeral/.symlinks/plugins/vpnoverdns_bridge/macos
+
+SPEC CHECKSUMS:
+  FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
+  vpnoverdns_bridge: 171fa6414431244f0377b7d8daaffba434d9d054
+
+PODFILE CHECKSUM: 1e95c36afbfd1cb6423ceca4de7a8e1b256fb6ac
+
+COCOAPODS: 1.17.0

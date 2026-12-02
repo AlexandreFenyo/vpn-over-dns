@@ -1,0 +1,5 @@
+# Let's Encrypt for www.vpnoverdns.com (installed as /etc/cron.d/vpnoverdns-certbot).
+# Replaces the certbot.timer systemd unit shipped by the Ubuntu package (disabled).
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+17 3,15 * * * root /usr/local/sbin/vpnoverdns-certbot.sh >> /var/log/vpnoverdns-certbot.log 2>&1

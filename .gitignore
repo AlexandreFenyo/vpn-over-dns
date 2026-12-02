@@ -1,0 +1,23 @@
+# build outputs
+target/
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+# macOS
+.DS_Store
+._*
+# secrets and server-only files (never in the repository)
+.env
+secrets/
+web/tls/
+mail/dkim/
+zone/
+*.pem
+*token*.txt
+jeton*.txt
+# local notes
+CLAUDE.md
+*.bak*

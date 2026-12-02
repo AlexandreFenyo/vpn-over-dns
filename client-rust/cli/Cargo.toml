@@ -1,0 +1,17 @@
+[package]
+name = "vpnoverdns"
+description = "VPN-over-DNS command line client (protocol v3): TCP port forwarding through DNS queries"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "vpnoverdns"
+path = "src/main.rs"
+
+[dependencies]
+vpnoverdns-core = { path = "../core" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "process", "sync", "time", "net"] }
+clap = { version = "4", features = ["derive"] }
+shell-words = "1"

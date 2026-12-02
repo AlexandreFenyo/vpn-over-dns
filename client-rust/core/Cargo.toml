@@ -1,0 +1,17 @@
+[package]
+name = "vpnoverdns-core"
+description = "VPN-over-DNS protocol v3 client core: TCP port forwarding through DNS queries"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "vpnoverdns_core"
+
+[dependencies]
+tokio = { version = "1", features = ["net", "rt", "rt-multi-thread", "sync", "time", "macros", "io-util"] }
+hmac = "0.12"
+sha2 = "0.10"
+base64 = "0.22"
+rand = "0.8"

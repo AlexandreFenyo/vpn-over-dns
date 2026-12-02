@@ -1,0 +1,127 @@
+name: vpnoverdns
+
+# PUBLIC_IP and PUBLIC_IP6 are read from the .env file next to this file.
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vpnoverdns
+      POSTGRES_USER: vpnoverdns
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=20", "-c", "work_mem=2MB"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vpnoverdns -d vpnoverdns"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+    mem_limit: 256m
+
+  server:
+    build: ./server
+    image: vpnoverdns/server:2.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DNS_ZONE: vpnoverdns.com
+      TUNNEL_DOMAIN: tun.vpnoverdns.com
+      ZONE_FILE: /etc/vpnoverdns/vpnoverdns.com.zone
+      DB_URL: jdbc:postgresql://db:5432/vpnoverdns
+      DB_USER: vpnoverdns
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      # destination ports users may tunnel to (comma separated)
+      ALLOWED_PORTS: "22"
+      ANONYMOUS_ENABLED: "false"
+      # secondary name servers (ovh.fenyo.net, BIND slave): allowed to AXFR, notified at startup
+      SECONDARIES: "51.75.31.39"
+      # account web service (reverse-proxied by web) and target of the "vpnoverdns.pl -i" CONNECT proxy
+      WEB_PORT: "8080"
+      WEB_BACKEND: "web:443"
+      # dual stack: IPv4 and IPv6 queries on the same sockets
+      DNS_BIND: "::"
+      # protocol v3: anonymous sessions (port 22, 2 minutes) and IPv6 destinations
+      V3_ANONYMOUS: "true"
+      V3_ANONYMOUS_SECONDS: "120"            # each connection of an anonymous session
+      V3_ANONYMOUS_SESSION_SECONDS: "900"    # the anonymous session itself
+      V3_IPV6: "true"
+      # the server's own addresses, never reachable through a tunnel (with private networks, loopback...)
+      SELF_ADDRESSES: "${PUBLIC_IP}/32,${PUBLIC_IP6}/64"
+      LOG_LEVEL: INFO
+    secrets: [db_password]
+    volumes:
+      - ./zone:/etc/vpnoverdns:ro
+    ports:
+      - "${PUBLIC_IP}:53:53/udp"
+      - "${PUBLIC_IP}:53:53/tcp"
+      - "[${PUBLIC_IP6}]:53:53/udp"
+      - "[${PUBLIC_IP6}]:53:53/tcp"
+    networks: [backend, egress]
+    mem_limit: 320m
+
+  # Web site www.vpnoverdns.com. Pages are edited and generated (make.sh) on the host in /root/www/vpnoverdns.
+  web:
+    build: ./web
+    image: vpnoverdns/web:1
+    restart: unless-stopped
+    volumes:
+      - /root/www/vpnoverdns:/usr/local/apache2/htdocs:ro
+      # certificate and key, refreshed by the certbot deploy hook (/usr/local/sbin/vpnoverdns-certdeploy.sh)
+      - ./web/tls:/usr/local/apache2/conf/tls:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    networks: [egress]
+    mem_limit: 128m
+
+  # Send-only SMTP relay (Postfix + DKIM), reachable only from the Docker networks: smtp://mail:25.
+  mail:
+    build: ./mail
+    image: vpnoverdns/mail:1
+    restart: unless-stopped
+    environment:
+      MAIL_DOMAIN: vpnoverdns.com
+      DKIM_SELECTOR: s2026
+    volumes:
+      # DKIM private key (generated at first start); the public key is in mail/dkim/s2026.txt
+      - ./mail/dkim:/etc/opendkim/keys
+      - mailqueue:/var/spool/postfix
+    networks: [backend, egress]
+    mem_limit: 96m
+
+  # Test client, started on demand: docker compose run --rm client ...
+  client:
+    build: ./client-perl
+    image: vpnoverdns/client-perl:1
+    profiles: [test]
+    environment:
+      # Net::DNS sends the tunnel queries straight to our server, no delegation needed.
+      RES_NAMESERVERS: ${PUBLIC_IP}
+    networks: [egress]
+
+networks:
+  backend:
+    internal: true
+  # IPv6 enabled: published IPv6 ports are DNATed straight to the containers (real client address seen) and
+  # v3 streams can reach IPv6 destinations (outgoing traffic masqueraded behind the host's address).
+  egress:
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 172.19.0.0/16
+        - subnet: fd76:706e:6f76:6473::/64
+
+volumes:
+  pgdata:
+  mailqueue:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
