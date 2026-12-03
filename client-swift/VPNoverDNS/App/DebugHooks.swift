@@ -16,6 +16,7 @@ enum DebugHooks {
         if let tab = env["VOD_TAB"] { app.tab = tab }
         if env["VOD_CONNECT"] == "1" { app.connectNow() }
         if let spec = env["VOD_TEST_HOST"] {
+            // (VOD_ZOOM is applied once the terminal is open, before VOD_TYPE)
             let p = spec.split(separator: ",").map(String.init)
             var h = HostDef(name: "test")
             let ua = p[0].split(separator: "@").map(String.init)
@@ -33,6 +34,8 @@ enum DebugHooks {
                         try? await Task.sleep(for: .milliseconds(500))
                         if app.terminals.last?.state == .open { break }
                     }
+                    // VOD_ZOOM=1.5: the terminal's font scale (pinch), before typing
+                    if let z = Double(env["VOD_ZOOM"] ?? "") { app.terminals.last?.setZoom(z) }
                     try? await Task.sleep(for: .seconds(wait))
                     app.terminals.last?.debugType(text.replacingOccurrences(of: "\\n", with: "\n"))
                 }

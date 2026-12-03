@@ -68,6 +68,10 @@ struct TerminalPage: View {
                     .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(C.border))
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .animation(.smooth(duration: 0.35), value: cur.state)
+                    #if os(iOS)
+                    .overlay(alignment: .topTrailing) { zoomButton(cur) }
+                    .animation(.snappy, value: cur.zoom != 1)
+                    #endif
                 }
                 .padding(12)
             } else {
@@ -88,6 +92,31 @@ struct TerminalPage: View {
                         + "(mot de passe ou passphrase demandés s’ils ne sont pas enregistrés). Si elle échoue, "
                         + "l’onglet est fermé quand même et la session peut rester sur le serveur."))
             }
+        }
+    }
+
+    /// Shown when the terminal is pinched away from 100 %: its scale, and a tap goes back to 100 %.
+    @ViewBuilder
+    private func zoomButton(_ cur: SshTerminal) -> some View {
+        if cur.zoom != 1 {
+            Button { withAnimation(.smooth) { cur.setZoom(1) } } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "arrow.uturn.backward").font(.system(size: 11, weight: .semibold))
+                    Text("\(cur.zoomPercent) %").font(.mono(12.5, .semibold))
+                        .contentTransition(.numericText(value: cur.zoom))
+                        .animation(.snappy, value: cur.zoomPercent)
+                }
+                .foregroundStyle(C.text)
+                .padding(.horizontal, 10)
+                .frame(height: 28)
+                .background(.ultraThinMaterial, in: Capsule())
+                .overlay(Capsule().strokeBorder(C.border2))
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .padding(8)
+            .transition(.scale(scale: 0.6, anchor: .topTrailing).combined(with: .opacity))
+            .accessibilityLabel("Texte à \(cur.zoomPercent) %, revenir à 100 %")
         }
     }
 

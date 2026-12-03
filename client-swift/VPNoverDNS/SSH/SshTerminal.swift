@@ -80,6 +80,14 @@ final class SshTerminal: Identifiable {
     @ObservationIgnored private var why: String?
     @ObservationIgnored private var cols = 80
     @ObservationIgnored private var rows = 24
+    /// iOS: font scale of this terminal, changed by pinching (1: the host's font size). The width in characters
+    /// follows it; the keyboard only changes the height.
+    var zoom: Double = 1
+    @ObservationIgnored private var appliedFontSize = 0.0
+    @ObservationIgnored private var resizeTask: Task<Void, Never>?
+    #if os(iOS)
+    @ObservationIgnored private var pinch: PinchZoom?
+    #endif
 
     private static let retryDelays = [2, 5, 10, 20, 30, 30, 60, 60]
 
@@ -90,6 +98,9 @@ final class SshTerminal: Identifiable {
         view = TerminalView(frame: CGRect(x: 0, y: 0, width: 640, height: 400))
         view.terminalDelegate = self
         applyAppearance()
+        #if os(iOS)
+        pinch = PinchZoom(self)
+        #endif
         if detached {
             state = .detached
             // the screen it had when the application last saw it, written once the view has its real size
@@ -112,16 +123,38 @@ final class SshTerminal: Identifiable {
     func applyAppearance() {
         let light = host.theme == "light"
         #if os(macOS)
-        view.font = NSFont.monospacedSystemFont(ofSize: host.fontSize, weight: .regular)
+        if appliedFontSize != host.fontSize {
+            appliedFontSize = host.fontSize
+            view.font = NSFont.monospacedSystemFont(ofSize: host.fontSize, weight: .regular)
+        }
         view.nativeBackgroundColor = light ? NSColor(white: 0.98, alpha: 1) : NSColor(red: 0.027, green: 0.035, blue: 0.051, alpha: 1)
         view.nativeForegroundColor = light ? NSColor(red: 0.12, green: 0.14, blue: 0.19, alpha: 1) : NSColor(red: 0.90, green: 0.92, blue: 0.95, alpha: 1)
         view.optionAsMetaKey = false // Option + key types the layout's character ({ [ | ~ on AZERTY), as in Terminal
         #else
-        view.font = UIFont.monospacedSystemFont(ofSize: host.fontSize, weight: .regular)
+        let size = Self.zoomedSize(host.fontSize, zoom)
+        if appliedFontSize != size {
+            appliedFontSize = size
+            view.font = UIFont.monospacedSystemFont(ofSize: size, weight: .regular)
+        }
         view.nativeBackgroundColor = light ? UIColor(white: 0.98, alpha: 1) : UIColor(red: 0.027, green: 0.035, blue: 0.051, alpha: 1)
         view.nativeForegroundColor = light ? UIColor(red: 0.12, green: 0.14, blue: 0.19, alpha: 1) : UIColor(red: 0.90, green: 0.92, blue: 0.95, alpha: 1)
         #endif
     }
+
+    /// Font size for a zoom: 6 to 40 points, by half points (fewer relayouts while pinching).
+    static func zoomedSize(_ base: Double, _ zoom: Double) -> Double {
+        (min(40, max(6, base * zoom)) * 2).rounded() / 2
+    }
+
+    func setZoom(_ z: Double) {
+        let size = Self.zoomedSize(host.fontSize, z)
+        let nz = abs(size - host.fontSize) < 0.01 ? 1 : size / host.fontSize
+        guard nz != zoom else { return }
+        zoom = nz
+        applyAppearance()
+    }
+
+    var zoomPercent: Int { Int((zoom * 100).rounded()) }
 
     // MARK: - writing to the terminal
 
@@ -472,7 +505,13 @@ extension SshTerminal: @preconcurrency TerminalViewDelegate {
     func sizeChanged(source: TerminalView, newCols: Int, newRows: Int) {
         cols = newCols
         rows = newRows
-        shell?.resize(cols: UInt32(newCols), rows: UInt32(newRows))
+        // a pinch changes the size many times a second: the server gets the last one
+        resizeTask?.cancel()
+        resizeTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(120))
+            guard let self, !Task.isCancelled else { return }
+            self.shell?.resize(cols: UInt32(self.cols), rows: UInt32(self.rows))
+        }
         if let s = savedScreen, state == .detached {
             savedScreen = nil
             feed(Data(Self.fitSnapshot(s, height: newRows).utf8))
@@ -506,3 +545,31 @@ extension SshTerminal: @preconcurrency TerminalViewDelegate {
 
     func rangeChanged(source: TerminalView, startY: Int, endY: Int) {}
 }
+
+#if os(iOS)
+/// Pinching the terminal changes its font size, so its number of columns and rows.
+@MainActor
+private final class PinchZoom: NSObject, UIGestureRecognizerDelegate {
+    weak var term: SshTerminal?
+    private var start = 1.0
+
+    init(_ t: SshTerminal) {
+        term = t
+        super.init()
+        let g = UIPinchGestureRecognizer(target: self, action: #selector(pinched(_:)))
+        g.delegate = self
+        t.view.addGestureRecognizer(g)
+    }
+
+    @objc private func pinched(_ g: UIPinchGestureRecognizer) {
+        guard let t = term else { return }
+        switch g.state {
+        case .began: start = t.zoom
+        case .changed, .ended: t.setZoom(start * Double(g.scale))
+        default: break
+        }
+    }
+
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
+}
+#endif
