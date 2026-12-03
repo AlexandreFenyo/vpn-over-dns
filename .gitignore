@@ -26,3 +26,5 @@ client-swift/VpnOverDnsFFI.xcframework/
 client-swift/VPNoverDNS/Generated/
 client-swift/VPNoverDNS.xcodeproj/
 xcuserdata/
+client-swift/build-device/
+client-swift/build/

@@ -377,6 +377,7 @@ struct HostForm: View {
                 ForEach(app.store.hosts.filter { $0.id != h.id }) { o in Text(o.title).tag(String?.some(o.id)) }
             }
             .labelsHidden()
+            .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -393,6 +394,7 @@ struct HostForm: View {
                 }
             }
             .labelsHidden()
+            .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -498,7 +500,7 @@ struct HostForm: View {
         }
     }
 
-    private static let persistLabels = [("off", "Non"), ("auto", "Auto (tmux, sinon screen, sinon zellij)"), ("tmux", "tmux"),
+    private static let persistLabels = [("off", "Non"), ("auto", "Auto (tmux, screen ou zellij)"), ("tmux", "tmux"),
                                         ("screen", "screen"), ("zellij", "zellij")]
 
     private var persistence: some View {
@@ -528,6 +530,7 @@ struct HostForm: View {
                 ForEach(Self.persistLabels, id: \.0) { Text($0.1).tag($0.0) }
             }
             .labelsHidden()
+            .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
