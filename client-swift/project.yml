@@ -54,7 +54,9 @@ targets:
       base:
         PRODUCT_NAME: VPN-over-DNS
         PRODUCT_MODULE_NAME: VpnOverDNS
-        PRODUCT_BUNDLE_IDENTIFIER: com.vpnoverdns.native
+        # iPhone/iPad: the App Store Connect record (app 6842443793); the Mac app (not on the Mac App Store) keeps its own id
+        PRODUCT_BUNDLE_IDENTIFIER: net.fenyo.apple.vpnoverdns
+        PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]: com.vpnoverdns.native
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic

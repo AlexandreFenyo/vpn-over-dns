@@ -23,5 +23,5 @@ xcodebuild -project VPNoverDNS.xcodeproj -scheme VPNoverDNS -configuration Relea
 APP=build-device/Build/Products/Release-iphoneos/VPN-over-DNS.app
 [ -d "$APP" ] || { echo "build failed (see xcodebuild output)"; exit 1; }
 xcrun devicectl device install app --device "$UDID" "$APP"
-xcrun devicectl device process launch --device "$UDID" com.vpnoverdns.native || \
+xcrun devicectl device process launch --device "$UDID" net.fenyo.apple.vpnoverdns || \
   echo "installed; first launch: Settings > General > VPN & Device Management > trust the developer, and enable Developer Mode"
