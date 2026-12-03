@@ -341,7 +341,7 @@ figure.gauge figcaption { font: 11px/15px Arial, Helvetica, sans-serif; color: #
 
 /* ------------------------------------------------ account (top right) and portal pages */
 #account {
-  position: absolute; top: 8px; right: 12px; z-index: 3;
+  position: absolute; top: 46px; right: 30px; z-index: 1;   /* in the sky, under the menu bar */
   display: flex; gap: 6px; font: bold 12px/16px Arial, Helvetica, sans-serif;
 }
 #account a {
@@ -355,8 +355,9 @@ figure.gauge figcaption { font: 11px/15px Arial, Helvetica, sans-serif; color: #
   border: 1px solid #5F860B; border-radius: 3px; padding: 6px 14px; text-decoration: none; cursor: pointer; margin: 2px 0;
 }
 .portal .btn:hover { background: #D76E08; border-color: #D76E08; color: #fff; }
-.portal .btn.secondary { background: #fff; color: #5F860B; }
-.portal .btn.secondary:hover { background: #F4F4E8; color: #D76E08; border-color: #D76E08; }
+.portal .btn { box-shadow: none; }
+.portal .btn.secondary { background: #fff; color: #5F860B !important; }   /* .btn forces white text */
+.portal .btn.secondary:hover { background: #F4F4E8; color: #D76E08 !important; border-color: #D76E08; }
 .portal .btn.danger { background: #B3261E; border-color: #B3261E; }
 .portal .btn.small { font-size: 11.5px; line-height: 14px; padding: 3px 8px; }
 .portal form.inline { display: inline; }
@@ -368,6 +369,9 @@ figure.gauge figcaption { font: 11px/15px Arial, Helvetica, sans-serif; color: #
 .portal tr.revoked td { color: #A0A094; }
 .portal .scroll { overflow-x: auto; }
 .portal table.dl td { font-size: 12px; }
-@media (max-width: 640px) {
-  #account { position: static; justify-content: flex-end; padding: 6px 8px 0; background: #287ea0; }
+@media (max-width: 720px) {
+  /* next to "Menu", in the menu bar (which only shows its toggle) */
+  #account { top: 9px; right: 12px; z-index: 3; }
+  #account a { padding: 2px 8px; border-color: #7d9e3e; color: #344A04; background: rgba(255,255,255,.35); }
+  #nav.open ~ #account, #header:has(#nav.open) #account { display: none; }
 }
