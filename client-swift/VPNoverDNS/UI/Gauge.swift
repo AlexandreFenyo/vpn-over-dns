@@ -31,7 +31,7 @@ struct SpeedGauge: View {
                     .animation(.snappy, value: fmtRate(down))
                     .padding(.horizontal, 6)
                     .background(Color(hex: 0x151A26).opacity(0.92), in: RoundedRectangle(cornerRadius: 8))
-                Text("KBIT/S · RÉCEPTION").font(.system(size: 12)).tracking(1.5).foregroundStyle(C.muted)
+                Text("KBIT/S · RÉCEPTION").font(.system(size: 12)).tracking(latinScript ? 1.5 : 0).foregroundStyle(C.muted)
             }
             .offset(y: 86)
         }

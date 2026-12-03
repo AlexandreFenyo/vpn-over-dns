@@ -38,9 +38,18 @@ extension Color {
     }
 }
 
+/// The language in use is written in Latin, Greek or Cyrillic letters. Otherwise (Arabic, Hebrew, Indic, Thai, CJK...)
+/// monospaced fonts (SF Mono has none of these letters) and letter spacing (tracking) space the words out.
+let latinScript: Bool = {
+    let lang = (Bundle.main.preferredLocalizations.first ?? "en").split(separator: "-").first.map(String.init) ?? "en"
+    return ["ca", "cs", "da", "de", "el", "en", "es", "fi", "fr", "hr", "hu", "id", "it", "ms", "nb", "nl", "pl", "pt",
+            "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi"].contains(lang)
+}()
+
 extension Font {
+    /// Monospaced text (numbers, addresses, keys); the system font with fixed-width digits in the other scripts.
     static func mono(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
-        .system(size: size, weight: weight, design: .monospaced)
+        latinScript ? .system(size: size, weight: weight, design: .monospaced) : .system(size: size, weight: weight).monospacedDigit()
     }
 }
 

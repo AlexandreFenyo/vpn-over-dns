@@ -160,7 +160,7 @@ struct LeftPanel: View {
     private func tile(_ id: String, _ label: LocalizedStringKey, _ value: String) -> some View {
         let t = VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 4) {
-                Text(label).textCase(.uppercase).font(.system(size: 10.5)).tracking(0.8).foregroundStyle(C.muted)
+                Text(label).textCase(.uppercase).font(.system(size: 10.5)).tracking(latinScript ? 0.8 : 0).foregroundStyle(C.muted)
                 if id == "encoding" { Image(systemName: "info.circle").font(.system(size: 10)).foregroundStyle(C.dim) }
             }
             .lineLimit(1).minimumScaleFactor(0.7)

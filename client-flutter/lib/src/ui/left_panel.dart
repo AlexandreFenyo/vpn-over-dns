@@ -187,7 +187,7 @@ class LeftPanel extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text(label.toUpperCase(), maxLines: 1, style: const TextStyle(fontSize: 10.5, color: C.muted, letterSpacing: 0.8)),
+                  Text(label.toUpperCase(), maxLines: 1, style: TextStyle(fontSize: 10.5, color: C.muted, letterSpacing: latinScript ? 0.8 : 0)),
                   if (isEncoding) ...[const SizedBox(width: 4), const Icon(Icons.info_outline, size: 12, color: C.dim)],
                 ]),
               ),

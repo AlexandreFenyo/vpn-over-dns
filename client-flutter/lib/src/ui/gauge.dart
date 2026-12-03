@@ -45,7 +45,7 @@ class SpeedGauge extends StatelessWidget {
                               ..color = _dial)),
                     Text(fmtRate(down), style: mono(size: 40, color: C.bright, weight: FontWeight.w700)),
                   ]),
-                  Text(tr.gaugeUnit, style: const TextStyle(fontSize: 12, color: C.muted, letterSpacing: 1.5)),
+                  Text(tr.gaugeUnit, style: TextStyle(fontSize: 12, color: C.muted, letterSpacing: latinScript ? 1.5 : 0)),
                 ]),
               ),
             ),

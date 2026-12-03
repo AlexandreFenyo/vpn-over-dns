@@ -45,7 +45,7 @@ class _EncodingCard extends StatelessWidget {
     final name = parts.first;
     final size = parts.length > 1 ? parts[1] : '';
     const small = TextStyle(fontSize: 12, color: C.text2, height: 1.4);
-    TextStyle head() => const TextStyle(fontSize: 10.5, color: C.muted, letterSpacing: 0.6);
+    TextStyle head() => TextStyle(fontSize: 10.5, color: C.muted, letterSpacing: latinScript ? 0.6 : 0);
     return Container(
       width: 430,
       padding: const EdgeInsets.all(16),

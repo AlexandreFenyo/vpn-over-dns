@@ -45,10 +45,10 @@ struct EncodingCard: View {
             Text("Les données qui descendent du serveur voyagent dans les réponses DNS. L’encodage dit sous quelle forme. À chaque connexion, l’application essaie du plus efficace au plus tolérant et garde le premier que votre résolveur laisse passer intact.").font(.system(size: 12)).foregroundStyle(C.text2)
             Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 6) {
                 GridRow {
-                    Text("Encodage").textCase(.uppercase).font(.system(size: 10.5)).tracking(0.6).foregroundStyle(C.muted)
-                    Text("Type").textCase(.uppercase).font(.system(size: 10.5)).tracking(0.6).foregroundStyle(C.muted)
-                    Text(verbatim: "1232").font(.system(size: 10.5)).tracking(0.6).foregroundStyle(C.muted)
-                    Text(verbatim: "512").font(.system(size: 10.5)).tracking(0.6).foregroundStyle(C.muted)
+                    Text("Encodage").textCase(.uppercase).font(.system(size: 10.5)).tracking(latinScript ? 0.6 : 0).foregroundStyle(C.muted)
+                    Text("Type").textCase(.uppercase).font(.system(size: 10.5)).tracking(latinScript ? 0.6 : 0).foregroundStyle(C.muted)
+                    Text(verbatim: "1232").font(.system(size: 10.5)).tracking(latinScript ? 0.6 : 0).foregroundStyle(C.muted)
+                    Text(verbatim: "512").font(.system(size: 10.5)).tracking(latinScript ? 0.6 : 0).foregroundStyle(C.muted)
                 }
                 ForEach(Self.rows, id: \.0) { n, type, big, little, _ in
                     GridRow {

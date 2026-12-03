@@ -37,8 +37,19 @@ class C {
 const monoFamily = 'Menlo';
 const monoFallback = ['JetBrains Mono', 'SF Mono', 'Consolas', 'DejaVu Sans Mono', 'monospace'];
 
+// Languages written in Latin, Greek or Cyrillic letters, the only ones of the monospaced fonts
+const _latinLanguages = {'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'fi', 'fr', 'hr', 'hu', 'id', 'it', 'ms', 'nb', 'nl', 'pl',
+  'pt', 'ro', 'ru', 'sk', 'sl', 'sv', 'tr', 'uk', 'vi'};
+
+/// The language in use is written in Latin, Greek or Cyrillic letters. Otherwise (Arabic, Hebrew, Indic, Thai, CJK...)
+/// monospaced fonts and letter spacing space the words out.
+bool get latinScript => _latinLanguages.contains(tr.localeName.split('_').first);
+
+/// Monospaced text (numbers, addresses, keys); the system font with fixed-width digits in the other scripts.
 TextStyle mono({double size = 13, Color color = C.text, FontWeight weight = FontWeight.w400}) =>
-    TextStyle(fontFamily: monoFamily, fontFamilyFallback: monoFallback, fontSize: size, color: color, fontWeight: weight);
+    latinScript
+        ? TextStyle(fontFamily: monoFamily, fontFamilyFallback: monoFallback, fontSize: size, color: color, fontWeight: weight)
+        : TextStyle(fontSize: size, color: color, fontWeight: weight, fontFeatures: const [FontFeature.tabularFigures()]);
 
 ThemeData appTheme() {
   final base = ThemeData(brightness: Brightness.dark, useMaterial3: true);
