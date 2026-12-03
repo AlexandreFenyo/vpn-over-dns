@@ -190,7 +190,7 @@ final class AppState {
         ticker = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }
-        if settings.onboarded { requestNotifications() }
+        if settings.onboarded && settings.notifications { requestNotifications() }
         await startService()
     }
 

@@ -7,6 +7,7 @@ import SwiftUI
 ///   VOD_TYPE=text                      typed in that terminal once open ("\n" for Enter), VOD_TYPE_WAIT seconds after (default 3)
 ///   VOD_SHOTS=dir                      macOS: PNG of the window every VOD_SHOT_EVERY seconds (default 4), VOD_SHOT_COUNT times (6)
 ///   VOD_TAB=hosts|tunnels|settings|log selects a tab at launch
+///   VOD_TAB_AFTER=tab                  that tab a few seconds after VOD_TYPE (VOD_TAB_AFTER_WAIT, default 6)
 ///   VOD_TOKEN=vod3_...                 saves this token and leaves the anonymous mode (empty: removes the token)
 @MainActor
 enum DebugHooks {
@@ -43,6 +44,11 @@ enum DebugHooks {
                     if let z = Double(env["VOD_ZOOM"] ?? "") { app.terminals.last?.setZoom(z) }
                     try? await Task.sleep(for: .seconds(wait))
                     app.terminals.last?.debugType(text.replacingOccurrences(of: "\\n", with: "\n"))
+                }
+                // VOD_TAB_AFTER=dashboard: that tab, VOD_TAB_AFTER_WAIT seconds (default 6) after typing (screenshots with live traffic)
+                if let tab = env["VOD_TAB_AFTER"] {
+                    try? await Task.sleep(for: .seconds(Double(env["VOD_TAB_AFTER_WAIT"] ?? "") ?? 6))
+                    app.tab = tab
                 }
                 // VOD_DUMP=file: the terminal's text and the log, a few seconds later
                 if let dump = env["VOD_DUMP"] {

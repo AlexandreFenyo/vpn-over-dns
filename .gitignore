@@ -29,3 +29,5 @@ xcuserdata/
 client-swift/build-device/
 client-swift/build/
 site/out/
+client-swift/build-appstore/
+client-swift/appstore/screenshots/
