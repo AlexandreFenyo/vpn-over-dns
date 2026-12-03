@@ -19,7 +19,7 @@
         <version.standard.taglibs>1.1.2</version.standard.taglibs>
         <version.commons.logging>1.2</version.commons.logging>
         <version.commons.dbcp>1.4</version.commons.dbcp>
-        <version.commons.lang>3.1</version.commons.lang>
+        <version.commons.lang>3.18.0</version.commons.lang>
 
         <!-- JBoss AS plugin for deployment -->
         <version.jboss.as.maven.plugin>7.0.2.Final</version.jboss.as.maven.plugin>
@@ -67,7 +67,7 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-framework-bom</artifactId>
-            <version>4.2.2.RELEASE</version>
+            <version>4.3.30.RELEASE</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>

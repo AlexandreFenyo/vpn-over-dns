@@ -159,12 +159,12 @@
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-core</artifactId>
-			<version>5.0.2.Final</version>
+			<version>5.3.20.Final</version>
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-entitymanager</artifactId>
-			<version>5.0.2.Final</version>
+			<version>5.3.20.Final</version>
 		</dependency>
 
 <!-- 		
@@ -226,20 +226,20 @@
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
-			<version>2.3</version>
+			<version>2.14.0</version>
         </dependency>
 
         <!-- oauth for Google: http://code.google.com/p/google-oauth-java-client/wiki/Setup#Maven -->
         <dependency>
 			<groupId>com.google.oauth-client</groupId>
 			<artifactId>google-oauth-client</artifactId>
-			<version>1.10.1-beta</version>
+			<version>1.31.0</version>
 		</dependency>
 
         <dependency>
             <groupId>com.google.oauth-client</groupId>
             <artifactId>google-oauth-client-servlet</artifactId>
-            <version>1.10.1-beta</version>
+            <version>1.31.0</version>
         </dependency>
 
         </dependencies>
