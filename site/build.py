@@ -119,7 +119,6 @@ Explore the source tree on <a href="https://github.com/AlexandreFenyo/vpn-over-d
 <div class="form">
 <p><a href="/doc.html#anonymous">Anonymous access</a> needs no account: SSH (port 22) only, each connection lasts 2 minutes.</p>
 <p>An account gives you tokens: no time limit, a monthly quota. <a href="/account/">Sign in with Google</a> to create one.</p>
-<p>2012-2016 accounts: <a href="/mail4hotspot/app/getuuid">get the uuid of your legacy account</a>.</p>
 </div>
 </div>
 </div>

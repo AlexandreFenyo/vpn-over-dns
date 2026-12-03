@@ -65,7 +65,7 @@ public final class Main {
         log.info("VPN-over-DNS server 2.0 starting: allowed ports " + config.allowedPorts()
                 + ", anonymous " + (config.anonymousEnabled() ? "enabled" : "disabled"));
         server.start();
-        final WebService web = new WebService(db, config.webPort());
+        final WebService web = new WebService(config.webPort());
         web.add(new Portal(db, config.portalBaseUrl(), config.googleClientId(), config.googleClientSecret(), config.portalTemplate()));
         web.start();
         new ConnectProxy(config.connectProxyPort(), config.zoneApex(), config.webBackendHost(), config.webBackendPort()).start();

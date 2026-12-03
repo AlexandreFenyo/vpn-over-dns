@@ -612,24 +612,6 @@ public final class Database {
         }
     }
 
-    public enum AuthStatus { OK, BAD_PASSWORD, NO_SUCH_USER }
-    public record AuthResult(AuthStatus status, String uuid) {}
-
-    /** Checks a username / password pair; only NORMAL and TRIAL accounts with a password can log in. */
-    public synchronized AuthResult authenticate(final String username, final String password) throws SQLException {
-        try (PreparedStatement ps = connection().prepareStatement(
-                "SELECT uuid, type, password_hash IS NOT NULL AND password_hash = crypt(?, password_hash) FROM users WHERE username = ?")) {
-            ps.setString(1, password);
-            ps.setString(2, username);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()) return new AuthResult(AuthStatus.NO_SUCH_USER, null);
-                final UserType type = UserType.valueOf(rs.getString(2));
-                if (type != UserType.NORMAL && type != UserType.TRIAL) return new AuthResult(AuthStatus.NO_SUCH_USER, null);
-                return rs.getBoolean(3) ? new AuthResult(AuthStatus.OK, rs.getString(1)) : new AuthResult(AuthStatus.BAD_PASSWORD, null);
-            }
-        }
-    }
-
     /** @return the user owning this uuid, or null. */
     public User userByUuid(final String uuid) throws SQLException {
         final long now = System.currentTimeMillis();

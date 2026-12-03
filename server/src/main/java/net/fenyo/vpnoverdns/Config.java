@@ -28,7 +28,7 @@ public record Config(
         int workers,
         /** secondary name servers: allowed to transfer the zone (AXFR over TCP) and sent a NOTIFY at startup */
         Set<InetAddress> secondaries,
-        /** port of the account web service (getuuid, mobile-get-user), reverse-proxied by the web container */
+        /** port of the web service (user portal), reverse-proxied by the web container */
         int webPort,
         /** loopback port of the CONNECT proxy used by "vpnoverdns.pl -i" (INITIALIZE uuid) */
         int connectProxyPort,

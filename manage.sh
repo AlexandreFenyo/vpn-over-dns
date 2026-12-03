@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 sql() { docker compose exec -T db psql -U vpnoverdns -d vpnoverdns -v ON_ERROR_STOP=1 -q "$@"; }
 
 usage() {
-  echo "usage: $0 {adduser USERNAME [NORMAL|TRIAL] [UUID] | passwd USERNAME | users | block USERNAME | unblock USERNAME | deluser USERNAME | psql"
+  echo "usage: $0 {adduser USERNAME [NORMAL|TRIAL] [UUID] | users | block USERNAME | unblock USERNAME | deluser USERNAME | psql"
   echo "        | legacy [DAYS] | v3account EMAIL [PORTS] | v3token EMAIL NAME | v3tokens | v3revoke TOKEN_ID"
   echo "        | v3quota EMAIL SIZE | v3usage | v3resetusage [EMAIL] | gdpr EMAIL}"
   echo "  adduser with an UUID recreates an old account (uuid seen in '$0 legacy') so that its old client works again"
@@ -25,25 +25,9 @@ case "${1:-}" in
     echo "INSERT INTO users (username, uuid, type) VALUES (:'u', :'id', :'t');" | sql -v u="$2" -v id="$uuid" -v t="$type"
     echo "user $2 created, uuid: $uuid"
     echo "client setup: vpnoverdns.pl -u $uuid"
-    echo "set a password with '$0 passwd $2' to allow 'vpnoverdns.pl -i' and https://www.vpnoverdns.com/mail4hotspot/app/getuuid"
-    ;;
-  passwd)
-    [ $# -eq 2 ] || usage
-    if [ -t 0 ]; then
-      stty -echo; printf "new password for %s: " "$2"; read -r pw; printf "\nagain: "; read -r pw2; stty echo; echo
-      [ "$pw" = "$pw2" ] || { echo "passwords differ"; exit 1; }
-    else
-      read -r pw
-    fi
-    [ -n "$pw" ] || { echo "empty password"; exit 1; }
-    # the password goes through stdin (a psql \set), never on a command line visible in ps
-    esc=$(printf '%s' "$pw" | sed -e 's/\\/\\\\/g' -e "s/'/''/g")
-    n=$(printf "\\\\set p '%s'\nUPDATE users SET password_hash = crypt(:'p', gen_salt('bf', 10)) WHERE username = :'u' RETURNING id;\n" "$esc" \
-        | sql -t -A -v u="$2" | grep -c . || true)
-    [ "$n" = 1 ] && echo "password set for $2" || { echo "no such user: $2"; exit 1; }
     ;;
   users)
-    echo "SELECT username, uuid, type, password_hash IS NOT NULL AS has_password, bytes_in, bytes_out, last_seen FROM users ORDER BY id;" | sql
+    echo "SELECT username, uuid, type, bytes_in, bytes_out, last_seen FROM users ORDER BY id;" | sql
     ;;
   block|unblock)
     [ $# -eq 2 ] || usage
