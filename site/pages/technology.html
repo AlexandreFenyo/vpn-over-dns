@@ -1,0 +1,61 @@
+<div class="panel">
+<h2>The Technology</h2>
+<p>DNS tunneling is simply encapsulating data in DNS queries and answers, to let two parties communicate across a network of DNS resolvers and servers.
+VPN-over-DNS does not tunnel IP datagrams: it carries <b class="hl">TCP streams</b> directly. Your application (an SSH client, most of the time) talks to a
+local port; the client cuts the stream into DNS queries, our server rebuilds it and opens the TCP connection to the destination. Fewer layers,
+more throughput.</p>
+
+<h3>Protocol v3</h3>
+<p>The 2012 protocol used five kinds of queries per message (book, write, poll, read, acknowledge) and carried about 6&nbsp;KB/s. Protocol v3, introduced in
+2026, carries data in both directions in every query:</p>
+<ul class="list">
+<li><b>Upstream</b>, data goes in the query name, base32-encoded (case-insensitive, so it survives resolvers that randomize the case of names):
+<code>&lt;data&gt;.&lt;header&gt;.v3.tun.vpnoverdns.com</code>.</li>
+<li><b>Downstream</b>, data comes back in TXT records (raw bytes or base64), AAAA records (16 bytes each) or A records (4 bytes each): the client probes
+what the resolver lets through and the largest message size that works.</li>
+<li>A <b>reliable transport</b> numbers the packets, keeps a sliding window of queries in flight and acknowledges what arrived: resolvers repeat, reorder,
+lose and cache queries, and send them from several addresses.</li>
+<li>Over this transport, a <b>multiplexing</b> layer carries many TCP streams at once (OPEN, DATA, FIN, RST frames): several terminals and tunnels share one DNS session.</li>
+<li>The session starts with a <b>probe</b>, then an authentication by token (HMAC-SHA256: the secret never travels) or an anonymous opening.</li>
+</ul>
+<p>The protocol was designed so that a client can be written in Perl with the core modules only: no TLS, no DNS library, the client builds its own
+packets. That is how <code>vpnoverdns3.pl</code> runs on any Unix and can be <a href="/hack.html">downloaded through the DNS</a> itself. The full specification
+is in <code>docs/protocol-v3.md</code> on <a href="https://github.com/AlexandreFenyo/vpn-over-dns">GitHub</a>.</p>
+
+<h3 id="speed">Throughput</h3>
+<p>Measured in November 2026 with the Perl client (1&nbsp;MB downloaded, 512&nbsp;KB uploaded):</p>
+<table class="dl">
+<thead><tr><th>Path</th><th>Downstream</th><th>Upstream</th></tr></thead>
+<tbody>
+<tr><td>Straight to the server, without resolver</td><td>5.7&nbsp;MB/s</td><td>556&nbsp;KB/s</td></tr>
+<tr><td>Through the resolver of the hosting provider</td><td>263&nbsp;KB/s</td><td>&mdash;</td></tr>
+<tr><td>Through Google Public DNS (8.8.8.8)</td><td>116 to 185&nbsp;KB/s</td><td>210&nbsp;KB/s</td></tr>
+<tr><td>Through Cloudflare (1.1.1.1)</td><td>20 to 32&nbsp;KB/s</td><td>13&nbsp;KB/s</td></tr>
+<tr><td>Protocol v2 (2012), for comparison</td><td>about 6&nbsp;KB/s</td><td>2.4&nbsp;KB/s</td></tr>
+</tbody></table>
+<p>With DNS tunneling, the round-trip time to the resolver and the policy of the resolver (rate limits, message size, record types) make the speed.
+The applications measure the resolvers for you and keep at most 400 queries per second, above which public resolvers throttle our server.</p>
+
+<h3>Security model</h3>
+<ul class="list">
+<li>The tunnel is not encrypted: confidentiality is the job of SSH, end to end, as on any untrusted network.</li>
+<li>The token is never sent: sessions are authenticated with HMAC-SHA256 keys derived from it, and a third party who reads the queries cannot hijack a session.</li>
+<li>The server only opens connections to public Internet addresses, on the ports allowed for the account (port 22 for anonymous users): never to private
+networks, loopback or its own addresses. Private machines are reached by the clients themselves, inside SSH (ProxyJump).</li>
+<li>The SSH clients of the applications check host keys (trust on first use) and keep passwords, passphrases and tokens in the keychain of the system.</li>
+</ul>
+
+<h3>The software</h3>
+<dl>
+<dt>Server</dt><dd>A standalone Java 21 application: authoritative DNS server for vpnoverdns.com (UDP and TCP, IPv4 and IPv6), tunnel endpoint for protocols v0 to v3,
+PostgreSQL for accounts and quotas. It replaced the 2012 Tomcat and Hibernate web application.</dd>
+<dt>Core</dt><dd>A Rust library: probe, session, reliable transport, multiplexing, local ports. Used by the command line client and by both applications.</dd>
+<dt>Applications</dt><dd>The desktop application (Flutter: Windows, macOS, Linux) and the native application (SwiftUI: iPhone, iPad, Mac), with their own SSH client
+(terminals, keys, forwarding, jump hosts).</dd>
+<dt>Clients</dt><dd>The Perl client (core Perl 5.10+) and the Rust command line client.</dd>
+</dl>
+
+<h3>Infrastructure</h3>
+<p>From 2012 to 2015, the tunnel endpoints were hosted at Amazon Web Services, then at OVH. Since 2026, the server runs in the Hetzner cloud, with a
+secondary name server at OVH (France). With DNS tunneling, a low round-trip time is a major contribution to speed: European resolvers get the best results.</p>
+</div>

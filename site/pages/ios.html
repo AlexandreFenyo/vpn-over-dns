@@ -1,0 +1,31 @@
+<div class="panel">
+<h2>VPN-over-DNS for iPhone and iPad</h2>
+<p><img src="/assets/app_icon.png" alt="" width="90" height="90" style="float:right;margin:0 0 10px 20px;border-radius:20px">
+The native application for iPhone and iPad gives you SSH terminals and tunnels through the DNS, from your pocket: the captive portal of a hotel
+or an airport, a network that filters everything but the DNS, and your servers are still at hand.</p>
+<p class="note">The application will be published on the App Store. Developers can already build it from the source code (<code>client-swift/</code> on
+<a href="https://github.com/AlexandreFenyo/vpn-over-dns">GitHub</a>, Xcode and Rust needed).</p>
+
+<h3>Features</h3>
+<ul class="list">
+<li>SSH terminals in tabs, with a keyboard bar for Ctrl, Esc, Tab and the arrows. Pinch the terminal to change the size of the text: the number of columns follows.</li>
+<li>Keys, passwords and keyboard-interactive authentication, host key check on the first connection, ed25519 key generation.</li>
+<li>Port forwarding (-L, -R) and jump hosts (ProxyJump).</li>
+<li>Persistent sessions with tmux, screen or zellij: reconnect and find your screen again.</li>
+<li>Speedometer, rate history, round-trip time, losses, DNS encoding.</li>
+<li>Direct SSH mode when the network is routed: the same hosts, without the DNS.</li>
+<li>iPad: the instrument panel on the left, the terminals on the right; works with a hardware keyboard.</li>
+</ul>
+
+<h3>SSH keys on iPhone and iPad</h3>
+<p>The application has its own <code>ssh</code> folder, visible in the <i>Files</i> application (<i>On My iPhone &gt; VPN-over-DNS</i>): copy your
+private keys there, import them from the host form, or generate a new key in the application and copy its public key to your servers.
+Passwords and passphrases are kept in the keychain.</p>
+
+<h3>Background</h3>
+<p>iOS suspends applications a short time after they leave the screen, which cuts their network connections. Use persistent sessions:
+when you come back to the application, it reconnects and your programs are still running on the server.</p>
+
+<h3>Requirements</h3>
+<p>iOS or iPadOS 17 or later. The same application runs on the Mac: see <a href="/mac.html">macOS</a>.</p>
+</div>

@@ -1,0 +1,59 @@
+<div class="panel">
+<h2>Blind hacker's DNS tunneling approach</h2>
+<p class="more">for those times when everything else is blocked...</p>
+
+<h3>The main goal</h3>
+<p>Here is the blind hacker's DNS tunneling approach. Useful when you can access really nothing but <b>dig</b> (or nslookup) and a <b>Perl</b> runtime,
+not even root-level permission. And you need to set up a tunnel to the Internet.</p>
+<p>Yes, you don't have any USB key with some bootable OS inside either. Nor any electronic device that could help you install anything locally to bootstrap
+and do your job. Simply because when you entered the room, you had to walk through a metal detector.</p>
+<p>No problem! You can bootstrap a full VPN client and get an Internet access only with dig and a core Perl installation. Anywhere and whenever you need it.
+For free. Here are the steps.</p>
+
+<h3>1- Check DNS availability</h3>
+<p>Ping some public host on the Internet. If no answer comes, but a public address is displayed (not in the private ranges of RFC 1918), the DNS goes out and you
+can probably establish a DNS tunnel:</p>
+<pre class="term">$ ping vpnoverdns.com
+PING vpnoverdns.com (89.167.66.209): 56 data bytes
+^C
+--- vpnoverdns.com ping statistics ---
+12 packets transmitted, 0 packets received, 100.0% packet loss</pre>
+<p>Here, the test is negative (you cannot establish a tunnel):</p>
+<pre class="term">$ ping vpnoverdns.com
+ping: cannot resolve vpnoverdns.com: Unknown host</pre>
+
+<h3>2- Get the instructions</h3>
+<p>You do not need to remember anything: the instructions are in the vpnoverdns.com zone. Ask for the TXT records of the domain:</p>
+<pre class="term">$ dig vpnoverdns.com txt +short
+"get TXT record type for bootstrap.vpnoverdns.com to get instructions to download the Perl VPN client"
+"get TXT record type for sha256.vpnoverdns.com to get fingerprints"
+...</pre>
+<pre class="term">$ dig bootstrap.vpnoverdns.com txt +short
+sh.vpnoverdns.com.
+"dig perl.vpnoverdns.com. txt +short | tr '\\' ' ' | xargs sh -c # works with bash, dash, zsh (sh syntax);
+perl3.vpnoverdns.com for the protocol v3 client; see TXT value for dig.vpnoverdns.com if you do not have dig but nslookup only"</pre>
+
+<h3>3- Download the client through the DNS</h3>
+<p>The protocol v3 client is stored, base64-encoded, in more than a thousand TXT records. One command line fetches them all, rebuilds
+<code>vpnoverdns3.pl</code> and runs it:</p>
+<pre class="term">$ dig perl3.vpnoverdns.com. txt +short | tr '\\' ' ' | xargs sh -c</pre>
+<p>Under the hood, it runs this loop (the count may change with new versions):</p>
+<pre class="term">i=0; while [ $i -lt 1219 ]; do dig $i.v3.src.vpnoverdns.com. TXT +short; i=$((i+1)); done \
+  | sed -e s/.// -e 's/.$//' | perl -MMIME::Base64 -ne 'print decode_base64($_);' &gt; vpnoverdns3.pl</pre>
+<p>Without dig, <code>dig.vpnoverdns.com</code> gives the same with nslookup. It takes a few minutes: each query is answered by our name servers, through your resolver.</p>
+
+<h3>4- Check the fingerprint</h3>
+<p>Compare the SHA-256 checksum of what you got with the one published in the DNS (and on the <a href="/download.html#perl">Download</a> page):</p>
+<pre class="term">$ dig sha256.vpnoverdns.com txt +short
+"sha256 vpnoverdns3.pl: 5ffff80a0731866487a023c2bd9c5b7c751acb512b298847d32b4ef1dc93c5f5"
+...
+$ shasum -a 256 vpnoverdns3.pl</pre>
+
+<h3>5- Open your tunnel</h3>
+<p>Anonymously, to the SSH server of your choice:</p>
+<pre class="term">$ perl vpnoverdns3.pl -A -S my.ssh.server -o "-l user"</pre>
+<p>Or forward a local port and use your own ssh, with a SOCKS proxy for anything else:</p>
+<pre class="term">$ perl vpnoverdns3.pl -A -L 2222:my.ssh.server:22 &amp;
+$ ssh -p 2222 -D 1080 user@127.0.0.1</pre>
+<p>You are on the Internet. See the <a href="/doc.html#cli">manual</a> for all the options, and the <a href="/perl.html">Unix/Linux</a> page.</p>
+</div>

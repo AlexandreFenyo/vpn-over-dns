@@ -1,0 +1,48 @@
+<div class="panel">
+<h2>Frequently Asked Questions</h2>
+
+<h3 id="why">Why would DNS work when nothing else does?</h3>
+<p>Almost every network gives its users a DNS resolver, even when it blocks everything else: a hotel WiFi before you pay, an airport captive portal,
+a guest network, a firewall that only lets web traffic through a proxy. The resolver does not answer by itself: it asks the name servers of the
+domain on the Internet. VPN-over-DNS puts your data in the names of the queries for <code>vpnoverdns.com</code>, and our name servers put the answers in
+the DNS records they return. Your resolver relays both, without knowing it carries a tunnel.</p>
+
+<h3>How can I check that a DNS tunnel is possible here?</h3>
+<p>The applications test it at the first launch. By hand: <code>ping vpnoverdns.com</code>. If the name resolves to a public address (even if no ping
+answers), the DNS goes out and a tunnel is possible. If the name does not resolve, it is not. With dig: <code>dig vpnoverdns.com txt +short</code>
+must print a few lines.</p>
+
+<h3>How fast is it?</h3>
+<p>It depends mostly on the resolver: through a large public resolver, 100 to 200&nbsp;KB/s downstream; through restrictive corporate resolvers (512-byte
+messages, A records only), around 20&nbsp;KB/s. Interactive SSH feels normal; copying files works, slowly. See <a href="/technology.html#speed">Technology</a>.</p>
+
+<h3>Is my traffic encrypted?</h3>
+<p>The tunnel itself is not: every resolver on the way can read the queries. But what goes through it is SSH, encrypted from end to end between
+your device and your server, as on any network. Your token never travels in the DNS: a key derived from it signs the session, so nobody who
+reads the queries can take over your session or your account.</p>
+
+<h3>Which ports can I reach?</h3>
+<p>Anonymous users: TCP port 22 (SSH) of any server on the Internet. Accounts: the ports allowed for the account. Our server only connects to public
+Internet addresses: never to private networks (192.168.x.x, 10.x.x.x...), nor to itself. To reach a private machine, use a jump host
+(ProxyJump): the hop is made inside your own SSH session.</p>
+
+<h3>Why are anonymous connections closed after 2 minutes?</h3>
+<p>To keep the service free and usable by everyone, as the 2012 service did. Use persistent sessions: the applications reconnect by themselves and you
+find your screen again. For long or heavy use, <a href="/contact.html">ask for an account</a>.</p>
+
+<h3>Can I use my own SSH client, scp, git, a browser?</h3>
+<p>Yes: create a permanent tunnel in the <i>Tunnels</i> tab (or run the command line client with <code>-L</code>), then connect your program to the local
+port. For the web, an SSH dynamic forwarding (<code>ssh -D 1080 -p 2222 user@127.0.0.1</code>) gives you a SOCKS proxy for your browser.</p>
+
+<h3>Is it legal?</h3>
+<p>DNS tunneling is a technique, used by penetration testers and network engineers. Using it on a network without the permission of its owner may
+be forbidden by the terms of that network, or by law. Use VPN-over-DNS on networks you are allowed to use, and for authorized tests.</p>
+
+<h3>Do the old applications still work?</h3>
+<p>The 2012-2016 clients (Android, Value Pack, Perl v2) still reach the server for port forwarding with their legacy accounts; the mail and web proxy
+features were dropped. The new applications use protocol v3, much faster. The old site is kept <a href="/original/">here</a>.</p>
+
+<h3>Who runs the server? Is it open-source?</h3>
+<p>The server and all the clients are free software (GPLv3), on <a href="https://github.com/AlexandreFenyo/vpn-over-dns">GitHub</a>. The service is run by
+<a href="https://www.fenyo.net">Alexandre FENYO</a>; the name servers are hosted in European clouds.</p>
+</div>

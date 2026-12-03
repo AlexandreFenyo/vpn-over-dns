@@ -1,0 +1,44 @@
+<div class="panel">
+<h2>VPN-over-DNS for Unix and Linux</h2>
+<p>On Unix and Linux, VPN-over-DNS is a <b class="hl">command line client</b>: it listens on local ports and forwards them through the DNS, like
+<code>ssh -L</code>, or starts <code>ssh</code> for you. Two implementations exist, with the same options:</p>
+<div class="two">
+<div>
+<h3>Perl client</h3>
+<p><a href="/vpnoverdns3.pl">vpnoverdns3.pl</a> needs only Perl 5.10 or later and its core modules: nothing to install, no root access. It runs on
+Linux, FreeBSD, OpenBSD, NetBSD, macOS, Solaris, AIX, HP-UX, Cygwin... and can be <a href="/hack.html">downloaded through the DNS</a> itself.</p>
+</div>
+<div>
+<h3>Rust client</h3>
+<p>A single binary built from the same core as the applications, faster on slow machines. Binaries are published for
+<a href="/download.html#cli">Windows and macOS</a>; on Linux and other Unixes, build it from the source code with <code>cargo build --release</code>
+(<code>client-rust/</code>).</p>
+</div>
+</div>
+
+<h3>Quick start</h3>
+<p>Anonymous mode, no account (SSH only, each connection lasts 2 minutes):</p>
+<pre class="term">$ curl -O https://www.vpnoverdns.com/vpnoverdns3.pl
+$ perl vpnoverdns3.pl -A -S my.ssh.server -o "-l user"</pre>
+<p>With an account: save your token once, then forward any allowed port:</p>
+<pre class="term">$ perl vpnoverdns3.pl -u vod3_xxxxxxxx_yyyyyyyyyyyyyyyyyyyyyyyy      # saved in ~/.vpnoverdns3
+$ perl vpnoverdns3.pl -L 2222:my.ssh.server:22 &amp;
+$ ssh -p 2222 user@127.0.0.1</pre>
+<p>Check the throughput of your resolver before a long session:</p>
+<pre class="term">$ perl vpnoverdns3.pl -r 50</pre>
+<p>All the options are described in the <a href="/doc.html#cli">manual</a>; <code>perl vpnoverdns3.pl -h</code> prints them.</p>
+
+<h3>Check what you run</h3>
+<p>Compare the SHA-256 checksum of the client with the one published on the <a href="/download.html#perl">Download</a> page, and in the DNS:</p>
+<pre class="term">$ shasum -a 256 vpnoverdns3.pl
+$ dig sha256.vpnoverdns.com txt +short</pre>
+
+<h3>Legacy client (protocol v2)</h3>
+<p><a href="/vpnoverdns.pl">vpnoverdns.pl</a> is the 2015 client, still served for the accounts created between 2012 and 2016 (it needs Net::DNS).
+New users should use <code>vpnoverdns3.pl</code>: it is 10 to 30 times faster and its secret never travels in clear.</p>
+
+<h3>Docker</h3>
+<p>The Perl client runs in any image with Perl, for instance:</p>
+<pre class="term">$ docker run --rm -it -v "$PWD":/w -w /w -p 2222:2222 perl:slim \
+    perl vpnoverdns3.pl -A -g -L 2222:my.ssh.server:22</pre>
+</div>

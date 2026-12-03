@@ -1,0 +1,82 @@
+<div class="panel">
+<h2>Downloading VPN-over-DNS</h2>
+<p><b>[ Server and clients source code available on GitHub under the GPLv3 license:
+<a href="https://github.com/AlexandreFenyo/vpn-over-dns">https://github.com/AlexandreFenyo/vpn-over-dns</a> ]</b></p>
+
+<h3>Table of contents</h3>
+<ul class="toc">
+<li><b>GUI versions:</b></li>
+<li>&nbsp;&nbsp;<a href="#windows">1- Windows</a></li>
+<li>&nbsp;&nbsp;<a href="#mac">2- macOS</a></li>
+<li>&nbsp;&nbsp;<a href="#ios">3- iPhone and iPad</a></li>
+<li><b>CLI versions:</b></li>
+<li>&nbsp;&nbsp;<a href="#cli">4- Command line clients (Windows, macOS)</a></li>
+<li>&nbsp;&nbsp;<a href="#perl">5- Perl clients (Unix, Linux, any system with Perl)</a></li>
+<li>&nbsp;&nbsp;<a href="#hack">6- Bootstrap installation with DNS queries</a></li>
+<li>&nbsp;&nbsp;<a href="#source">7- Source code</a></li>
+</ul>
+<p>Every file is listed with its SHA-256 checksum: check it (<code>shasum -a 256 FILE</code> on macOS and Unix,
+<code>certutil -hashfile FILE SHA256</code> on Windows) before running it.</p>
+
+<h3 id="windows">1- Windows</h3>
+<table class="dl">
+<thead><tr><th>File</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="f"><a href="/download/VPN-over-DNS-GUI-3.1.0-windows-x64-portable.zip">VPN-over-DNS-GUI-3.1.0-windows-x64-portable.zip</a><br>15.5&nbsp;MB &middot; 2026-12-02</td>
+<td>Desktop application for Windows 10 and 11 (x64), portable: unzip anywhere and run <code>VPN-over-DNS-GUI.exe</code>. Includes the command line client.
+See <a href="/pc.html">Windows</a>.<div class="sha">sha256 378c2981c97e7f6e3608d872036df4b6914678f4eee9dcc59f32738136258765</div></td></tr>
+</tbody></table>
+
+<h3 id="mac">2- macOS</h3>
+<table class="dl">
+<thead><tr><th>File</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="f"><a href="/download/VPN-over-DNS-Native-3.1.0-macos-arm64.dmg">VPN-over-DNS-Native-3.1.0-macos-arm64.dmg</a><br>7.6&nbsp;MB &middot; 2026-12-02</td>
+<td>Native application (SwiftUI), Apple silicon, macOS 14 or later. Same application as on iPhone and iPad.
+<div class="sha">sha256 9b2cbaf67daed6f688352fc9a2ba37054732ccc2d980874ea0313ff0f206bd7e</div></td></tr>
+<tr><td class="f"><a href="/download/VPN-over-DNS-GUI-3.1.0-macos.dmg">VPN-over-DNS-GUI-3.1.0-macos.dmg</a><br>26.9&nbsp;MB &middot; 2026-12-02</td>
+<td>Desktop application, Apple silicon and Intel, macOS 12 or later. Same application as on Windows.
+<div class="sha">sha256 6f1b87726b3a08e669616a7c1b810f5c77b63649e0ecdccdf1016dfd6c146f39</div></td></tr>
+</tbody></table>
+<p class="note">The macOS applications are not notarized yet: after the download, macOS may refuse to open them. Allow them in
+<i>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</i>, or run <code>xattr -d com.apple.quarantine FILE</code>. See <a href="/mac.html">macOS</a>.</p>
+
+<h3 id="ios">3- iPhone and iPad</h3>
+<p>The native application for iPhone and iPad (iOS and iPadOS 17 or later) will be published on the App Store. See <a href="/ios.html">iPhone &amp; iPad</a>.
+Meanwhile, developers can build it from the source code (<code>client-swift/</code>).</p>
+
+<h3 id="cli">4- Command line clients</h3>
+<table class="dl">
+<thead><tr><th>File</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="f"><a href="/download/vpnoverdns-cli-3.1.0-windows-x64.exe">vpnoverdns-cli-3.1.0-windows-x64.exe</a><br>1.7&nbsp;MB &middot; 2026-12-02</td>
+<td>Windows x64 command line client, single file, same options as the Perl v3 client.
+<div class="sha">sha256 ed7794e792c64723e2c772df4eba63b3deec057046c0a85794a9243ac7381d7b</div></td></tr>
+<tr><td class="f"><a href="/download/vpnoverdns-cli-3.1.0-macos-arm64">vpnoverdns-cli-3.1.0-macos-arm64</a><br>1.2&nbsp;MB &middot; 2026-12-02</td>
+<td>macOS command line client, Apple silicon, single file (<code>chmod +x</code> after the download).
+<div class="sha">sha256 a9d369c0b0e75b9167b89a28fdf4be871f4b4293c1bbd041663da72420527d3d</div></td></tr>
+</tbody></table>
+
+<h3 id="perl">5- Perl clients</h3>
+<table class="dl">
+<thead><tr><th>File</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="f"><a href="/vpnoverdns3.pl">vpnoverdns3.pl</a><br>2026-11-23</td>
+<td>Perl client, protocol v3: core Perl 5.10 or later only, no module to install. Runs on any Unix, Linux, macOS, Cygwin...
+See <a href="/perl.html">Unix/Linux</a>.<div class="sha">sha256 5ffff80a0731866487a023c2bd9c5b7c751acb512b298847d32b4ef1dc93c5f5</div></td></tr>
+<tr><td class="f"><a href="/vpnoverdns.pl">vpnoverdns.pl</a><br>2026-11-09</td>
+<td>Perl client v2, for the legacy protocol (accounts created between 2012 and 2016; needs Net::DNS).
+<div class="sha">sha256 ef22e549c80e7e6e6e69a39f0df453ab5bdb5af6849095826a53d0e60fbd26fe</div></td></tr>
+</tbody></table>
+
+<h3 id="hack">6- Bootstrap installation with DNS queries</h3>
+<p>Without any Internet access, the Perl clients can be fetched through the DNS: this command gives the instructions
+(sh, bash, dash, zsh):</p>
+<pre class="term">$ dig bootstrap.vpnoverdns.com txt +short</pre>
+<p>The whole story is told on the <a href="/hack.html">blind hacker's page</a>.</p>
+
+<h3 id="source">7- Source code</h3>
+<p>All the source code (Java server, Rust core and command line client, Flutter desktop application, SwiftUI native application,
+Perl clients) is on <a href="https://github.com/AlexandreFenyo/vpn-over-dns">GitHub</a>, under the GPLv3 license.
+The 2012-2016 code is kept in the <code>legacy/</code> directory. Older versions of the binaries are in <a href="/download/old/">/download/old/</a>.</p>
+</div>

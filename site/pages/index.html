@@ -1,0 +1,97 @@
+<div class="cols">
+<!--left panel start -->
+<div id="left">
+
+<div class="box">
+<div class="pic"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="34" height="28" rx="4"/><path d="M10 15l6 5-6 5M19 26h10"/></svg></div>
+<div class="txt"><p class="t"><span class="n">1</span>SSH terminals</p>
+<b>The major feature of our applications</b> is a <a href="/doc.html#terminal">built-in SSH terminal</a>, with tabs, keys, passwords and
+host key checks, that connects to any SSH server on the Internet through the DNS. Nothing else to install.</div>
+</div>
+
+<div class="box">
+<div class="pic"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h26M24 8l6 6-6 6M36 26H10M16 20l-6 6 6 6"/></svg></div>
+<div class="txt"><p class="t"><span class="n">2</span>Port forwarding</p>
+<b>Any TCP application</b> works through the tunnel: <a href="/doc.html#tunnels">permanent tunnels</a> listen as soon as the application starts,
+and <a href="/doc.html#forwards">-L and -R forwardings</a> or jump hosts (ProxyJump) reach the machines behind your SSH servers.</div>
+</div>
+
+<div class="box">
+<div class="pic"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M33 20a13 13 0 1 1-4-9.4"/><path d="M33 6v7h-7"/><path d="M20 13v8l5 3"/></svg></div>
+<div class="txt"><p class="t"><span class="n">3</span>Persistent sessions</p>
+<b>DNS links are fragile:</b> with a <a href="/doc.html#persistent">persistent session</a> (tmux, screen or zellij on the server), your programs keep running
+when the connection is lost, the application reconnects by itself and you find your screen again.</div>
+</div>
+
+<div class="box">
+<div class="pic"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 29a15 15 0 1 1 28 0"/><path d="M20 25l7-9"/><circle cx="20" cy="25" r="2.5" fill="#fff"/></svg></div>
+<div class="txt"><p class="t"><span class="n">4</span>Monitoring</p>
+<b>You can monitor</b> the tunnel: a car-like speedometer for the download and upload rates, a rate history, the round-trip time,
+the losses, the DNS encoding in use and the queries in flight.</div>
+</div>
+
+</div>
+<!--left panel end -->
+
+<!--right panel start -->
+<div id="right">
+<div class="panel">
+<h2>Free Pervasive Networking</h2>
+<figure class="gauge">
+<svg viewBox="0 0 320 250" role="img" aria-label="The speedometer of the application">
+<rect width="320" height="250" rx="18" fill="#10141c"/>
+<path d="M61.7 218.8A120 120 0 1 1 258.3 218.8" fill="none" stroke="#1f2635" stroke-width="14" stroke-linecap="round"/>
+<path d="M61.7 218.8A120 120 0 1 1 279.6 139.8" fill="none" stroke="#e8823a" stroke-width="14" stroke-linecap="round"/>
+<path d="M109.2 185.6A62 62 0 1 1 210.8 185.6" fill="none" stroke="#1a2130" stroke-width="5" stroke-linecap="round"/>
+<path d="M109.2 185.6A62 62 0 0 1 188.7 95.0" fill="none" stroke="#4d8fe0" stroke-width="5" stroke-linecap="round"/>
+<path d="M78.1 207.4L73.2 210.8M73.4 200.0L68.2 203.0M69.4 192.3L63.9 194.8M66.0 184.2L60.4 186.3M63.4 175.9L57.6 177.4M61.5 167.4L55.6 168.4M60.4 158.7L54.4 159.2M60.0 150.0L54.0 150.0M60.4 141.3L54.4 140.8M61.5 132.6L55.6 131.6M63.4 124.1L57.6 122.6M66.0 115.8L60.4 113.7M69.4 107.7L63.9 105.2M73.4 100.0L68.2 97.0M78.1 92.6L73.2 89.2M83.4 85.7L78.8 81.9M89.3 79.3L85.0 75.0M95.7 73.4L91.9 68.8M102.6 68.1L99.2 63.2M110.0 63.4L107.0 58.2M117.7 59.4L115.2 53.9M125.8 56.0L123.7 50.4M134.1 53.4L132.6 47.6M142.6 51.5L141.6 45.6M151.3 50.4L150.8 44.4M160.0 50.0L160.0 44.0M168.7 50.4L169.2 44.4M177.4 51.5L178.4 45.6M185.9 53.4L187.4 47.6M194.2 56.0L196.3 50.4M202.3 59.4L204.8 53.9M210.0 63.4L213.0 58.2M217.4 68.1L220.8 63.2M224.3 73.4L228.1 68.8M230.7 79.3L235.0 75.0M236.6 85.7L241.2 81.9M241.9 92.6L246.8 89.2M246.6 100.0L251.8 97.0M250.6 107.7L256.1 105.2M254.0 115.8L259.6 113.7M256.6 124.1L262.4 122.6M258.5 132.6L264.4 131.6M259.6 141.3L265.6 140.8M260.0 150.0L266.0 150.0M259.6 158.7L265.6 159.2M258.5 167.4L264.4 168.4M256.6 175.9L262.4 177.4M254.0 184.2L259.6 186.3M250.6 192.3L256.1 194.8M246.6 200.0L251.8 203.0M241.9 207.4L246.8 210.8" stroke="#3a4356" stroke-width="1.5"/>
+<path d="M81.4 205.1L71.5 211.9M81.7 94.4L71.9 87.5M144.0 55.3L142.0 43.5M177.4 55.6L179.6 43.8M218.0 73.5L225.3 64.0M240.9 98.4L251.1 91.9M253.8 129.7L265.6 127.1M255.0 163.5L266.9 165.2M238.6 205.1L248.5 211.9" stroke="#aeb8cc" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#7d8799" font-family="Courier New, monospace" font-size="11" text-anchor="middle"><text x="93" y="201">0</text><text x="93" y="107">10</text><text x="146" y="73">50</text><text x="175" y="73">100</text><text x="210" y="89">250</text><text x="229" y="110">500</text><text x="240" y="137">1M</text><text x="241" y="166">2M</text><text x="227" y="201">5M</text></g>
+<path d="M-4 0L0 -110L4 0Z" fill="#e8823a" transform="translate(160 150) rotate(85.1)"/>
+<circle cx="160" cy="150" r="13" fill="#1b2230" stroke="#3a4356" stroke-width="2"/><circle cx="160" cy="150" r="5" fill="#e8823a"/>
+<text x="160" y="226" fill="#f2f4f8" font-family="Courier New, monospace" font-size="34" font-weight="bold" text-anchor="middle">1 284</text>
+<text x="160" y="243" fill="#7d8799" font-family="Arial" font-size="9" letter-spacing="1.5" text-anchor="middle">KBIT/S · DOWNLOAD</text>
+</svg>
+<figcaption>The speedometer of the applications</figcaption>
+</figure>
+<p>VPN-over-DNS is <span class="hl">a free service with free applications</span> for Windows, macOS, iPhone, iPad, Unix and Linux.
+In a few words, it lets you tunnel SSH and TCP connections through a DNS server. Data exfiltration, for those times when everything else is
+blocked: hotel and airport WiFi behind a captive portal, filtered networks, penetration tests. Intended for
+<a href="https://en.wikipedia.org/wiki/Certified_ethical_hacker">ethical hackers</a>.</p>
+<p><a class="btn" href="/download.html">Download the applications</a> <a class="btn green" href="/doc.html">Read the manual</a></p>
+
+<h3>The technology</h3>
+<p>The main advantage of this kind of tunnel is that <a href="/faq.html#why">it does not need a direct Internet connection</a>: you only need access to a
+DNS resolver, the one any network gives you. Your queries travel from resolver to resolver up to our name servers, which answer with your data.
+On the other hand, DNS tunnels are slow compared to a real Internet access, and setting up the server side is a headache:
+you need a domain, a delegation, public addresses and a server that understands the tunnel.</p>
+
+<h3>Our solution</h3>
+<p><b class="hl">Our solution is extremely simple to install and use: you can start in less than a minute.</b>
+Firstly, you do not need to configure any server: we have done it for you. Secondly, our applications include everything:
+an SSH client with its terminals, port forwarding and jump hosts, so you do not need anything else.
+Protocol v3, introduced in 2026, carries data in both directions in every query: through a large public resolver it reaches
+<a href="/technology.html#speed">100 to 200&nbsp;KB/s</a>, 10 to 30 times the speed of the 2012 service. Enough for an interactive SSH session,
+<code>git pull</code> or <code>scp</code>.</p>
+<p>When the network is routed to the Internet, the <a href="/doc.html#direct">direct SSH mode</a> of the applications connects straight to your hosts, with
+the same settings: one tool for both situations.</p>
+</div>
+
+<div class="panel">
+<p class="more">All systems: Windows, macOS, iPhone, iPad, Unix &amp; Linux</p>
+<p>The <b class="hl">desktop application</b> runs on <a href="/pc.html">Windows</a> and <a href="/mac.html">macOS</a>. The <b class="hl">native application</b>,
+written in SwiftUI, runs on <a href="/ios.html">iPhone, iPad</a> and <a href="/mac.html">Mac</a>. Both share the same Rust core and the same features.</p>
+<p>The <b class="hl">command line clients</b> target <a href="/perl.html">Unix, Linux</a>, macOS and Windows: a Rust binary, and a Perl client that needs only the
+core modules of Perl 5.10 or later. Many Unixes are supported: Linux, FreeBSD, macOS, Solaris, AIX, Cygwin...</p>
+</div>
+
+<div class="panel">
+<p class="more">Blind hacker's DNS tunneling approach (Unix users only)</p>
+<p><b class="hl">When you can access really nothing but <code>dig</code> (or nslookup) and a Perl runtime, not even root-level permission.</b>
+And you need to set up a tunnel to the Internet. You can bootstrap a full VPN client and get an Internet access only with dig and a core Perl
+installation, anywhere, whenever you need it, for free. <a href="/hack.html">Read the full story here</a>, for future situations when everything else would be blocked...</p>
+<pre class="term">$ dig bootstrap.vpnoverdns.com txt +short</pre>
+</div>
+</div>
+<!--right panel end -->
+</div>

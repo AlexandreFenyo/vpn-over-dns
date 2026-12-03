@@ -1,0 +1,44 @@
+<div class="panel">
+<h2>VPN-over-DNS for macOS</h2>
+<p>Two applications are available on the Mac, with the same features and the same tunnel engine. Choose one:</p>
+<div class="two">
+<div>
+<h3>Native application</h3>
+<p>Written in SwiftUI, the same application as on <a href="/ios.html">iPhone and iPad</a>: native look, animated interface, menu bar item.</p>
+<p>Apple silicon, macOS 14 (Sonoma) or later.</p>
+<p><a class="btn" href="/download/VPN-over-DNS-Native-3.1.0-macos-arm64.dmg">Download (7.6&nbsp;MB)</a></p>
+</div>
+<div>
+<h3>Desktop application</h3>
+<p>The same application as on <a href="/pc.html">Windows</a>, with the same look everywhere: handy when you use several systems.</p>
+<p>Apple silicon and Intel, macOS 12 (Monterey) or later.</p>
+<p><a class="btn green" href="/download/VPN-over-DNS-GUI-3.1.0-macos.dmg">Download (26.9&nbsp;MB)</a></p>
+</div>
+</div>
+
+<h3>Installation</h3>
+<ol>
+<li>Download the disk image and check its SHA-256 checksum (<code>shasum -a 256 FILE.dmg</code>), given on the <a href="/download.html#mac">Download</a> page.</li>
+<li>Open it and drag the application to <i>Applications</i>.</li>
+<li>The applications are not notarized yet: the first time, macOS refuses to open them. Open <i>System Settings &gt; Privacy &amp; Security</i> and click <i>Open Anyway</i>,
+or remove the quarantine attribute in Terminal:
+<pre class="term">$ xattr -d com.apple.quarantine "/Applications/VPN-over-DNS.app"</pre></li>
+<li>Choose anonymous access or paste your token, then add your SSH hosts. See the <a href="/doc.html">manual</a>.</li>
+</ol>
+
+<h3>Your SSH configuration</h3>
+<p>Both applications read your keys in <code>~/.ssh</code> (id_ed25519, id_ecdsa, id_rsa, or any key you choose) and can import the hosts of your
+<code>~/.ssh/config</code>. Passwords, passphrases and the token are kept in the login keychain. Host keys are checked on the first connection
+and remembered (trust on first use).</p>
+
+<h3>Menu bar, launch at login</h3>
+<p>The applications put an item in the menu bar with the current rate. When the window is closed they keep running there, and the tunnels keep listening.
+They can start at login (<i>Settings</i>).</p>
+
+<h3>Command line client</h3>
+<p>For scripts and terminals: <a href="/download/vpnoverdns-cli-3.1.0-macos-arm64">vpnoverdns-cli-3.1.0-macos-arm64</a> (Apple silicon, single file):</p>
+<pre class="term">$ chmod +x vpnoverdns-cli-3.1.0-macos-arm64
+$ xattr -d com.apple.quarantine vpnoverdns-cli-3.1.0-macos-arm64
+$ ./vpnoverdns-cli-3.1.0-macos-arm64 -A -S your.server -o "-l user"</pre>
+<p>The Perl client runs too, with the Perl shipped with macOS: see <a href="/perl.html">Unix/Linux</a>.</p>
+</div>

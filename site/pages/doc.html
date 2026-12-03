@@ -1,0 +1,126 @@
+<div class="panel">
+<h2>User's manual</h2>
+<p>This manual covers the applications (Windows, macOS, iPhone, iPad: they share the same features) and the command line clients.</p>
+
+<h3>Table of contents</h3>
+<ul class="toc">
+<li><a href="#start">1- First steps</a></li>
+<li><a href="#anonymous">2- Anonymous access and accounts</a></li>
+<li><a href="#hosts">3- SSH hosts and authentication</a></li>
+<li><a href="#terminal">4- The SSH terminal</a></li>
+<li><a href="#forwards">5- Port forwarding and jump hosts</a></li>
+<li><a href="#persistent">6- Persistent sessions</a></li>
+<li><a href="#tunnels">7- Permanent tunnels</a></li>
+<li><a href="#direct">8- Direct SSH mode</a></li>
+<li><a href="#monitoring">9- Monitoring</a></li>
+<li><a href="#settings">10- Settings: resolver, encoding, throughput</a></li>
+<li><a href="#cli">11- Command line clients</a></li>
+</ul>
+
+<h3 id="start">1- First steps</h3>
+<p>At the first launch, the application checks the DNS path: it sends a few queries through your resolver to our name servers and
+shows the round-trip time. If this test fails, the network blocks the DNS too and no DNS tunnel is possible from there.
+Then choose <b class="hl">anonymous access</b> or paste <b class="hl">your token</b>, add an SSH host and open a terminal: the DNS session opens
+by itself at the first connection.</p>
+
+<h3 id="anonymous">2- Anonymous access and accounts</h3>
+<dl>
+<dt>Anonymous access</dt>
+<dd>No account, no setting: SSH only (TCP port 22, to any server on the Internet). As in 2012, the server closes each connection
+2 minutes after it opened, and the DNS session after 15 minutes: enough to look at a server, fix something, or start a long job in a
+<a href="#persistent">persistent session</a>, which the application reopens for you.</dd>
+<dt>Account (token)</dt>
+<dd>A token looks like <code>vod3_xxxxxxxx_yyyy...</code>. It gives access to the ports allowed for your account (22, 80, 443...),
+without time limit, within a monthly quota (100&nbsp;MB of traffic by default, reset on the 1st of each month; the applications show what is left).
+The token never travels in the DNS: only a key derived from it signs the session. Until the account portal opens,
+<a href="/contact.html">ask for an account</a>.</dd>
+<dt>2012-2016 accounts</dt>
+<dd>They still work with the legacy Perl client <a href="/vpnoverdns.pl">vpnoverdns.pl</a>; <a href="/mail4hotspot/app/getuuid">get the uuid of your legacy account</a>.</dd>
+</dl>
+
+<h3 id="hosts">3- SSH hosts and authentication</h3>
+<p>The <i>SSH hosts</i> tab lists your servers: name, address (name, IPv4 or IPv6), port and user. The applications can import the hosts of
+your <code>~/.ssh/config</code>. For each host, choose its authentication:</p>
+<ul class="list">
+<li><b>Default</b>: the authentication chosen in <i>Settings</i> for all the hosts set this way (the choice of new hosts).</li>
+<li><b>SSH key</b>: a private key file (OpenSSH format, ed25519, ECDSA or RSA). Its passphrase can be kept in the keychain or the credential
+store, or asked when needed. The applications can generate an ed25519 key and copy its public key, to paste in <code>~/.ssh/authorized_keys</code> on the server.</li>
+<li><b>Password</b>: kept in the keychain or asked at each connection. Keyboard-interactive authentication (one-time codes) is supported too.</li>
+<li><b>Standard keys</b>: <code>~/.ssh/id_ed25519</code>, <code>id_ecdsa</code>, then <code>id_rsa</code>, like ssh does.</li>
+</ul>
+<p>Host keys: at the first connection, the application shows the fingerprint of the server key and asks you to check it; it is then remembered
+(trust on first use). If the key changes later, you are warned: it may be an interception, or a reinstalled server.</p>
+
+<h3 id="terminal">4- The SSH terminal</h3>
+<p>Each host opens in a tab; several terminals can be open at once, to the same host or to different ones. The terminal is a full xterm-256color
+terminal: vi, emacs, htop, tmux, mouse, colours, copy and paste. A <i>startup command</i> can be given per host (for instance <code>htop</code>),
+as well as a theme and a font size. On iPhone and iPad, pinch the terminal to change the size of the text; a button brings it back to 100&nbsp;%.</p>
+
+<h3 id="forwards">5- Port forwarding and jump hosts</h3>
+<p>Each host can carry its own forwardings, opened with its SSH session, inside it:</p>
+<ul class="list">
+<li><b>Local (-L)</b>: a port of your device to an address seen from the server, for instance <code>8080 &rarr; intranet.local:80</code>.</li>
+<li><b>Remote (-R)</b>: a port of the server to an address seen from your device.</li>
+</ul>
+<p><b class="hl">Jump host (ProxyJump):</b> a host can be reached through another one. The first host is reached through the DNS tunnel, then the
+connection to the second one goes inside the first SSH session: this is how you reach machines on private networks, which our server
+never connects to directly.</p>
+
+<h3 id="persistent">6- Persistent sessions</h3>
+<p>A DNS tunnel may be cut: anonymous connections last 2 minutes, captive portals drop links, phones go to sleep. With a persistent session, the
+terminal runs inside <b>tmux</b>, <b>screen</b> or <b>zellij</b> on the server (<i>Auto</i> takes the first one installed): your programs keep running
+when the connection is lost.</p>
+<ul class="list">
+<li>Each terminal to a host has its own session on the server, named <code>name-1</code>, <code>name-2</code>... (the first free number).</li>
+<li>After a lost connection, the application reconnects by itself, up to 8 times over 4 minutes, and you find your screen again.</li>
+<li><i>Detach</i> keeps the tab with a <i>Resume</i> button; the session goes on on the server. Closing a terminal leaves its session there:
+the next terminal to that host finds it again. The tabs come back at the next launch.</li>
+<li>To quit without closing the session from the keyboard: detach (tmux: Ctrl-b d, screen: Ctrl-a d, zellij: Ctrl-o d). To end it, use
+<i>End</i> in the close menu of the tab.</li>
+</ul>
+
+<h3 id="tunnels">7- Permanent tunnels</h3>
+<p>The <i>Tunnels</i> tab forwards local ports to any host and port allowed for your account, without SSH: for instance local port 2222 to
+<code>my-server.example.com:22</code>, for your own ssh client, or port 8080 to a web server. A tunnel marked <i>at startup</i> listens as soon as
+the application starts; the DNS session is opened at the first local connection and closed a few minutes after the last one.
+Listen on <code>127.0.0.1</code> for this device only, or <code>0.0.0.0</code> for the whole local network.</p>
+
+<h3 id="direct">8- Direct SSH mode</h3>
+<p>When the network is routed to the Internet, the switch <i>Direct SSH, without DNS</i> (under the session state) makes new terminals connect
+straight to the hosts: much faster, no time limit, the same settings. The permanent tunnels still go through the DNS. The switch can be changed
+only while the DNS session is idle.</p>
+
+<h3 id="monitoring">9- Monitoring</h3>
+<p>The instrument panel shows the download rate on a logarithmic speedometer (orange needle, up to 5&nbsp;Mbit/s) and the upload rate (blue arc), a rate
+history (last minute, hour, day...), the round-trip time, the losses, the queries per second, the queries in flight, the DNS encoding in use and the
+resolver. The <i>Log</i> tab tells what the tunnel does.</p>
+
+<h3 id="settings">10- Settings: resolver, encoding, throughput</h3>
+<dl>
+<dt>Resolver</dt><dd>By default, the resolver of the system. The resolver weighs the most on the throughput: <i>Measure all</i> tests the usual ones
+(the system's, Google, Cloudflare, Quad9...) and offers the fastest working one. Some networks only let their own resolver through.</dd>
+<dt>Encoding</dt><dd><i>Auto</i> probes what the resolver lets through: TXT records (raw or base64), AAAA or A records, and the largest working DNS message.
+Force one only when <i>Auto</i> picks badly.</dd>
+<dt>Parallel queries</dt><dd>16 by default. Beyond 400 queries per second, public resolvers throttle the address of our server: higher is not always faster.</dd>
+</dl>
+
+<h3 id="cli">11- Command line clients</h3>
+<p>The Perl client <code>vpnoverdns3.pl</code> and the Rust client <code>vpnoverdns</code> (<code>vpnoverdns-cli.exe</code> on Windows) take the same options:</p>
+<pre class="term">vpnoverdns [-dv]                    -u TOKEN
+vpnoverdns [-dv]                    -A
+vpnoverdns [-dvsgA] [NUMERIC_OPTS] -L [bind_address:]port:host:hostport [...]
+vpnoverdns [-dvsA]  [NUMERIC_OPTS] -S host [-o ssh_options] [-C command] [-p port]
+vpnoverdns [-dv]    [NUMERIC_OPTS] -r NUM</pre>
+<dl>
+<dt>-u TOKEN</dt><dd>Saves your token (in <code>~/.vpnoverdns3</code>); call it once.</dd>
+<dt>-A</dt><dd>Anonymous mode: SSH (port 22) only, each connection closed after 2 minutes. Alone, saves this mode as the default; with -L or -S, for this run only.</dd>
+<dt>-L [bind_address:]port:host:hostport</dt><dd>Forwards a local port to host:hostport on the remote side, same meaning as <code>ssh -L</code>; may be repeated.</dd>
+<dt>-g</dt><dd>Lets other machines connect to the local forwarded ports (as <code>ssh -g</code>).</dd>
+<dt>-S host [-o ssh_options] [-C command] [-p port]</dt><dd>Starts <code>ssh</code> to host through the tunnel, for instance <code>-S myhost -o "-l root" -C date</code>;
+-p chooses the local port used (8081 by default).</dd>
+<dt>-r NUM</dt><dd>Measures the round-trip time with NUM requests.</dd>
+<dt>-d, -v, -s</dt><dd>Debug (every query), verbose output, silent (at most 4 parallel requests: lower throughput, less noise).</dd>
+<dt>NUMERIC_OPTS</dt><dd><code>-N IP</code> resolver (default: the system one), <code>-e ENC</code> encoding (auto, txt-raw, txt-b64, aaaa, a), <code>-z SIZE</code> maximum DNS message size (512 to 4096),
+<code>-P N</code> parallel requests (16), <code>-m N</code> bytes per request (128), <code>-a S</code> seconds before a request is lost (3), <code>-q N</code> requests per second (400).</dd>
+</dl>
+</div>
