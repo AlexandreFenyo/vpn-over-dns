@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../l10n.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -26,10 +27,10 @@ class LogPage extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          const Expanded(child: Text('Journal', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600))),
-          SecondaryButton('Copier pour le support', small: true, onPressed: () {
+          Expanded(child: Text(tr.tabLog, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600))),
+          SecondaryButton(tr.copyForSupport, small: true, onPressed: () {
             Clipboard.setData(ClipboardData(text: app.logs.map((l) => '${l.time.toIso8601String()} ${l.message}').join('\n')));
-            toast(context, 'Journal copié');
+            toast(context, tr.logCopied);
           }),
         ]),
         const SizedBox(height: 10),

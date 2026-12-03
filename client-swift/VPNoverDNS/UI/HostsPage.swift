@@ -87,14 +87,14 @@ struct HostsPage: View {
     private func row(_ h: HostDef) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 6) {
-                Text(h.title.isEmpty ? "(sans nom)" : h.title).font(.system(size: 13, weight: .semibold))
+                Text(h.title.isEmpty ? L("(sans nom)") : h.title).font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(h.title.isEmpty ? C.muted : C.text).lineLimit(1)
                 if app.hostDrafts[h.id] != nil {
                     Circle().fill(C.accent).frame(width: 6, height: 6).help("Modifications non enregistrées")
                         .transition(.scale)
                 }
             }
-            Text(h.userAtHost.isEmpty ? "à compléter" : h.userAtHost).font(.mono(12)).foregroundStyle(C.muted).lineLimit(1)
+            Text(h.userAtHost.isEmpty ? L("à compléter") : h.userAtHost).font(.mono(12)).foregroundStyle(C.muted).lineLimit(1)
         }
         .animation(.smooth, value: app.hostDrafts[h.id] != nil)
     }
@@ -131,7 +131,7 @@ struct HostsPage: View {
             }
             Button { addHost() } label: { Text("+ Nouvel hôte").frame(maxWidth: .infinity) }.buttonStyle(OutlineButtonStyle())
             #if os(macOS)
-            Button("Importer ~/.ssh/config") { importConfig() }.buttonStyle(OutlineButtonStyle(small: true)).help("Importe les hôtes de ~/.ssh/config")
+            Button(L("Importer \("~/.ssh/config")")) { importConfig() }.buttonStyle(OutlineButtonStyle(small: true)).help(L("Importe les hôtes de \("~/.ssh/config")"))
             #endif
         }
         .padding(16)
@@ -147,7 +147,7 @@ struct HostsPage: View {
     /// A copy of the host (settings, forwardings, known host key, password and passphrase), just below it, selected.
     private func duplicate(_ h: HostDef) {
         var base = h.title.replacingOccurrences(of: #"\s*(#\d+|\(copie\))$"#, with: "", options: .regularExpression).trimmed
-        if base.isEmpty { base = "Hôte" }
+        if base.isEmpty { base = L("Hôte") }
         let names = Set(app.store.hosts.map(\.title))
         var n = 1
         while names.contains("\(base) #\(n)") { n += 1 }
@@ -165,7 +165,7 @@ struct HostsPage: View {
 
     private func importConfig() {
         guard let text = try? String(contentsOfFile: Paths.expand("~/.ssh/config"), encoding: .utf8) else {
-            app.showToast("~/.ssh/config introuvable")
+            app.showToast(L("\("~/.ssh/config") introuvable"))
             return
         }
         var added = 0
@@ -174,7 +174,7 @@ struct HostsPage: View {
             added += 1
         }
         app.store.save()
-        app.showToast("\(added) hôte(s) importé(s) de ~/.ssh/config")
+        app.showToast(L("\(added) hôtes importés de ~/.ssh/config"))
     }
 }
 
@@ -272,7 +272,7 @@ struct HostForm: View {
         if h.fingerprint == nil { h.fingerprint = saved.fingerprint; h.fingerprintDate = saved.fingerprintDate }
         app.saveHost(h)
         app.hostDrafts[h.id] = nil
-        app.showToast("Hôte « \(h.title) » enregistré")
+        app.showToast(L("Hôte « \(h.title) » enregistré"))
     }
 
     // MARK: header
@@ -281,7 +281,7 @@ struct HostForm: View {
         let openMissing = !missing.isEmpty ? missing : (dirty ? saved.missing : [])
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Text(h.title.isEmpty ? "Nouvel hôte" : h.title).font(.system(size: 20, weight: .semibold)).lineLimit(1)
+                Text(h.title.isEmpty ? L("Nouvel hôte") : h.title).font(.system(size: 20, weight: .semibold)).lineLimit(1)
                     .contentTransition(.interpolate)
                 if dirty {
                     Text("● Modifications non enregistrées").font(.system(size: 12.5)).foregroundStyle(C.accent)
@@ -303,7 +303,7 @@ struct HostForm: View {
                     Button("Enregistrer") { withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { save() } }
                         .buttonStyle(AccentButtonStyle())
                         .disabled(!missing.isEmpty)
-                        .help(missing.isEmpty ? "" : "À remplir avant d’enregistrer : \(missing.joined(separator: ", "))")
+                        .help(missing.isEmpty ? "" : L("À remplir avant d’enregistrer : \(missing.joined(separator: ", "))"))
                         .keyboardShortcut("s", modifiers: .command)
                 }
                 .transition(.move(edge: .top).combined(with: .opacity))
@@ -330,8 +330,8 @@ struct HostForm: View {
         .buttonStyle(.plain)
         .disabled(!openMissing.isEmpty)
         .opacity(openMissing.isEmpty ? 1 : 0.4)
-        .help(!openMissing.isEmpty ? "À remplir\(missing.isEmpty ? " (réglages enregistrés)" : "") : \(openMissing.joined(separator: ", "))"
-            : (dirty ? "Ouvre le terminal avec les réglages enregistrés ; vos modifications restent dans le formulaire" : ""))
+        .help(!openMissing.isEmpty ? (missing.isEmpty ? L("À remplir (réglages enregistrés) : \(openMissing.joined(separator: ", "))") : L("À remplir : \(openMissing.joined(separator: ", "))"))
+            : (dirty ? L("Ouvre le terminal avec les réglages enregistrés ; vos modifications restent dans le formulaire") : ""))
     }
 
     // MARK: form
@@ -390,7 +390,7 @@ struct HostForm: View {
                 h.theme = String(p[0]); h.fontSize = Double(p[1]) ?? 13
             })) {
                 ForEach(["night", "light"], id: \.self) { t in
-                    ForEach([12, 13, 14, 16], id: \.self) { s in Text("\(t == "night" ? "Nuit" : "Clair") · \(s) pt").tag("\(t)/\(s)") }
+                    ForEach([12, 13, 14, 16], id: \.self) { s in Text(L("\(t == "night" ? L("Nuit") : L("Clair")) · \(s) pt")).tag("\(t)/\(s)") }
                 }
             }
             .labelsHidden()
@@ -441,21 +441,21 @@ struct HostForm: View {
 
     private var defaultAuthText: String {
         let s = app.settings
-        return s.defaultAuth == "key" ? "clé \(Paths.shown(s.defaultKeyPath))" : "clés standard (id_ed25519, id_ecdsa, id_rsa)"
+        return s.defaultAuth == "key" ? L("clé \(Paths.shown(s.defaultKeyPath))") : L("clés standard (id_ed25519, id_ecdsa, id_rsa)")
     }
 
     private var publicKeyRow: some View {
         HStack(spacing: 8) {
-            Text(publicKey.map(shortKey) ?? "pas de clé publique").font(.mono(12)).foregroundStyle(C.text2).lineLimit(1)
+            Text(publicKey.map(shortKey) ?? L("pas de clé publique")).font(.mono(12)).foregroundStyle(C.text2).lineLimit(1)
             if let pk = publicKey {
-                Button("Copier la clé publique") { copyToClipboard(pk); app.showToast("Clé publique copiée") }
+                Button("Copier la clé publique") { copyToClipboard(pk); app.showToast(L("Clé publique copiée")) }
                     .buttonStyle(OutlineButtonStyle(small: true))
             }
             Button("Générer une nouvelle clé") {
                 let stored = h.keyPath.trimmed.isEmpty ? "~/.ssh/id_ed25519_vpnoverdns" : h.keyPath.trimmed
-                let msg = AppState.generateKey(stored, secret)
+                let (usable, msg) = AppState.generateKey(stored, secret)
                 app.showToast(msg)
-                if msg.hasPrefix("Clé créée") || msg.contains("existe déjà") {
+                if usable {
                     h.keyPath = stored
                     publicKey = AppState.publicKey(stored)
                 }
@@ -467,7 +467,7 @@ struct HostForm: View {
     private var fingerprintRow: some View {
         HStack(spacing: 10) {
             Text("Empreinte du serveur :").font(.system(size: 12)).foregroundStyle(C.muted)
-            Text(saved.fingerprint ?? "enregistrée à la première connexion").font(.mono(12))
+            Text(saved.fingerprint ?? L("enregistrée à la première connexion")).font(.mono(12))
                 .foregroundStyle(saved.fingerprint == nil ? C.muted : C.greenText).lineLimit(1).textSelection(.enabled)
             if let d = saved.fingerprintDate { Text("· vue le \(d)").font(.system(size: 12)).foregroundStyle(C.muted) }
             if saved.fingerprint != nil {
@@ -500,8 +500,8 @@ struct HostForm: View {
         }
     }
 
-    private static let persistLabels = [("off", "Non"), ("auto", "Auto (tmux, screen ou zellij)"), ("tmux", "tmux"),
-                                        ("screen", "screen"), ("zellij", "zellij")]
+    private static let persistLabels: [(String, LocalizedStringKey)] = [("off", "Non"), ("auto", "Auto (tmux, screen ou zellij)"), ("tmux", "tmux"),
+                                                                        ("screen", "screen"), ("zellij", "zellij")]
 
     private var persistence: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -510,14 +510,10 @@ struct HostForm: View {
                 VStack(spacing: 14) { persistPicker; sessionField }
             }
             let n = sanitizeSessionName(h.sessionName)
+            let autoNote = h.persist == "auto" ? L("Auto prend le premier outil installé sur le serveur ; s’il n’y en a aucun, un shell normal.") + " " : ""
             Text(h.persist == "off"
-                 ? "Avec une session persistante, vos programmes continuent sur le serveur quand la connexion est perdue, et la session peut être reprise : "
-                    + "l’application se reconnecte toute seule et vous retrouvez votre écran."
-                 : "Chaque terminal vers cet hôte a sa propre session sur le serveur : « \(n)-1 », « \(n)-2 »… (le premier numéro libre), "
-                    + "créée si elle n’existe pas (la commande au démarrage n’est lancée qu’à sa création). Connexion perdue : reconnexion automatique, "
-                    + "jusqu’à 8 tentatives sur 4 minutes. Un terminal fermé laisse sa session sur le serveur : le prochain terminal la retrouve. "
-                    + (h.persist == "auto" ? "Auto prend le premier outil installé sur le serveur ; s’il n’y en a aucun, un shell normal. " : "")
-                    + "Pour quitter sans fermer la session : détacher (tmux : Ctrl-b d, screen : Ctrl-a d, zellij : Ctrl-o d).")
+                 ? L("Avec une session persistante, vos programmes continuent sur le serveur quand la connexion est perdue, et la session peut être reprise : l’application se reconnecte toute seule et vous retrouvez votre écran.")
+                 : L("Chaque terminal vers cet hôte a sa propre session sur le serveur : « \(n)-1 », « \(n)-2 »… (le premier numéro libre), créée si elle n’existe pas (la commande au démarrage n’est lancée qu’à sa création). Connexion perdue : reconnexion automatique, jusqu’à 8 tentatives sur 4 minutes. Un terminal fermé laisse sa session sur le serveur : le prochain terminal la retrouve. \(autoNote)Pour quitter sans fermer la session : détacher (tmux : Ctrl-b d, screen : Ctrl-a d, zellij : Ctrl-o d)."))
                 .font(.system(size: 12.5)).foregroundStyle(C.muted)
                 .contentTransition(.opacity)
         }
@@ -549,13 +545,13 @@ struct HostForm: View {
         let home = NSHomeDirectory()
         h.keyPath = p.hasPrefix(home + "/") ? "~" + p.dropFirst(home.count) : p
         #else
-        guard let data = try? Data(contentsOf: url) else { app.showToast("Lecture impossible"); return }
+        guard let data = try? Data(contentsOf: url) else { app.showToast(L("Lecture impossible")); return }
         let dest = Paths.sshDir.appendingPathComponent(url.lastPathComponent)
         if !FileManager.default.fileExists(atPath: dest.path) {
             FileManager.default.createFile(atPath: dest.path, contents: data, attributes: [.posixPermissions: 0o600])
         }
         h.keyPath = "~/.ssh/" + url.lastPathComponent
-        app.showToast("Clé importée : \(url.lastPathComponent)")
+        app.showToast(L("Clé importée : \(url.lastPathComponent)"))
         #endif
         publicKey = AppState.publicKey(h.keyPath)
     }
@@ -569,7 +565,7 @@ func shortKey(_ k: String) -> String {
 
 /// A private key path: typed, chosen among the keys of the SSH folder, or imported (Files on iOS).
 struct KeyPathField: View {
-    var label: String
+    var label: LocalizedStringKey
     @Binding var path: String
     @Binding var importing: Bool
 

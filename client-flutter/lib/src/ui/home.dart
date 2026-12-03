@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../l10n.dart';
 import 'hosts_page.dart';
 import 'left_panel.dart';
 import 'log_page.dart';
@@ -14,10 +15,13 @@ class Home extends StatelessWidget {
   const Home({super.key, required this.app});
   final AppState app;
 
-  static const tabs = [('terminal', 'Terminal'), ('hosts', 'Hôtes SSH'), ('tunnels', 'Tunnels'), ('settings', 'Réglages'), ('log', 'Journal')];
+  static List<(String, String)> get tabs =>
+      [('terminal', tr.tabTerminal), ('hosts', tr.tabHosts), ('tunnels', tr.tabTunnels), ('settings', tr.tabSettings), ('log', tr.tabLog)];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuilt when the language changes (the texts come from [tr])
+    return Scaffold(
         body: ListenableBuilder(
           listenable: app,
           builder: (context, _) {
@@ -33,7 +37,7 @@ class Home extends StatelessWidget {
                       for (final (id, label) in tabs) _tab(id, label),
                       const Spacer(),
                       if (app.quotaLimit != null && app.quotaUsed != null && app.quotaUsed! >= app.quotaLimit!)
-                        const Text('quota du mois atteint', style: TextStyle(fontSize: 12, color: C.redText)),
+                        Text(tr.quotaReached, style: const TextStyle(fontSize: 12, color: C.redText)),
                     ]),
                   ),
                   Expanded(child: _page()),
@@ -43,6 +47,7 @@ class Home extends StatelessWidget {
           },
         ),
       );
+  }
 
   Widget _tab(String id, String label) {
     final on = app.tab == id;

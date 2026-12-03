@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:xterm/xterm.dart';
 
 import 'app_state.dart';
+import 'l10n.dart';
 import 'model.dart';
 import 'persist.dart';
 import 'screen_snapshot.dart';
@@ -43,8 +44,7 @@ class SshTerminal {
         if (f != null && f.existsSync()) saved = f.readAsStringSync();
       } catch (_) {}
       if (saved == null || saved.isEmpty) {
-        _say('Session « $sessionLabel » détachée : elle continue sur ${host.title} et pourra être reprise (bouton Reprendre).',
-            warn: true);
+        _say(tr.sayDetachedHost(sessionLabel, host.title), warn: true);
       } else {
         final screen = saved;
         terminal.onResize = (w, h, pw, ph) {
@@ -79,7 +79,7 @@ class SshTerminal {
 
   bool get persistent => host.persist != 'off';
 
-  String get persistLabel => host.persist == 'auto' ? 'tmux, screen ou zellij' : host.persist;
+  String get persistLabel => host.persist == 'auto' ? tr.persistToolsAuto : host.persist;
 
   String get title => persistent ? '${host.userAtHost} #$sessionNumber' : host.userAtHost;
 
@@ -97,15 +97,14 @@ class SshTerminal {
   Future<void> open() async {
     final started = DateTime.now();
     try {
-      if (!app.settings.direct) _say('Connexion à ${host.host}:${host.port} par le tunnel DNS…');
+      if (!app.settings.direct) _say(tr.sayConnectingDns(host.host, host.port));
       final client = await _connect(host, 0);
       final elapsed = DateTime.now().difference(started).inMilliseconds / 1000;
-      _say('Session SSH établie en ${elapsed.toStringAsFixed(1).replaceAll('.', ',')} s');
+      _say(tr.sayEstablished(elapsed.toStringAsFixed(1).replaceAll('.', decimalSeparator)));
       final pty = SSHPtyConfig(width: terminal.viewWidth, height: terminal.viewHeight);
       final SSHSession session;
       if (persistent) {
-        _say('Session persistante « $sessionLabel » ($persistLabel) : '
-            'si la connexion est perdue, elle continue sur le serveur et sera reprise à la reconnexion.');
+        _say(tr.sayPersistent(sessionLabel, persistLabel));
         session = await client.execute(persistCommand(host.persist, sessionLabel, host.startupCommand), pty: pty);
       } else {
         session = await client.shell(pty: pty);
@@ -133,26 +132,24 @@ class SshTerminal {
         if (persistent && session.exitCode == null && session.exitSignal == null) {
           if (app.anonymousReached(connectedAt)) {
             // cut by the anonymous limit: not reopened behind the user's back, Resume reopens it
-            _toDetached('${app.anonymousLimitText}. La session « $sessionLabel » continue sur le serveur : '
-                'Reprendre la rouvre (pour ${app.anonymousConnectionSeconds} s), votre jeton supprime la limite.');
+            _toDetached(tr.sayAnonCut(app.anonymousLimitText, sessionLabel, app.anonymousConnectionSeconds));
           } else if (app.disconnectedByUser) {
-            _toDetached('Déconnecté. La session « $sessionLabel » continue sur le serveur et pourra être reprise (bouton Reprendre).');
+            _toDetached(tr.sayDisconnected(sessionLabel));
           } else {
             _cleanup();
-            _scheduleRetry('Connexion perdue');
+            _scheduleRetry(tr.sayConnectionLost);
           }
           return;
         }
         // the program ended: detached (Ctrl-b d...) if the session is still on the server, else ended
         if (persistent && await _stillOnServer(client)) {
-          _toDetached('Session « $sessionLabel » détachée : elle continue sur le serveur et pourra être reprise (bouton Reprendre).');
+          _toDetached(tr.sayDetached(sessionLabel));
           return;
         }
         {
-          _say('Session terminée.');
+          _say(tr.sayEnded);
           if (app.anonymousReached(connectedAt)) {
-            _say('${app.anonymousLimitText}. Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte VPN-over-DNS '
-                'et décochez « Mode anonyme ».', warn: true);
+            _say(tr.sayAnonLimit(app.anonymousLimitText), warn: true);
           }
           _set(TermState.closed);
           _cleanup();
@@ -165,11 +162,11 @@ class SshTerminal {
     } catch (e) {
       if (_retries > 0 && !_closed && !app.disconnectedByUser) {
         _cleanup();
-        _scheduleRetry('Échec : $e');
+        _scheduleRetry(tr.sayFailed('$e'));
         return;
       }
-      _say('Échec : $e', error: true);
-      app.log('Terminal ${host.userAtHost} : $e', LogKind.error);
+      _say(tr.sayFailed('$e'), error: true);
+      app.log('${tr.tabTerminal} ${host.userAtHost} : $e', LogKind.error);
       _set(TermState.failed, '$e');
       _cleanup();
     }
@@ -177,16 +174,16 @@ class SshTerminal {
 
   /// SSH client to h, through the DNS tunnel, or through its jump host (ProxyJump) when it has one.
   Future<SSHClient> _connect(HostDef h, int depth) async {
-    if (depth > 3) throw 'trop de rebonds (ProxyJump)';
+    if (depth > 3) throw tr.errTooManyJumps;
     final jump = app.hostById(h.jumpHostId);
     final SSHSocket socket;
     if (jump != null) {
-      _say('Rebond par ${jump.userAtHost}…');
+      _say(tr.sayJump(jump.userAtHost));
       final jc = await _connect(jump, depth + 1);
       socket = await jc.forwardLocal(h.host, h.port);
     } else if (app.settings.direct) {
       // routed network: straight to the host, no DNS tunnel (no anonymous limit)
-      _say('Connexion directe à ${h.host}:${h.port} (sans le tunnel DNS)…');
+      _say(tr.sayDirect(h.host, h.port));
       connectedAt = null;
       direct = true;
       socket = await SSHSocket.connect(h.host, h.port, timeout: const Duration(seconds: 20));
@@ -223,20 +220,20 @@ class SshTerminal {
     for (final p in paths) {
       final f = File(expandHome(p));
       if (!await f.exists()) {
-        if (auth == 'key') _say('Clé introuvable : ${shownPath(p)}', error: true);
+        if (auth == 'key') _say(tr.sayKeyMissing(shownPath(p)), error: true);
         continue;
       }
       final pem = await f.readAsString();
       String? passphrase;
       if (SSHKeyPair.isEncryptedPem(pem)) {
         passphrase = await Secrets.read(passKey);
-        passphrase ??= await _ask('Passphrase de la clé ${shownPath(p)}', obscure: true);
+        passphrase ??= await _ask(tr.askPassphrase(shownPath(p)), obscure: true);
         if (passphrase == null) continue;
       }
       try {
         out.addAll(SSHKeyPair.fromPem(pem, passphrase));
       } catch (e) {
-        _say('Clé $p illisible : $e', error: true);
+        _say(tr.sayKeyUnreadable(p, '$e'), error: true);
       }
     }
     return out;
@@ -245,7 +242,7 @@ class SshTerminal {
   Future<String?> _password(HostDef h) async {
     final saved = await Secrets.read(Secrets.hostPassword(h.id));
     if (saved != null && saved.isNotEmpty) return saved;
-    return _ask('Mot de passe de ${h.userAtHost}', obscure: true);
+    return _ask(tr.askPassword(h.userAtHost), obscure: true);
   }
 
   /// OpenSSH style: SHA256:base64 (or MD5 hex for a 16-byte digest).
@@ -274,22 +271,22 @@ class SshTerminal {
       context: ctx,
       barrierDismissible: false,
       builder: (c) => AlertDialog(
-        title: Text(changed ? 'La clé de ${h.host} a changé !' : 'Première connexion à ${h.host}',
+        title: Text(changed ? tr.hostKeyChangedTitle(h.host) : tr.hostKeyFirstTitle(h.host),
             style: TextStyle(fontSize: 17, color: changed ? C.redText : C.text)),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(changed
-              ? 'La clé présentée diffère de celle enregistrée. C’est peut-être une attaque (interception) ou une réinstallation du serveur.'
-              : 'Vérifiez l’empreinte de la clé du serveur avant de l’accepter :'),
+              ? tr.hostKeyChangedBody
+              : tr.hostKeyFirstBody),
           const SizedBox(height: 12),
           SelectableText(fp, style: mono(size: 12, color: changed ? C.redText : C.greenText)),
           if (changed) ...[
             const SizedBox(height: 8),
-            SelectableText('Enregistrée : ${h.fingerprint}', style: mono(size: 12, color: C.muted)),
+            SelectableText(tr.hostKeyStored('${h.fingerprint}'), style: mono(size: 12, color: C.muted)),
           ],
         ]),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Refuser')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(changed ? 'Remplacer la clé' : 'Accepter')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr.refuse)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(changed ? tr.replaceKey : tr.accept)),
         ],
       ),
     );
@@ -318,8 +315,8 @@ class SshTerminal {
           ]),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Annuler')),
-          FilledButton(onPressed: () => Navigator.pop(c, ctl.text), child: const Text('OK')),
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(tr.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, ctl.text), child: Text(tr.ok)),
         ],
       ),
     );
@@ -338,11 +335,11 @@ class SshTerminal {
             sock.destroy();
           }
         });
-        _say('Redirection locale 127.0.0.1:${f.listenPort} → ${f.targetHost}:${f.targetPort}');
+        _say(tr.sayForwardLocal(f.listenPort, f.targetHost, f.targetPort));
       } else {
         final fwd = await client.forwardRemote(port: f.listenPort);
         if (fwd == null) {
-          _say('Redirection distante du port ${f.listenPort} refusée par le serveur', error: true);
+          _say(tr.sayForwardRemoteRefused(f.listenPort), error: true);
           return;
         }
         fwd.connections.listen((ch) async {
@@ -353,10 +350,10 @@ class SshTerminal {
             ch.close();
           }
         });
-        _say('Redirection distante port ${f.listenPort} du serveur → ${f.targetHost}:${f.targetPort}');
+        _say(tr.sayForwardRemote(f.listenPort, f.targetHost, f.targetPort));
       }
     } catch (e) {
-      _say('Redirection ${f.type} ${f.listenPort} impossible : $e', error: true);
+      _say(tr.sayForwardFailed(f.type, f.listenPort, '$e'), error: true);
     }
   }
 
@@ -383,13 +380,11 @@ class SshTerminal {
   /// After a lost connection, reconnects (and so reattaches to the persistent session) with growing delays.
   void _scheduleRetry(String why) {
     if (_retries >= _retryDelays.length) {
-      _toDetached('$why : abandon après ${_retryDelays.length} tentatives. La session « $sessionLabel » '
-          'continue sur le serveur et pourra être reprise (bouton Reprendre).');
+      _toDetached(tr.sayGiveUp(why, _retryDelays.length, sessionLabel));
       return;
     }
     final d = _retryDelays[_retries++];
-    _say('$why : reconnexion dans $d s (tentative $_retries/${_retryDelays.length}), la session continue sur le serveur et sera reprise…',
-        warn: true);
+    _say(tr.sayRetry(why, d, _retries, _retryDelays.length), warn: true);
     _set(TermState.connecting);
     _retryTimer = Timer(Duration(seconds: d), () {
       if (!_closed) open();
@@ -406,8 +401,8 @@ class SshTerminal {
   Future<void> endPersistentSession() async {
     _retryTimer?.cancel();
     final reconnect = !connected;
-    _say('Fin de la session « $sessionLabel » sur le serveur${reconnect ? ' (nouvelle connexion)' : ''}…');
-    _why = reconnect ? 'Pour terminer la session « $sessionLabel » sur le serveur, une connexion est rouverte.' : null;
+    _say(reconnect ? tr.sayEndingNew(sessionLabel) : tr.sayEnding(sessionLabel));
+    _why = reconnect ? tr.askWhyEnd(sessionLabel) : null;
     try {
       final c = _clients.isNotEmpty ? _clients.last : await _connect(host, 0);
       final s = await c.execute(killPersistentCommand(sessionLabel));
@@ -415,10 +410,7 @@ class SshTerminal {
     } catch (e) {
       // the tab is closed anyway (the user asked for it); a session left on the server comes back as a
       // detached tab at the next connection to this host (_discover)
-      app.log(
-          'La session « $sessionLabel » sur ${host.title} n’a pas pu être terminée ($e) : l’onglet est fermé, '
-          'mais elle peut continuer sur le serveur (elle réapparaîtra détachée à la prochaine connexion à cet hôte).',
-          LogKind.warn);
+      app.log(tr.logEndFailed(sessionLabel, host.title, '$e'), LogKind.warn);
     } finally {
       _why = null;
     }
@@ -435,13 +427,13 @@ class SshTerminal {
   void cancelRetry() {
     if (_retryTimer?.isActive ?? false) {
       _retryTimer!.cancel();
-      _toDetached('Reconnexion annulée. La session « $sessionLabel » continue sur le serveur et pourra être reprise (bouton Reprendre).');
+      _toDetached(tr.sayRetryCancelled(sessionLabel));
     }
   }
 
   /// The user detaches the terminal: the tab stays, the session goes on running on the server.
   void detach() {
-    _toDetached('Session « $sessionLabel » détachée : elle continue sur le serveur et pourra être reprise (bouton Reprendre).');
+    _toDetached(tr.sayDetached(sessionLabel));
   }
 
   void _toDetached(String message) {
@@ -529,7 +521,7 @@ class SshTerminal {
   Future<void> reconnect() async {
     app.disconnectedByUser = false;
     _retryTimer?.cancel();
-    if (state == TermState.detached) _say('Reprise de la session « $sessionLabel »…');
+    if (state == TermState.detached) _say(tr.sayResuming(sessionLabel));
     _retries = 0;
     _cleanup();
     _set(TermState.connecting);

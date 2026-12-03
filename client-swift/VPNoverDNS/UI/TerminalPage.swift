@@ -87,10 +87,8 @@ struct TerminalPage: View {
             }
         } message: {
             if let t = ending {
-                Text("Les programmes qui tournent dans cette session sur \(t.host.title) seront arrêtés."
-                    + (t.connected ? "" : "\n\nL’onglet n’est pas connecté : une connexion sera rouverte pour cela "
-                        + "(mot de passe ou passphrase demandés s’ils ne sont pas enregistrés). Si elle échoue, "
-                        + "l’onglet est fermé quand même et la session peut rester sur le serveur."))
+                Text(verbatim: L("Les programmes qui tournent dans cette session sur \(t.host.title) seront arrêtés.")
+                    + (t.connected ? "" : "\n\n" + L("L’onglet n’est pas connecté : une connexion sera rouverte pour cela (mot de passe ou passphrase demandés s’ils ne sont pas enregistrés). Si elle échoue, l’onglet est fermé quand même et la session peut rester sur le serveur.")))
             }
         }
     }
@@ -240,7 +238,7 @@ struct TerminalPage: View {
         } else {
             Menu {
                 ForEach(hosts) { h in
-                    Button(h.missing.isEmpty ? h.title : "\(h.title) (à compléter)") { app.openTerminal(h) }.disabled(!h.missing.isEmpty)
+                    Button(h.missing.isEmpty ? h.title : L("\(h.title) (à compléter)")) { app.openTerminal(h) }.disabled(!h.missing.isEmpty)
                 }
                 if hosts.isEmpty { Text("Aucun hôte : ajoutez-en dans « Hôtes SSH »") }
             } label: { box }
@@ -277,15 +275,16 @@ struct TerminalPage: View {
         let left = t.anonymousSecondsLeft
         switch t.state {
         case .connecting:
-            return [(app.settings.direct ? "connexion directe…" : "connexion par le tunnel DNS…", C.muted)]
+            return [(app.settings.direct ? L("connexion directe…") : L("connexion par le tunnel DNS…"), C.muted)]
         case .open:
-            var l = [("\(t.direct ? "SSH direct, sans DNS" : "via le tunnel DNS")\(t.host.fingerprint != nil ? " · empreinte vérifiée" : "")", C.muted)]
-            if t.persistent { l.append(("session persistante « \(t.sessionLabel) »", C.muted)) }
-            if let left { l.append(("connexion anonyme coupée dans \(mmss(left))", left <= 20 ? C.accent : C.warnText)) }
+            let via = t.direct ? L("SSH direct, sans DNS") : L("via le tunnel DNS")
+            var l = [(t.host.fingerprint != nil ? L("\(via) · empreinte vérifiée") : via, C.muted)]
+            if t.persistent { l.append((L("session persistante « \(t.sessionLabel) »"), C.muted)) }
+            if let left { l.append((L("connexion anonyme coupée dans \(mmss(left))"), left <= 20 ? C.accent : C.warnText)) }
             return l
-        case .closed: return [("session terminée", C.muted)]
-        case .detached: return [("session « \(t.sessionLabel) » détachée", C.warnText), ("elle continue sur le serveur", C.muted)]
-        case .failed: return [("échec de la connexion", C.redText)]
+        case .closed: return [(L("session terminée"), C.muted)]
+        case .detached: return [(L("session « \(t.sessionLabel) » détachée"), C.warnText), (L("elle continue sur le serveur"), C.muted)]
+        case .failed: return [(L("échec de la connexion"), C.redText)]
         }
     }
 
@@ -325,11 +324,10 @@ private struct FlowButtons: View {
     var hosts: [HostDef]
     var open: (HostDef) -> Void
     var body: some View {
-        let cols = [GridItem(.adaptive(minimum: 150), spacing: 8)]
-        LazyVGrid(columns: cols, spacing: 8) {
+        CenteredFlow(spacing: 8) {
             ForEach(hosts) { h in
                 Button { open(h) } label: {
-                    Label(h.title.isEmpty ? "(sans nom)" : h.title, systemImage: "terminal").lineLimit(1)
+                    Label(h.title.isEmpty ? L("(sans nom)") : h.title, systemImage: "terminal").lineLimit(1)
                 }
                 .buttonStyle(OutlineButtonStyle())
                 .disabled(!h.missing.isEmpty)
@@ -337,5 +335,63 @@ private struct FlowButtons: View {
             }
         }
         .frame(maxWidth: 640)
+    }
+}
+
+/// Lays its views out in rows, as many as fit in the width, each row centered.
+private struct CenteredFlow: Layout {
+    var spacing: CGFloat = 8
+
+    private func rows(_ sizes: [CGSize], _ width: CGFloat) -> [[Int]] {
+        var rows: [[Int]] = [[]]
+        var x: CGFloat = 0
+        for (i, s) in sizes.enumerated() {
+            if !rows[rows.count - 1].isEmpty && x + spacing + s.width > width {
+                rows.append([]); x = 0
+            }
+            x += (rows[rows.count - 1].isEmpty ? 0 : spacing) + s.width
+            rows[rows.count - 1].append(i)
+        }
+        return rows
+    }
+
+    private func rowWidth(_ r: [Int], _ sizes: [CGSize]) -> CGFloat {
+        var w: CGFloat = 0
+        for i in r { w += sizes[i].width }
+        return w + spacing * CGFloat(max(0, r.count - 1))
+    }
+
+    private func rowHeight(_ r: [Int], _ sizes: [CGSize]) -> CGFloat {
+        var h: CGFloat = 0
+        for i in r { h = max(h, sizes[i].height) }
+        return h
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? .infinity
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        var w: CGFloat = 0, h: CGFloat = 0
+        let rs = rows(sizes, width)
+        for r in rs {
+            w = max(w, rowWidth(r, sizes))
+            h += rowHeight(r, sizes)
+        }
+        h += spacing * CGFloat(max(0, rs.count - 1))
+        return CGSize(width: min(w, width), height: h)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        var y = bounds.minY
+        for r in rows(sizes, bounds.width) {
+            let rh = rowHeight(r, sizes)
+            var x = bounds.minX + (bounds.width - rowWidth(r, sizes)) / 2
+            for i in r {
+                let s = sizes[i]
+                subviews[i].place(at: CGPoint(x: x, y: y + (rh - s.height) / 2), proposal: ProposedViewSize(s))
+                x += s.width + spacing
+            }
+            y += rh + spacing
+        }
     }
 }

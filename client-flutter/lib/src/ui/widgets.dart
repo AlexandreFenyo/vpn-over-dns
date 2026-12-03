@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n.dart';
 import 'theme.dart';
 
 class Panel extends StatelessWidget {
@@ -41,11 +42,11 @@ class FieldLabel extends StatelessWidget {
 /// A labelled text field.
 /// Decoration of a text field; [missing] (required and not validly filled): red border, tinted background, red
 /// cross with [problem] as its tooltip.
-InputDecoration fieldDecoration({String? hint, bool missing = false, String problem = 'Obligatoire'}) => missing
+InputDecoration fieldDecoration({String? hint, bool missing = false, String? problem}) => missing
     ? InputDecoration(
         hintText: hint,
         fillColor: C.warnBg,
-        suffixIcon: Tooltip(message: problem, child: const Icon(Icons.cancel, size: 17, color: C.red)),
+        suffixIcon: Tooltip(message: problem ?? tr.requiredField, child: const Icon(Icons.cancel, size: 17, color: C.red)),
         suffixIconConstraints: const BoxConstraints(minWidth: 30, minHeight: 20),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: C.red, width: 1.4)),
@@ -162,15 +163,15 @@ class Banner2 extends StatelessWidget {
       );
 }
 
-Future<bool> confirm(BuildContext context, String title, String message, {String ok = 'Confirmer'}) async {
+Future<bool> confirm(BuildContext context, String title, String message, {String? ok}) async {
   final r = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
       title: Text(title, style: const TextStyle(fontSize: 17)),
       content: Text(message, style: const TextStyle(color: C.text2)),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annuler')),
-        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(ok)),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(ok ?? tr.ok)),
       ],
     ),
   );

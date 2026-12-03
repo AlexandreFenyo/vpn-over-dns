@@ -14,6 +14,7 @@ import 'package:window_manager/legacy.dart';
 
 import 'src/app_state.dart';
 import 'src/desktop.dart';
+import 'src/l10n.dart';
 import 'src/model.dart';
 import 'src/ssh_session.dart';
 import 'src/rust/frb_generated.dart';
@@ -25,6 +26,7 @@ final _shotKey = GlobalKey();
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   await RustLib.init();
+  resolveUserLocale(null);
   final store = Store();
   await store.load();
   final app = AppState(store);
@@ -233,6 +235,9 @@ class VpnOverDnsApp extends StatelessWidget {
         child: MaterialApp(
           title: 'VPN-over-DNS',
           debugShowCheckedModeBanner: false,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localeListResolutionCallback: (locales, supported) => resolveUserLocale(locales),
           theme: appTheme(),
           navigatorKey: app.navigatorKey,
           home: Home(app: app),

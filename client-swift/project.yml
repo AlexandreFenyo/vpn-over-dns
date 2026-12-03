@@ -3,6 +3,9 @@
 name: VPNoverDNS
 options:
   bundleIdPrefix: com.vpnoverdns
+  # fallback of the system languages we do not translate: English (the French source texts are the keys of Localizable.xcstrings)
+  developmentLanguage: en
+  knownRegions: [fr, ar, bn, ca, cs, da, de, el, en-AU, en-CA, en-GB, es, es-MX, fi, fr-CA, gu, he, hi, hr, hu, id, it, ja, kn, ko, ml, mr, ms, nb, nl, or, pa, pl, pt, ro, ru, sk, sl, sv, ta, te, th, tr, uk, ur, vi, zh-Hans, zh-Hant, en, Base]
   deploymentTarget:
     iOS: "17.0"
     macOS: "14.0"
@@ -37,6 +40,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
         ITSAppUsesNonExemptEncryption: false
+        CFBundleLocalizations: [fr, ar, bn, ca, cs, da, de, el, en, en-AU, en-CA, en-GB, es, es-MX, fi, fr-CA, gu, he, hi, hr, hu, id, it, ja, kn, ko, ml, mr, ms, nb, nl, or, pa, pl, pt, ro, ru, sk, sl, sv, ta, te, th, tr, uk, ur, vi, zh-Hans, zh-Hant]
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         UILaunchScreen: {}

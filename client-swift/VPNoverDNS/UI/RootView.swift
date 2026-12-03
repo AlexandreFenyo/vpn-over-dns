@@ -53,7 +53,7 @@ struct RootView: View {
 enum Page: String, CaseIterable, Identifiable {
     case terminal, hosts, tunnels, settings, log
     var id: String { rawValue }
-    var label: String {
+    var label: LocalizedStringKey {
         switch self {
         case .terminal: "Terminal"
         case .hosts: "Hôtes SSH"

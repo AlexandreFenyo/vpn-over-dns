@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../l10n.dart';
 import 'theme.dart';
 
 /// Speedometer: logarithmic scale from 0 to 5 Mbit/s (readable from 40 kbit/s to 2,5 Mbit/s), orange needle and arc for
@@ -24,7 +25,7 @@ class SpeedGauge extends StatelessWidget {
         duration: const Duration(milliseconds: 700),
         curve: Curves.easeOutCubic,
         builder: (context, v, _) => Semantics(
-          label: 'Débit : ${fmtRate(down)} kbit/s en réception, ${fmtRate(up)} kbit/s en émission',
+          label: tr.gaugeSemantics(fmtRate(down), fmtRate(up)),
           child: SizedBox(
             width: 320,
             height: 250,
@@ -44,7 +45,7 @@ class SpeedGauge extends StatelessWidget {
                               ..color = _dial)),
                     Text(fmtRate(down), style: mono(size: 40, color: C.bright, weight: FontWeight.w700)),
                   ]),
-                  const Text('KBIT/S · RÉCEPTION', style: TextStyle(fontSize: 12, color: C.muted, letterSpacing: 1.5)),
+                  Text(tr.gaugeUnit, style: const TextStyle(fontSize: 12, color: C.muted, letterSpacing: 1.5)),
                 ]),
               ),
             ),
@@ -167,7 +168,7 @@ class _SparklineState extends State<Sparkline> {
     final x = _x;
     final List<InlineSpan> info;
     if (x == null || h.down.isEmpty) {
-      info = [TextSpan(text: 'pic ${fmtRate(h.peakDown)} kbit/s')];
+      info = [TextSpan(text: tr.peakRate(fmtRate(h.peakDown)))];
     } else {
       final n = h.down.length;
       final i = n < 2 ? 0 : (x / _width * (n - 1)).round().clamp(0, n - 1);
@@ -177,7 +178,7 @@ class _SparklineState extends State<Sparkline> {
       info = [
         TextSpan(text: '${two(t.hour)}:${two(t.minute)}:${two(t.second)}  ', style: mono(size: 12, color: C.text2)),
         if (d == null)
-          TextSpan(text: 'application arrêtée', style: mono(size: 12, color: C.dim))
+          TextSpan(text: tr.appStopped, style: mono(size: 12, color: C.dim))
         else ...[
           TextSpan(text: '↓ ${fmtRate(d)}', style: mono(size: 12, color: C.accent)),
           TextSpan(text: ' ↑ ${fmtRate(u ?? 0)}', style: mono(size: 12, color: C.blueText)),

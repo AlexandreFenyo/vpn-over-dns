@@ -1,0 +1,305 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قد تستهدف اتصالات SSH المباشرة والأنفاق أجهزة في الشبكة المحلية."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সরাসরি SSH সংযোগ ও টানেল স্থানীয় নেটওয়ার্কের মেশিনে পৌঁছাতে পারে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les connexions SSH directes i els túnels poden apuntar a màquines de la xarxa local."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přímá spojení SSH a tunely mohou mířit na stroje v místní síti."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkte SSH-forbindelser og tunneler kan nå maskiner på det lokale netværk."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkte SSH-Verbindungen und Tunnel können Rechner im lokalen Netzwerk ansteuern."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι άμεσες συνδέσεις SSH και τα τούνελ μπορούν να στοχεύουν υπολογιστές του τοπικού δικτύου."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct SSH connections and tunnels may target machines on the local network."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct SSH connections and tunnels can target machines on the local network."
+          }
+        },
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct SSH connections and tunnels can target machines on the local network."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct SSH connections and tunnels can target machines on the local network."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las conexiones SSH directas y los túneles pueden dirigirse a equipos de la red local."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las conexiones SSH directas y los túneles pueden dirigirse a equipos de la red local."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suorat SSH-yhteydet ja tunnelit voivat kohdistua paikallisverkon koneisiin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les connexions SSH directes et les tunnels peuvent viser des machines du réseau local."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les connexions SSH directes et les tunnels peuvent viser des machines du réseau local."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સીધા SSH કનેક્શન અને ટનલ સ્થાનિક નેટવર્કના મશીનો સુધી પહોંચી શકે છે."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיבורי SSH ישירים ומנהרות עשויים לפנות למכשירים ברשת המקומית."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीधे SSH कनेक्शन और टनल स्थानीय नेटवर्क की मशीनों तक पहुँच सकते हैं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izravne SSH veze i tuneli mogu ciljati računala na lokalnoj mreži."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A közvetlen SSH-kapcsolatok és az alagutak a helyi hálózat gépeit is célozhatják."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koneksi SSH langsung dan tunnel dapat menjangkau mesin di jaringan lokal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le connessioni SSH dirette e i tunnel possono raggiungere macchine della rete locale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接SSH接続とトンネルは、ローカルネットワーク上のマシンを対象にできます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನೇರ SSH ಸಂಪರ್ಕಗಳು ಮತ್ತು ಟನಲ್‌ಗಳು ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್‌ನ ಯಂತ್ರಗಳನ್ನು ಗುರಿಯಾಗಿಸಬಹುದು."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 SSH 연결과 터널은 로컬 네트워크의 컴퓨터를 대상으로 할 수 있습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നേരിട്ടുള്ള SSH കണക്ഷനുകളും ടണലുകളും ലോക്കൽ നെറ്റ്‌വർക്കിലെ മെഷീനുകളെ ലക്ഷ്യമാക്കിയേക്കാം."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "थेट SSH कनेक्शन आणि टनेल स्थानिक नेटवर्कवरील मशीनकडे जाऊ शकतात."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambungan SSH terus dan terowong boleh menyasarkan mesin pada rangkaian setempat."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkte SSH-tilkoblinger og tunneler kan gå mot maskiner på det lokale nettet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Directe SSH-verbindingen en tunnels kunnen machines op het lokale netwerk benaderen."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ସିଧା SSH ସଂଯୋଗ ଏବଂ ଟନେଲ୍ ସ୍ଥାନୀୟ ନେଟୱର୍କର ମେସିନ୍‌କୁ ଲକ୍ଷ୍ୟ କରିପାରେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਿੱਧੇ SSH ਕਨੈਕਸ਼ਨ ਅਤੇ ਟਨਲ ਸਥਾਨਕ ਨੈੱਟਵਰਕ ਦੀਆਂ ਮਸ਼ੀਨਾਂ ਤੱਕ ਪਹੁੰਚ ਸਕਦੇ ਹਨ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezpośrednie połączenia SSH i tunele mogą dotyczyć maszyn w sieci lokalnej."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As conexões SSH diretas e os túneis podem visar máquinas da rede local."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexiunile SSH directe și tunelurile pot viza mașini din rețeaua locală."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямые SSH-соединения и туннели могут обращаться к машинам локальной сети."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priame spojenia SSH a tunely môžu mieriť na stroje v miestnej sieti."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neposredne povezave SSH in tuneli lahko ciljajo na računalnike v lokalnem omrežju."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkta SSH-anslutningar och tunnlar kan nå datorer på det lokala nätverket."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நேரடி SSH இணைப்புகளும் டன்னல்களும் உள்ளூர் நெட்வொர்க்கில் உள்ள கணினிகளை இலக்காகக் கொள்ளலாம்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నేరుగా SSH కనెక్షన్‌లు, టన్నెల్స్ స్థానిక నెట్‌వర్క్‌లోని మెషీన్‌లను లక్ష్యంగా చేసుకోవచ్చు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การเชื่อมต่อ SSH โดยตรงและอุโมงค์อาจเข้าถึงเครื่องในเครือข่ายภายในได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan SSH bağlantıları ve tüneller yerel ağdaki makinelere yönelebilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямі SSH-з’єднання й тунелі можуть звертатися до машин локальної мережі."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "براہ راست SSH کنکشن اور سرنگیں مقامی نیٹ ورک کی مشینوں کو ہدف بنا سکتی ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các kết nối SSH trực tiếp và các đường hầm có thể nhắm tới các máy trong mạng cục bộ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直连 SSH 连接和隧道可以访问本地网络中的机器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接 SSH 連線與通道可以存取區域網路中的機器。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

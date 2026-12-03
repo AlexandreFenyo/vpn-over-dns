@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../desktop.dart';
+import '../l10n.dart';
 import '../model.dart';
 import '../secrets.dart';
 import '../rust/api/vod.dart' as vod;
@@ -51,9 +52,9 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _generate() async {
     final typed = keyPath.text.trim();
     final stored = typed.isEmpty ? '~/.ssh/id_ed25519_vpnoverdns' : storedPath(typed);
-    final msg = await AppState.generateKey(stored, passphrase.text);
+    final (ok, msg) = await AppState.generateKey(stored, passphrase.text);
     if (mounted) toast(context, msg);
-    if (msg.startsWith('ssh-keygen')) return;
+    if (!ok) return;
     keyPath.text = shownPath(stored);
     app.settings.defaultKeyPath = stored;
     await app.applySettings();
@@ -68,8 +69,8 @@ class _SettingsPageState extends State<SettingsPage> {
   final results = <String, vod.RttReport?>{};
   bool measuring = false;
 
-  static const _resolvers = [('', 'Système'), ('8.8.8.8', 'Google'), ('1.1.1.1', 'Cloudflare'), ('9.9.9.9', 'Quad9')];
-  static final _known = _resolvers.map((r) => r.$1).toSet();
+  static List<(String, String)> get _resolvers => [('', tr.resolverSystemName), ('8.8.8.8', 'Google'), ('1.1.1.1', 'Cloudflare'), ('9.9.9.9', 'Quad9')];
+  static final _known = {'', '8.8.8.8', '1.1.1.1', '9.9.9.9'};
 
   String get _choice => _known.contains(app.settings.resolver) ? app.settings.resolver : 'custom';
 
@@ -79,13 +80,13 @@ class _SettingsPageState extends State<SettingsPage> {
       try {
         vod.checkToken(token: t);
       } catch (e) {
-        setState(() => tokenError = 'Jeton invalide : il commence par vod3_ et vient du portail');
+        setState(() => tokenError = tr.tokenInvalid);
         return;
       }
     }
     setState(() => tokenError = null);
     await app.setToken(t);
-    if (mounted) toast(context, t.isEmpty ? 'Jeton supprimé' : 'Jeton enregistré dans le ${Secrets.storeName}');
+    if (mounted) toast(context, t.isEmpty ? tr.tokenRemoved : tr.tokenSaved(Secrets.storeName));
   }
 
   String? customError;
@@ -94,14 +95,14 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _applyCustom() async {
     final ip = custom.text.trim();
     if (InternetAddress.tryParse(ip) == null) {
-      setState(() => customError = ip.isEmpty ? null : 'Adresse IP invalide');
+      setState(() => customError = ip.isEmpty ? null : tr.invalidIp);
       return;
     }
     setState(() => customError = null);
     await app.setTransport(resolver: ip);
     if (mounted) {
       setState(() {});
-      toast(context, 'Résolveur $ip utilisé');
+      toast(context, tr.resolverUsed(ip));
     }
   }
 
@@ -127,20 +128,18 @@ class _SettingsPageState extends State<SettingsPage> {
     final best = ok.first;
     final current = app.settings.resolver;
     if (best == current) return;
-    String name(String r) => r.isEmpty ? 'système (${vod.systemResolver() ?? '?'})' : (_resolvers.where((x) => x.$1 == r).map((x) => '${x.$2} ($r)').firstOrNull ?? r);
+    String name(String r) => r.isEmpty ? tr.systemNamed(vod.systemResolver() ?? '?') : (_resolvers.where((x) => x.$1 == r).map((x) => '${x.$2} ($r)').firstOrNull ?? r);
     final cur = results[current];
-    final curText = cur == null ? 'n’a pas été mesuré' : (works(cur) ? 'répond en ${cur.averageMs} ms' : 'ne répond pas correctement');
+    final curText = cur == null ? tr.notMeasured : (works(cur) ? tr.answersIn(cur.averageMs) : tr.answersBadly);
     final change = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: C.card2,
-        title: const Text('Un résolveur plus rapide', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-        content: Text('${name(best)} répond en moyenne en ${results[best]!.averageMs} ms.\n'
-            'Celui que vous utilisez, ${name(current)}, $curText.\n\n'
-            'Le changement rouvre la session en cours.'),
+        title: Text(tr.fasterResolver, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+        content: Text(tr.fasterBody(name(best), results[best]!.averageMs, name(current), curText)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Rester sur ${name(current)}')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text('Passer sur ${name(best)}')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr.staySame(name(current)))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr.switchTo(name(best)))),
         ],
       ),
     );
@@ -155,9 +154,9 @@ class _SettingsPageState extends State<SettingsPage> {
     final x = results[r];
     if (x == null) return '';
     if (x.error != null) return x.error!;
-    if (x.answered == 0) return 'aucune réponse (filtre le tunnel ?)';
+    if (x.answered == 0) return tr.noReplyFilter;
     final loss = 100 * (x.sent - x.answered) ~/ x.sent;
-    return '${x.averageMs} ms${loss > 0 ? ' · $loss % perdues' : ''}';
+    return '${x.averageMs} ms${loss > 0 ? tr.lossSuffix(loss) : ''}';
   }
 
   Color _resultColor(String r) {
@@ -179,14 +178,14 @@ class _SettingsPageState extends State<SettingsPage> {
     final s = app.settings;
     return ListView(padding: const EdgeInsets.all(24), children: [
       Wrap(spacing: 16, runSpacing: 16, children: [
-        _card('Compte VPN-over-DNS', [
+        _card(tr.cardAccountTitle, [
           LabeledField(
-            label: 'Jeton d’API (créé sur le portail)',
+            label: tr.apiTokenCreated,
             controller: token,
             obscure: true,
             monospace: true,
             hint: 'vod3_…',
-            suffix: SecondaryButton('Coller', small: true, onPressed: () async {
+            suffix: SecondaryButton(tr.paste, small: true, onPressed: () async {
               final d = await Clipboard.getData('text/plain');
               if (d?.text != null) token.text = d!.text!.trim();
             }),
@@ -194,10 +193,10 @@ class _SettingsPageState extends State<SettingsPage> {
           if (tokenError != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(tokenError!, style: const TextStyle(color: C.redText, fontSize: 12.5))),
           const SizedBox(height: 10),
           Row(children: [
-            PrimaryButton('Enregistrer le jeton', onPressed: _saveToken),
+            PrimaryButton(tr.saveToken, onPressed: _saveToken),
             const SizedBox(width: 10),
             if (app.allowedPorts.isNotEmpty && !app.anonymousSession)
-              Expanded(child: Text('Ports autorisés : ${app.allowedPorts.join(', ')}', style: const TextStyle(fontSize: 12, color: C.muted))),
+              Expanded(child: Text(tr.allowedPorts(app.allowedPorts.join(', ')), style: const TextStyle(fontSize: 12, color: C.muted))),
           ]),
           const SizedBox(height: 12),
           CheckboxListTile(
@@ -208,13 +207,13 @@ class _SettingsPageState extends State<SettingsPage> {
               setState(() => s.anonymous = v ?? false);
               app.applySettings();
             },
-            title: const Text('Mode anonyme (ssh seulement, sessions de 2 minutes)', style: TextStyle(fontSize: 13.5)),
+            title: Text(tr.anonymousMode, style: const TextStyle(fontSize: 13.5)),
           ),
         ]),
-        _card('Résolveur DNS', [
+        _card(tr.cardResolver, [
           Row(children: [
-            const Expanded(child: Text('Le résolveur pèse le plus sur le débit.', style: TextStyle(fontSize: 12.5, color: C.muted))),
-            SecondaryButton(measuring ? 'Mesure…' : 'Tout mesurer', small: true, onPressed: measuring ? null : _measureAll),
+            Expanded(child: Text(tr.resolverNote, style: const TextStyle(fontSize: 12.5, color: C.muted))),
+            SecondaryButton(measuring ? tr.measuring : tr.measureAll, small: true, onPressed: measuring ? null : _measureAll),
           ]),
           const SizedBox(height: 10),
           RadioGroup<String>(
@@ -223,7 +222,7 @@ class _SettingsPageState extends State<SettingsPage> {
               if (v == 'custom') {
                 final ip = custom.text.trim();
                 if (InternetAddress.tryParse(ip) == null) {
-                  setState(() => customError = 'Saisissez l’adresse IP du résolveur, puis Entrée');
+                  setState(() => customError = tr.enterResolverIp);
                   return;
                 }
                 await app.setTransport(resolver: ip);
@@ -234,21 +233,21 @@ class _SettingsPageState extends State<SettingsPage> {
             },
             child: Column(children: [
               for (final (ip, name) in _resolvers)
-                _resolverTile(ip, ip.isEmpty ? 'Système (${vod.systemResolver() ?? 'introuvable'})' : '$name ($ip)'),
-              _resolverTile('custom', 'Personnalisé', field: true),
+                _resolverTile(ip, ip.isEmpty ? tr.resolverSystem(vod.systemResolver() ?? tr.notFoundLower) : '$name ($ip)'),
+              _resolverTile('custom', tr.resolverCustom, field: true),
             ]),
           ),
         ]),
-        _card('Authentification SSH par défaut', [
-          const Text('Utilisée par les hôtes réglés sur « Par défaut » (le choix des nouveaux hôtes).',
-              style: TextStyle(fontSize: 12.5, color: C.muted)),
+        _card(tr.cardSshAuth, [
+          Text(tr.sshAuthNote,
+              style: const TextStyle(fontSize: 12.5, color: C.muted)),
           const SizedBox(height: 10),
           Align(
             alignment: Alignment.centerLeft,
             child: SegmentedButton<String>(
               segments: [
-                ButtonSegment(value: 'default', label: Text(Platform.isWindows ? 'Clés de .ssh' : 'Clés de ~/.ssh')),
-                const ButtonSegment(value: 'key', label: Text('Clé SSH')),
+                ButtonSegment(value: 'default', label: Text(tr.authDefaultKeysDir(Platform.isWindows ? '.ssh' : '~/.ssh'))),
+                ButtonSegment(value: 'key', label: Text(tr.authKey)),
               ],
               selected: {s.defaultAuth},
               showSelectedIcon: false,
@@ -260,10 +259,10 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const SizedBox(height: 12),
           if (s.defaultAuth == 'default')
-            Text('Essaie ${shownPath('~/.ssh/id_ed25519')}, id_ecdsa puis id_rsa.', style: const TextStyle(fontSize: 13, color: C.text2)),
+            Text(tr.triesKeys(shownPath('~/.ssh/id_ed25519')), style: const TextStyle(fontSize: 13, color: C.text2)),
           if (s.defaultAuth == 'key') ...[
             LabeledField(
-              label: 'Clé privée',
+              label: tr.privateKey,
               controller: keyPath,
               monospace: true,
               missing: keyPath.text.trim().isEmpty,
@@ -275,33 +274,33 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             const SizedBox(height: 10),
             LabeledField(
-              label: 'Passphrase (gardée dans le ${Secrets.storeName} ; vide : demandée si la clé en a une)',
+              label: tr.passphraseLabel(Secrets.storeName),
               controller: passphrase,
               obscure: true,
               onChanged: (v) => Secrets.write(Secrets.defaultKeyPassphrase, v.isEmpty ? null : v),
             ),
             const SizedBox(height: 10),
             Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text(publicKey == null ? 'pas de clé publique (.pub) à côté' : _short(publicKey!),
+              Text(publicKey == null ? tr.noPublicKey : _short(publicKey!),
                   style: mono(size: 12, color: C.text2)),
               if (publicKey != null)
-                SecondaryButton('Copier la clé publique', small: true, onPressed: () {
+                SecondaryButton(tr.copyPublicKey, small: true, onPressed: () {
                   Clipboard.setData(ClipboardData(text: publicKey!));
-                  toast(context, 'Clé publique copiée');
+                  toast(context, tr.publicKeyCopied);
                 }),
-              SecondaryButton('Générer une nouvelle clé', small: true, onPressed: _generate),
+              SecondaryButton(tr.generateKey, small: true, onPressed: _generate),
             ]),
           ],
         ]),
-        _card('Application', [
+        _card(tr.cardApplication, [
           for (final (label, get, set) in <(String, bool Function(), void Function(bool))>[
-            ('Lancer à l’ouverture de session (fenêtre cachée, tunnels en écoute)', () => s.launchAtLogin, (v) {
+            (tr.launchAtLogin, () => s.launchAtLogin, (v) {
               s.launchAtLogin = v;
               LaunchAtLogin.sync(v);
             }),
-            (Platform.isWindows ? 'Rester dans la zone de notification à la fermeture de la fenêtre' : 'Rester dans la barre des menus à la fermeture de la fenêtre', () => s.stayInMenuBar, (v) => s.stayInMenuBar = v),
-            ('Reconnexion automatique si la session tombe pendant une connexion', () => s.autoReconnect, (v) => s.autoReconnect = v),
-            ('Notification quand un tunnel ou la session tombe', () => s.notifications, (v) => s.notifications = v),
+            (Platform.isWindows ? tr.stayTray : tr.stayMenuBar, () => s.stayInMenuBar, (v) => s.stayInMenuBar = v),
+            (tr.autoReconnect, () => s.autoReconnect, (v) => s.autoReconnect = v),
+            (tr.notifyOnDrop, () => s.notifications, (v) => s.notifications = v),
           ])
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
@@ -315,14 +314,14 @@ class _SettingsPageState extends State<SettingsPage> {
               title: Text(label, style: const TextStyle(fontSize: 13.5)),
             ),
         ]),
-        _card('Avancé', [
+        _card(tr.cardAdvanced, [
           Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                const EncodingHelp(
+                EncodingHelp(
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    FieldLabel('Encodage'),
-                    Padding(padding: EdgeInsets.only(left: 4, bottom: 6), child: Icon(Icons.info_outline, size: 13, color: C.dim)),
+                    FieldLabel(tr.metricEncoding),
+                    const Padding(padding: EdgeInsetsDirectional.only(start: 4, bottom: 6), child: Icon(Icons.info_outline, size: 13, color: C.dim)),
                   ]),
                 ),
                 DropdownButtonFormField<String>(
@@ -336,13 +335,13 @@ class _SettingsPageState extends State<SettingsPage> {
               ]),
             ),
             const SizedBox(width: 10),
-            Expanded(child: LabeledField(label: 'En parallèle', controller: parallel, monospace: true, onChanged: (_) => _apply())),
+            Expanded(child: LabeledField(label: tr.parallel, controller: parallel, monospace: true, onChanged: (_) => _apply())),
             const SizedBox(width: 10),
-            Expanded(child: LabeledField(label: 'Requêtes/s max', controller: rate, monospace: true, onChanged: (_) => _apply())),
+            Expanded(child: LabeledField(label: tr.maxRate, controller: rate, monospace: true, onChanged: (_) => _apply())),
           ]),
           const SizedBox(height: 12),
           Row(children: [
-            Expanded(child: LabeledField(label: 'Fermer la session après (min sans connexion)', controller: idle, monospace: true, onChanged: (_) => _apply())),
+            Expanded(child: LabeledField(label: tr.closeAfter, controller: idle, monospace: true, onChanged: (_) => _apply())),
             const SizedBox(width: 10),
             Expanded(
               child: CheckboxListTile(
@@ -353,13 +352,12 @@ class _SettingsPageState extends State<SettingsPage> {
                   setState(() => s.verbose = v ?? false);
                   app.applySettings();
                 },
-                title: const Text('Journal détaillé', style: TextStyle(fontSize: 13.5)),
+                title: Text(tr.verboseLog, style: const TextStyle(fontSize: 13.5)),
               ),
             ),
           ]),
           const SizedBox(height: 8),
-          const Text('Au-delà de 400 requêtes par seconde, les résolveurs publics brident l’adresse du serveur. '
-              'L’encodage s’applique tout de suite (la session est rouverte) ; les autres réglages, à la prochaine session.', style: TextStyle(fontSize: 12, color: C.muted, height: 1.5)),
+          Text(tr.advancedNote, style: const TextStyle(fontSize: 12, color: C.muted, height: 1.5)),
         ]),
       ]),
     ]);
@@ -378,7 +376,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     child: TextField(
                       controller: custom,
                       style: mono(size: 13),
-                      decoration: InputDecoration(hintText: 'adresse IP du résolveur, puis Entrée', errorText: customError),
+                      decoration: InputDecoration(hintText: tr.customHint, errorText: customError),
                       // applied when validated (Enter, or leaving the field), not at each key
                       onSubmitted: (_) => _applyCustom(),
                       onTapOutside: (_) {

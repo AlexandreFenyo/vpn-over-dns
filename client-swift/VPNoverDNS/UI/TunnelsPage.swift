@@ -23,8 +23,7 @@ struct TunnelsPage: View {
                     card(t).transition(.asymmetric(insertion: .move(edge: .top).combined(with: .opacity), removal: .scale.combined(with: .opacity)))
                 }
                 ForEach(refused) { t in
-                    Banner(text: "« \(t.name) » : votre compte n’autorise que les ports \(app.allowedPorts.map(String.init).joined(separator: ", ")) "
-                        + "(le port \(t.port) sera refusé). Les ports se règlent sur le portail.")
+                    Banner(text: "« \(t.name) » : votre compte n’autorise que les ports \(app.allowedPorts.map(String.init).joined(separator: ", ")) (le port \(t.port) sera refusé). Les ports se règlent sur le portail.")
                 }
             }
             .padding(24)
@@ -44,8 +43,7 @@ struct TunnelsPage: View {
     private var intro: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Tunnels permanents").font(.system(size: 20, weight: .semibold))
-            Text("Les tunnels « au démarrage » écoutent dès le lancement de l’application. La session DNS n’est ouverte qu’à "
-                + "la première connexion locale, puis refermée après quelques minutes sans connexion.")
+            Text("Les tunnels « au démarrage » écoutent dès le lancement de l’application. La session DNS n’est ouverte qu’à la première connexion locale, puis refermée après quelques minutes sans connexion.")
                 .font(.system(size: 13)).foregroundStyle(C.muted)
         }
     }
@@ -58,13 +56,13 @@ struct TunnelsPage: View {
         let st = app.tunnelStatus[t.id]
         let fs = app.forwardStats[t.label]
         let (dot, state): (Color, String) = {
-            if !t.autoStart { return (C.dim, "arrêté") }
-            if let e = st?.error { return (C.red, e.contains("in use") || e.contains("utilis") ? "port local occupé" : "erreur") }
+            if !t.autoStart { return (C.dim, L("arrêté")) }
+            if let e = st?.error { return (C.red, e.contains("in use") || e.contains("utilis") ? L("port local occupé") : L("erreur")) }
             if st?.listening == true, let fs, fs.active > 0 {
-                let left = app.anonymousLeft(app.oldestStream(fs.target)).map { " · coupure \(mmss($0))" } ?? ""
-                return (C.green, "\(fs.active) connexion\(fs.active > 1 ? "s" : "")\(left)")
+                let left = app.anonymousLeft(app.oldestStream(fs.target)).map { L(" · coupure \(mmss($0))") } ?? ""
+                return (C.green, L("\(Int(fs.active)) connexions") + left)
             }
-            if st?.listening == true { return (C.blue, "en écoute") }
+            if st?.listening == true { return (C.blue, L("en écoute")) }
             return (C.dim, "…")
         }()
         return Panel {
@@ -153,9 +151,9 @@ private struct TunnelEditor: View {
     }
 
     private func save() {
-        guard !name.trimmed.isEmpty, !host.trimmed.isEmpty else { error = "Nom et destination obligatoires"; return }
+        guard !name.trimmed.isEmpty, !host.trimmed.isEmpty else { error = L("Nom et destination obligatoires"); return }
         guard let lp = Int(local.trimmed), (1...65535).contains(lp), let rp = Int(port.trimmed), (1...65535).contains(rp) else {
-            error = "Ports entre 1 et 65535"
+            error = L("Ports entre 1 et 65535")
             return
         }
         onSave(TunnelDef(id: tunnel.id, name: name.trimmed, bindAddress: bind.trimmed.isEmpty ? "127.0.0.1" : bind.trimmed, localPort: lp,
@@ -174,7 +172,7 @@ struct LogPage: View {
                 Spacer()
                 Button("Copier pour le support") {
                     copyToClipboard(app.logs.map { "\($0.time.ISO8601Format()) \($0.message)" }.joined(separator: "\n"))
-                    app.showToast("Journal copié")
+                    app.showToast(L("Journal copié"))
                 }
                 .buttonStyle(OutlineButtonStyle(small: true))
             }

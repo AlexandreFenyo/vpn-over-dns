@@ -35,7 +35,7 @@ struct LeftPanel: View {
         .animation(.smooth, value: app.quotaLimit != nil)
     }
 
-    private func legend(_ c: Color, _ label: String, _ v: Double) -> some View {
+    private func legend(_ c: Color, _ label: LocalizedStringKey, _ v: Double) -> some View {
         HStack(spacing: 8) {
             RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 10, height: 10)
             Text(label).font(.system(size: 12)).foregroundStyle(C.muted)
@@ -53,17 +53,17 @@ struct LeftPanel: View {
         let (bg, border, dot, title, sub): (Color, Color, Color, String, String) = {
             switch app.session {
             case .open where app.anonymousSession:
-                return (ending ? C.warnBg : C.greenBg, ending ? C.warnBorder : C.greenBorder, ending ? C.accent : C.green, "Connecté",
-                        left == nil ? "anonyme · \(app.anonymousConnectionSeconds) s par connexion" : "anonyme · coupure \(mmss(left!))")
+                return (ending ? C.warnBg : C.greenBg, ending ? C.warnBorder : C.greenBorder, ending ? C.accent : C.green, L("Connecté"),
+                        left == nil ? L("anonyme · \(app.anonymousConnectionSeconds) s par connexion") : L("anonyme · coupure \(mmss(left!))"))
             case .open:
-                return (C.greenBg, C.greenBorder, C.green, "Connecté",
-                        "session \(app.sessionId.map(String.init) ?? "") · \(fmtDuration(app.now.timeIntervalSince(app.sessionStart ?? app.now)))")
+                return (C.greenBg, C.greenBorder, C.green, L("Connecté"),
+                        L("session \(app.sessionId.map(String.init) ?? "") · \(fmtDuration(app.now.timeIntervalSince(app.sessionStart ?? app.now)))"))
             case .connecting:
-                return (Color(hex: 0x1A1712), C.warnBorder, C.accent, "Connexion…", "sondage du résolveur")
+                return (Color(hex: 0x1A1712), C.warnBorder, C.accent, L("Connexion…"), L("sondage du résolveur"))
             case .idle where app.settings.direct:
-                return (C.card, C.border, C.blue, "SSH direct", "sans tunnel DNS · réseau routé")
+                return (C.card, C.border, C.blue, L("SSH direct"), L("sans tunnel DNS · réseau routé"))
             case .idle:
-                return (C.card, C.border, C.dim, "En veille", "session ouverte à la première connexion")
+                return (C.card, C.border, C.dim, L("En veille"), L("session ouverte à la première connexion"))
             }
         }()
         return HStack(spacing: 10) {
@@ -120,8 +120,7 @@ struct LeftPanel: View {
         .toggleStyle(.switch)
         .controlSize(.small)
         .disabled(!idle)
-        .help(idle ? "Quand le réseau est routé vers Internet : les nouveaux terminaux SSH se connectent directement aux hôtes, "
-            + "sans passer par le DNS (bien plus rapide). Les tunnels de l’onglet Tunnels passent toujours par le DNS."
+        .help(idle ? "Quand le réseau est routé vers Internet : les nouveaux terminaux SSH se connectent directement aux hôtes, sans passer par le DNS (bien plus rapide). Les tunnels de l’onglet Tunnels passent toujours par le DNS."
             : "Déconnectez d’abord la session DNS pour passer en SSH direct")
     }
 
@@ -142,27 +141,27 @@ struct LeftPanel: View {
 
     private var metrics: some View {
         let open = app.session == .open
-        let m: [(String, String)] = [
-            ("Aller-retour", app.srttMs > 0 ? "\(app.srttMs) ms" : "—"),
-            ("Pertes", open ? "\(dec(app.lossPercent, 1)) %" : "—"),
-            ("Requêtes/s", open ? String(Int(app.queriesPerSecond.rounded())) : "—"),
-            ("En vol", open ? "\(app.inFlight) / \(app.settings.parallel)" : "—"),
-            ("Encodage", app.encoding.isEmpty ? "—" : app.encoding),
-            ("Résolveur", app.resolverInUse.isEmpty ? (app.settings.resolver.isEmpty ? "système" : app.settings.resolver) : app.resolverInUse),
+        let m: [(String, LocalizedStringKey, String)] = [
+            ("rtt", "Aller-retour", app.srttMs > 0 ? "\(app.srttMs) ms" : "—"),
+            ("loss", "Pertes", open ? "\(dec(app.lossPercent, 1)) %" : "—"),
+            ("qps", "Requêtes/s", open ? String(Int(app.queriesPerSecond.rounded())) : "—"),
+            ("inflight", "En vol", open ? "\(app.inFlight) / \(app.settings.parallel)" : "—"),
+            ("encoding", "Encodage", app.encoding.isEmpty ? "—" : app.encoding),
+            ("resolver", "Résolveur", app.resolverInUse.isEmpty ? (app.settings.resolver.isEmpty ? L("système") : app.settings.resolver) : app.resolverInUse),
         ]
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
-            ForEach(m, id: \.0) { label, value in
-                tile(label, value)
+            ForEach(m, id: \.0) { id, label, value in
+                tile(id, label, value)
             }
         }
     }
 
     @ViewBuilder
-    private func tile(_ label: String, _ value: String) -> some View {
+    private func tile(_ id: String, _ label: LocalizedStringKey, _ value: String) -> some View {
         let t = VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 4) {
-                Text(label.uppercased()).font(.system(size: 10.5)).tracking(0.8).foregroundStyle(C.muted)
-                if label == "Encodage" { Image(systemName: "info.circle").font(.system(size: 10)).foregroundStyle(C.dim) }
+                Text(label).textCase(.uppercase).font(.system(size: 10.5)).tracking(0.8).foregroundStyle(C.muted)
+                if id == "encoding" { Image(systemName: "info.circle").font(.system(size: 10)).foregroundStyle(C.dim) }
             }
             .lineLimit(1).minimumScaleFactor(0.7)
             Text(value).font(.mono(14.5, .medium)).lineLimit(1).minimumScaleFactor(0.5)
@@ -173,7 +172,7 @@ struct LeftPanel: View {
         .frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
         .background(C.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(C.border))
-        if label == "Encodage" {
+        if id == "encoding" {
             EncodingHelpButton(current: app.encoding) { t }
         } else {
             t
@@ -190,7 +189,7 @@ struct LeftPanel: View {
                 HStack {
                     Text("Tunnels").font(.system(size: 13, weight: .semibold))
                     Spacer()
-                    Text("\(listening.count) en écoute · \(active) connexion\(active > 1 ? "s" : "")")
+                    Text("\(listening.count) en écoute · \(L("\(active) connexions"))")
                         .font(.system(size: 12)).foregroundStyle(C.muted).contentTransition(.numericText())
                 }
                 if listening.isEmpty {
@@ -204,7 +203,7 @@ struct LeftPanel: View {
                         Text("→").foregroundStyle(C.dim)
                         Text("\(t.host):\(t.port)").font(.system(size: 13)).foregroundStyle(C.text2).lineLimit(1)
                         Spacer()
-                        Text(n == 0 ? "en écoute" : "\(n) connexion\(n > 1 ? "s" : "")").font(.system(size: 12)).foregroundStyle(C.muted)
+                        Text(n == 0 ? L("en écoute") : L("\(n) connexions")).font(.system(size: 12)).foregroundStyle(C.muted)
                             .contentTransition(.numericText())
                     }
                     .transition(.move(edge: .top).combined(with: .opacity))

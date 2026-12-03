@@ -1,0 +1,1589 @@
+{
+  "@@locale": "fr",
+  "tabTerminal": "Terminal",
+  "@tabTerminal": {
+    "description": "tab title"
+  },
+  "tabHosts": "Hôtes SSH",
+  "@tabHosts": {
+    "description": "tab title: saved SSH servers (hosts)"
+  },
+  "tabTunnels": "Tunnels",
+  "@tabTunnels": {
+    "description": "tab title; also a section title (port forwards through DNS)"
+  },
+  "tabSettings": "Réglages",
+  "@tabSettings": {
+    "description": "tab title: settings"
+  },
+  "tabLog": "Journal",
+  "@tabLog": {
+    "description": "tab title: event log"
+  },
+  "quotaReached": "quota du mois atteint",
+  "@quotaReached": {
+    "description": "small red text: monthly traffic quota reached"
+  },
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "edit": "Modifier",
+  "@edit": {
+    "description": "tooltip of a button editing an item"
+  },
+  "paste": "Coller",
+  "copy": "Copier",
+  "@copy": {
+    "description": "context menu"
+  },
+  "close": "Fermer",
+  "ok": "OK",
+  "accept": "Accepter",
+  "refuse": "Refuser",
+  "replaceKey": "Remplacer la clé",
+  "@replaceKey": {
+    "description": "button: replace the stored server host key"
+  },
+  "none": "Aucun",
+  "requiredField": "Obligatoire",
+  "@requiredField": {
+    "description": "short validation message of a required field"
+  },
+  "portRange": "Port de 1 à 65535",
+  "add": "+ Ajouter",
+  "forget": "Oublier",
+  "@forget": {
+    "description": "button: forget the stored host key fingerprint"
+  },
+  "port": "Port",
+  "legendDown": "réception",
+  "@legendDown": {
+    "description": "legend of the download rate (lowercase)"
+  },
+  "legendUp": "émission",
+  "@legendUp": {
+    "description": "legend of the upload rate (lowercase)"
+  },
+  "stateConnected": "Connecté",
+  "@stateConnected": {
+    "description": "state pill"
+  },
+  "stateAnonPerConn": "anonyme · {seconds} s par connexion",
+  "@stateAnonPerConn": {
+    "description": "anonymous mode: each connection is cut by the server after N seconds",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "stateAnonCut": "anonyme · coupure {time}",
+  "@stateAnonCut": {
+    "description": "anonymous mode: the next connection will be cut in m:ss",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stateSession": "session {id} · {duration}",
+  "@stateSession": {
+    "description": "DNS tunnel session number and its duration",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stateConnecting": "Connexion…",
+  "stateProbing": "sondage du résolveur",
+  "@stateProbing": {
+    "description": "probing the DNS resolver capabilities"
+  },
+  "stateDirect": "SSH direct",
+  "stateDirectSub": "sans tunnel DNS · réseau routé",
+  "stateIdle": "En veille",
+  "@stateIdle": {
+    "description": "state pill: no session open"
+  },
+  "stateIdleSub": "session ouverte à la première connexion",
+  "connect": "Connecter",
+  "@connect": {
+    "description": "button"
+  },
+  "disconnect": "Déconnecter",
+  "@disconnect": {
+    "description": "button"
+  },
+  "directTipIdle": "Quand le réseau est routé vers Internet : les nouveaux terminaux SSH se connectent directement aux hôtes, sans passer par le DNS (bien plus rapide). Les tunnels de l’onglet Tunnels passent toujours par le DNS.",
+  "@directTipIdle": {
+    "description": "tooltip"
+  },
+  "directTipBusy": "Déconnectez d’abord la session DNS pour passer en SSH direct",
+  "@directTipBusy": {
+    "description": "tooltip"
+  },
+  "directLabel": "SSH direct, sans DNS (réseau routé)",
+  "@directLabel": {
+    "description": "switch label"
+  },
+  "windowMinute": "Dernière minute",
+  "windowHour": "Dernière heure",
+  "windowDay": "Dernier jour",
+  "windowAll": "Depuis le lancement",
+  "@windowAll": {
+    "description": "graph window: since the application was launched"
+  },
+  "metricRtt": "Aller-retour",
+  "@metricRtt": {
+    "description": "metric tile: round-trip time"
+  },
+  "metricLoss": "Pertes",
+  "@metricLoss": {
+    "description": "metric tile: packet loss"
+  },
+  "metricQps": "Requêtes/s",
+  "@metricQps": {
+    "description": "metric tile: DNS queries per second"
+  },
+  "metricInFlight": "En vol",
+  "@metricInFlight": {
+    "description": "metric tile: queries in flight"
+  },
+  "metricEncoding": "Encodage",
+  "@metricEncoding": {
+    "description": "metric tile and setting: how the server data is encoded in DNS answers"
+  },
+  "metricResolver": "Résolveur",
+  "@metricResolver": {
+    "description": "metric tile: DNS resolver"
+  },
+  "systemLower": "système",
+  "@systemLower": {
+    "description": "lowercase: the system resolver"
+  },
+  "tunnelsSummary": "{listening} en écoute · {connections}",
+  "@tunnelsSummary": {
+    "description": "{listening}: number of tunnels listening; {connections}: text like \"2 connexions\"",
+    "placeholders": {
+      "listening": {
+        "type": "int"
+      },
+      "connections": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionsCount": "{n, plural, one{{n} connexion} other{{n} connexions}}",
+  "@connectionsCount": {
+    "description": "number of open connections",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noTunnelListening": "Aucun tunnel en écoute",
+  "listeningLower": "en écoute",
+  "@listeningLower": {
+    "description": "lowercase: a tunnel is listening on its local port"
+  },
+  "quotaMonth": "Trafic du mois",
+  "quotaNote": "réception + émission dans le tunnel · remis à zéro le 1er du mois",
+  "gaugeUnit": "KBIT/S · RÉCEPTION",
+  "@gaugeUnit": {
+    "description": "UPPERCASE label under the speed gauge digits; keep short"
+  },
+  "gaugeSemantics": "Débit : {down} kbit/s en réception, {up} kbit/s en émission",
+  "@gaugeSemantics": {
+    "description": "accessibility label",
+    "placeholders": {
+      "down": {
+        "type": "String"
+      },
+      "up": {
+        "type": "String"
+      }
+    }
+  },
+  "peakRate": "pic {rate} kbit/s",
+  "@peakRate": {
+    "description": "graph tooltip: peak rate",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "appStopped": "application arrêtée",
+  "@appStopped": {
+    "description": "graph tooltip: the application was not running at that time"
+  },
+  "bytesB": "{v} o",
+  "@bytesB": {
+    "description": "bytes (French \"octets\"): use the local abbreviation, e.g. B",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "bytesK": "{v} Ko",
+  "@bytesK": {
+    "description": "kilobytes (French Ko)",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "bytesM": "{v} Mo",
+  "@bytesM": {
+    "description": "megabytes (French Mo)",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "bytesG": "{v} Go",
+  "@bytesG": {
+    "description": "gigabytes (French Go)",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "durHM": "{h} h {m} min",
+  "@durHM": {
+    "description": "duration hours and minutes",
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durM": "{m} min",
+  "@durM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durS": "{s} s",
+  "@durS": {
+    "description": "duration in seconds",
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "encTitle": "Encodage des réponses DNS",
+  "encIntro": "Les données qui descendent du serveur voyagent dans les réponses DNS. L’encodage dit sous quelle forme. À chaque connexion, l’application essaie du plus efficace au plus tolérant et garde le premier que votre résolveur laisse passer intact.",
+  "encRowRaw": "octets bruts : le plus rapide",
+  "encRowB64": "base64, si le résolveur abîme les octets non imprimables",
+  "encRowAaaa": "adresses IPv6, si les réponses TXT sont filtrées",
+  "encRowA": "adresses IPv4 : passe partout, le plus lent",
+  "encType": "Type",
+  "@encType": {
+    "description": "table column header (DNS record type)"
+  },
+  "encThroughputHead": "Débit. ",
+  "@encThroughputHead": {
+    "description": "bold run-in heading of a paragraph, followed by a space"
+  },
+  "encThroughputBody": "Les colonnes donnent les données utiles par réponse. Le débit descendant leur est à peu près proportionnel : à nombre de requêtes égal, txt-raw va environ 4,5 fois plus vite que a. Le sens montant (128 octets par requête) ne dépend pas de l’encodage.",
+  "enc1232Head": "1232 ou 512. ",
+  "@enc1232Head": {
+    "description": "bold run-in heading, followed by a space; sizes in bytes"
+  },
+  "enc1232Body": "Taille de réponse que le chemin jusqu’à vous laisse passer : 1232 octets avec EDNS, 512 sinon (environ trois fois moins de débit).",
+  "encForceHead": "Forcer un encodage ",
+  "@encForceHead": {
+    "description": "bold run-in heading, followed by a space"
+  },
+  "encForceBody": "(Réglages › Avancé) n’est utile que si « auto » choisit mal. Un encodage trop ambitieux pour le résolveur donne des pertes, ou pas de connexion du tout.",
+  "@encForceBody": {
+    "description": "continues the sentence started by the heading \"Forcer un encodage\"; \"Réglages › Avancé\" is the settings path"
+  },
+  "encNoSession": "Pas de session ouverte : l’encodage sera choisi à la prochaine connexion.",
+  "welcome": "Bienvenue dans VPN-over-DNS",
+  "welcomeSub": "Vos connexions TCP passent par le DNS, là où le reste est bloqué.",
+  "cardAccount": "Avec mon compte",
+  "cardAccountText": "Tous vos ports autorisés, sans limite de durée. Créez un jeton sur le portail, puis collez-le ici.",
+  "cardAnon": "Essai anonyme",
+  "cardAnonText": "Sans compte : ssh (port 22) uniquement, session coupée au bout de 2 minutes.",
+  "apiToken": "Jeton d’API",
+  "@apiToken": {
+    "description": "API token (secret string starting with vod3_)"
+  },
+  "noTokenYet": "Pas encore de jeton ? Connectez-vous au portail https://www.vpnoverdns.com avec Google.",
+  "@noTokenYet": {
+    "description": "keep the URL unchanged"
+  },
+  "anonInfo": "L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. Un compte gratuit lève ces limites.",
+  "pathTest": "Test du chemin DNS",
+  "inProgress": "en cours…",
+  "@inProgress": {
+    "description": "lowercase: test in progress"
+  },
+  "testResult": "résolveur {resolver} · {ms} ms",
+  "@testResult": {
+    "placeholders": {
+      "resolver": {
+        "type": "String"
+      },
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "noAnswer": "pas de réponse",
+  "testingText": "Quelques requêtes vers le serveur VPN-over-DNS à travers votre résolveur…",
+  "testOkText": "Le serveur répond à travers votre résolveur.",
+  "testFailText": "Votre résolveur ne relaie pas les requêtes du tunnel : choisissez-en un autre dans les réglages.",
+  "continueButton": "Continuer",
+  "tokenInvalid": "Jeton invalide : il commence par vod3_ et vient du portail",
+  "@tokenInvalid": {
+    "description": "keep vod3_ unchanged"
+  },
+  "permanentTunnels": "Tunnels permanents",
+  "tunnelsIntro": "Les tunnels « au démarrage » écoutent dès le lancement de l’application. La session DNS n’est ouverte qu’à la première connexion locale, puis refermée après quelques minutes sans connexion.",
+  "newTunnelButton": "+ Nouveau tunnel",
+  "@newTunnelButton": {
+    "description": "button"
+  },
+  "noTunnelExample": "Aucun tunnel. Exemple : port local 2222 vers mon-serveur.example.com:22.",
+  "@noTunnelExample": {
+    "description": "keep host name and port unchanged"
+  },
+  "portsRefused": "« {name} » : votre compte n’autorise que les ports {ports} (le port {port} sera refusé). Les ports se règlent sur le portail.",
+  "@portsRefused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ports": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "colName": "Nom",
+  "colLocal": "Écoute locale",
+  "@colLocal": {
+    "description": "table column: local listening address and port"
+  },
+  "colDest": "Destination",
+  "colAuto": "Au démarrage",
+  "@colAuto": {
+    "description": "table column: tunnel starts when the application starts"
+  },
+  "colState": "État",
+  "colTraffic": "Trafic",
+  "stoppedLower": "arrêté",
+  "@stoppedLower": {
+    "description": "lowercase state: tunnel stopped"
+  },
+  "portBusy": "port local occupé",
+  "@portBusy": {
+    "description": "lowercase state: local port already in use"
+  },
+  "errorLower": "erreur",
+  "@errorLower": {
+    "description": "lowercase state"
+  },
+  "cutSuffix": " · coupure {time}",
+  "@cutSuffix": {
+    "description": "suffix appended to a state, begins with a space and a middle dot",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTunnelTitle": "Supprimer le tunnel ?",
+  "deleteTunnelBody": "« {name} » ne sera plus en écoute.",
+  "@deleteTunnelBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newTunnelTitle": "Nouveau tunnel",
+  "editTunnelTitle": "Modifier le tunnel",
+  "tunnelNameHint": "SSH maison",
+  "@tunnelNameHint": {
+    "description": "placeholder example of a tunnel name (home SSH)"
+  },
+  "bindAddress": "Adresse d’écoute",
+  "localPort": "Port local",
+  "bindHelp": "127.0.0.1 : cette machine seulement ; 0.0.0.0 : tout le réseau local.",
+  "@bindHelp": {
+    "description": "keep the IP addresses unchanged"
+  },
+  "destination": "Destination (nom ou adresse)",
+  "listenAtStart": "Écouter au démarrage de l’application",
+  "nameDestRequired": "Nom et destination obligatoires",
+  "portsBetween": "Ports entre 1 et 65535",
+  "copyForSupport": "Copier pour le support",
+  "logCopied": "Journal copié",
+  "searchLabel": "Rechercher",
+  "searchHint": "nom, adresse…",
+  "@searchHint": {
+    "description": "search field placeholder"
+  },
+  "unnamed": "(sans nom)",
+  "unsavedChanges": "Modifications non enregistrées",
+  "duplicateTip": "Dupliquer l’hôte (nom suivi de #1, #2…)",
+  "deleteHostTip": "Supprimer l’hôte",
+  "newHostButton": "+ Nouvel hôte",
+  "importTip": "Importe les hôtes de {path}",
+  "@importTip": {
+    "description": "{path} is a file path, keep unchanged",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "importButton": "Importer {path}",
+  "@importButton": {
+    "description": "{path} is a file path, keep unchanged",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyHosts": "Ajoutez un hôte, ou importez votre {path}.",
+  "@emptyHosts": {
+    "description": "{path} is a file path",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "hostBase": "Hôte",
+  "@hostBase": {
+    "description": "base name of a duplicated host: \"Hôte #1\""
+  },
+  "deleteHostTitle": "Supprimer l’hôte ?",
+  "deleteHostBody": "« {name} » et ses secrets enregistrés seront supprimés.",
+  "@deleteHostBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importNotFound": "{path} introuvable",
+  "@importNotFound": {
+    "description": "{path} is a file path",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "importedHosts": "{n, plural, one{{n} hôte importé de {path}} other{{n} hôtes importés de {path}}}",
+  "@importedHosts": {
+    "description": "toast; {path} is a file path",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "persistNo": "Non",
+  "@persistNo": {
+    "description": "option: no persistent session"
+  },
+  "persistAuto": "Auto (tmux, sinon screen, sinon zellij)",
+  "persistTitle": "Session persistante sur le serveur",
+  "@persistTitle": {
+    "description": "a persistent session survives disconnections (tmux/screen/zellij on the server)"
+  },
+  "sessionName": "Nom de la session",
+  "persistHelpOff": "Avec une session persistante, vos programmes continuent sur le serveur quand la connexion est perdue, et la session peut être reprise : l’application se reconnecte toute seule et vous retrouvez votre écran.",
+  "persistHelpOn": "Chaque terminal vers cet hôte a sa propre session sur le serveur : « {name}-1 », « {name}-2 »… (le premier numéro libre), créée si elle n’existe pas (la commande au démarrage n’est lancée qu’à sa création). Connexion perdue : reconnexion automatique, jusqu’à 8 tentatives sur 4 minutes. Un terminal fermé laisse sa session sur le serveur : le prochain terminal la retrouve. {autoNote}Pour quitter sans fermer la session : détacher (tmux : Ctrl-b d, screen : Ctrl-a d, zellij : Ctrl-o d).",
+  "@persistHelpOn": {
+    "description": "{autoNote} is empty or the text of persistAutoNote followed by a space",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "autoNote": {
+        "type": "String"
+      }
+    }
+  },
+  "persistAutoNote": "Auto prend le premier outil installé sur le serveur ; s’il n’y en a aucun, un shell normal.",
+  "@persistAutoNote": {
+    "description": "inserted into persistHelpOn; no trailing space"
+  },
+  "fillIn": "À remplir : {fields}",
+  "@fillIn": {
+    "description": "{fields} is a comma separated list of missing fields",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "fillInSaved": "À remplir (réglages enregistrés) : {fields}",
+  "@fillInSaved": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "openSavedTip": "Ouvre le terminal avec les réglages enregistrés ; vos modifications restent dans le formulaire",
+  "openWithoutSave": "Ouvrir un terminal sans enregistrer",
+  "openTerminal": "Ouvrir un terminal",
+  "newHostTitle": "Nouvel hôte",
+  "unsavedBanner": "● Modifications non enregistrées",
+  "@unsavedBanner": {
+    "description": "keep the leading bullet"
+  },
+  "cancelChangesTip": "Annuler les modifications : le formulaire revient aux réglages enregistrés",
+  "fillBeforeSave": "À remplir avant d’enregistrer : {fields}",
+  "@fillBeforeSave": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "displayName": "Nom affiché",
+  "hostField": "Hôte (nom ou adresse IPv4 / IPv6)",
+  "userField": "Utilisateur",
+  "authTitle": "Authentification",
+  "authInherit": "Par défaut",
+  "@authInherit": {
+    "description": "authentication choice: use the default of the settings"
+  },
+  "authKey": "Clé SSH",
+  "authPassword": "Mot de passe",
+  "authDefaultKeysDir": "Clés de {dir}",
+  "@authDefaultKeysDir": {
+    "description": "{dir} is a folder path such as ~/.ssh",
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "privateKey": "Clé privée",
+  "passphraseLabel": "Passphrase (gardée dans le {store} ; vide : demandée si la clé en a une)",
+  "@passphraseLabel": {
+    "description": "{store} is the name of the system credential store (see storeMac...)",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordLabel": "Mot de passe (gardé dans le {store} ; vide : demandé à chaque connexion)",
+  "@passwordLabel": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "noPublicKey": "pas de clé publique (.pub) à côté",
+  "copyPublicKey": "Copier la clé publique",
+  "publicKeyCopied": "Clé publique copiée",
+  "generateKey": "Générer une nouvelle clé",
+  "inheritText": "Authentification par défaut, réglée dans Réglages : {value}.",
+  "@inheritText": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultAuthKey": "clé {path}",
+  "@defaultAuthKey": {
+    "description": "lowercase; {path} is a file path",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultAuthStdDir": "clés standard de {dir} (id_ed25519, id_ecdsa, id_rsa)",
+  "@defaultAuthStdDir": {
+    "description": "lowercase",
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "triesKeys": "Essaie {path}, id_ecdsa puis id_rsa.",
+  "@triesKeys": {
+    "description": "{path} is a file path",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "fingerprintLabel": "Empreinte du serveur :",
+  "@fingerprintLabel": {
+    "description": "host key fingerprint"
+  },
+  "fingerprintNone": "enregistrée à la première connexion",
+  "fingerprintSeen": "· vue le {date}",
+  "@fingerprintSeen": {
+    "description": "{date} is a dd/mm/yyyy date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "forwardsTitle": "Redirections de cet hôte (dans la session SSH)",
+  "@forwardsTitle": {
+    "description": "SSH port forwardings (-L/-R)"
+  },
+  "forwardsNone": "Aucune. Locale (-L) : un port de cette machine vers une adresse vue du serveur ; distante (-R) : un port du serveur vers cette machine.",
+  "@forwardsNone": {
+    "description": "keep -L and -R"
+  },
+  "startupCommand": "Commande au démarrage",
+  "jumpHost": "Rebond (ProxyJump)",
+  "@jumpHost": {
+    "description": "keep ProxyJump"
+  },
+  "keepalive": "Keepalive (secondes, 0 : aucun)",
+  "themeAndFont": "Thème et police du terminal",
+  "themeNight": "Nuit",
+  "themeLight": "Clair",
+  "themeOption": "{theme} · {size} pt",
+  "@themeOption": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "fwdLocal": "Locale -L",
+  "@fwdLocal": {
+    "description": "keep -L"
+  },
+  "fwdRemote": "Distante -R",
+  "@fwdRemote": {
+    "description": "keep -R"
+  },
+  "portHint": "port",
+  "@portHint": {
+    "description": "placeholder, lowercase"
+  },
+  "destHostHint": "hôte de destination",
+  "@destHostHint": {
+    "description": "placeholder, lowercase"
+  },
+  "hostOnlyProblem": "L’hôte seul : le port va dans le champ de droite",
+  "removeForward": "Supprimer la redirection",
+  "@removeForward": {
+    "description": "tooltip"
+  },
+  "missName": "le nom affiché",
+  "@missName": {
+    "description": "lowercase, in a list of missing fields: \"À remplir : …\""
+  },
+  "missHost": "l’hôte",
+  "missPort": "un port valide",
+  "missUser": "l’utilisateur",
+  "missKey": "la clé privée",
+  "missForwards": "les redirections (ports de 1 à 65535, hôte de destination)",
+  "cardAccountTitle": "Compte VPN-over-DNS",
+  "apiTokenCreated": "Jeton d’API (créé sur le portail)",
+  "saveToken": "Enregistrer le jeton",
+  "allowedPorts": "Ports autorisés : {ports}",
+  "@allowedPorts": {
+    "placeholders": {
+      "ports": {
+        "type": "String"
+      }
+    }
+  },
+  "anonymousMode": "Mode anonyme (ssh seulement, sessions de 2 minutes)",
+  "tokenRemoved": "Jeton supprimé",
+  "tokenSaved": "Jeton enregistré dans le {store}",
+  "@tokenSaved": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "cardResolver": "Résolveur DNS",
+  "resolverNote": "Le résolveur pèse le plus sur le débit.",
+  "measuring": "Mesure…",
+  "measureAll": "Tout mesurer",
+  "enterResolverIp": "Saisissez l’adresse IP du résolveur, puis Entrée",
+  "invalidIp": "Adresse IP invalide",
+  "resolverUsed": "Résolveur {ip} utilisé",
+  "@resolverUsed": {
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "resolverSystem": "Système ({addr})",
+  "@resolverSystem": {
+    "placeholders": {
+      "addr": {
+        "type": "String"
+      }
+    }
+  },
+  "notFoundLower": "introuvable",
+  "@notFoundLower": {
+    "description": "lowercase: not found"
+  },
+  "resolverCustom": "Personnalisé",
+  "customHint": "adresse IP du résolveur, puis Entrée",
+  "fasterResolver": "Un résolveur plus rapide",
+  "fasterBody": "{best} répond en moyenne en {ms} ms.\nCelui que vous utilisez, {current}, {status}.\n\nLe changement rouvre la session en cours.",
+  "@fasterBody": {
+    "description": "{status} is one of notMeasured, answersIn, answersBadly (a verb phrase)",
+    "placeholders": {
+      "best": {
+        "type": "String"
+      },
+      "ms": {
+        "type": "int"
+      },
+      "current": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "notMeasured": "n’a pas été mesuré",
+  "@notMeasured": {
+    "description": "verb phrase completing \"The one you use, X, …\""
+  },
+  "answersIn": "répond en {ms} ms",
+  "@answersIn": {
+    "description": "verb phrase",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "answersBadly": "ne répond pas correctement",
+  "@answersBadly": {
+    "description": "verb phrase"
+  },
+  "staySame": "Rester sur {name}",
+  "@staySame": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "switchTo": "Passer sur {name}",
+  "@switchTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "systemNamed": "système ({addr})",
+  "@systemNamed": {
+    "description": "lowercase",
+    "placeholders": {
+      "addr": {
+        "type": "String"
+      }
+    }
+  },
+  "noReplyFilter": "aucune réponse (filtre le tunnel ?)",
+  "lossSuffix": " · {loss} % perdues",
+  "@lossSuffix": {
+    "description": "suffix of a measure, begins with space and middle dot",
+    "placeholders": {
+      "loss": {
+        "type": "int"
+      }
+    }
+  },
+  "cardSshAuth": "Authentification SSH par défaut",
+  "sshAuthNote": "Utilisée par les hôtes réglés sur « Par défaut » (le choix des nouveaux hôtes).",
+  "cardApplication": "Application",
+  "launchAtLogin": "Lancer à l’ouverture de session (fenêtre cachée, tunnels en écoute)",
+  "stayMenuBar": "Rester dans la barre des menus à la fermeture de la fenêtre",
+  "@stayMenuBar": {
+    "description": "macOS"
+  },
+  "stayTray": "Rester dans la zone de notification à la fermeture de la fenêtre",
+  "@stayTray": {
+    "description": "Windows system tray"
+  },
+  "autoReconnect": "Reconnexion automatique si la session tombe pendant une connexion",
+  "notifyOnDrop": "Notification quand un tunnel ou la session tombe",
+  "cardAdvanced": "Avancé",
+  "parallel": "En parallèle",
+  "@parallel": {
+    "description": "setting: number of parallel DNS queries"
+  },
+  "maxRate": "Requêtes/s max",
+  "closeAfter": "Fermer la session après (min sans connexion)",
+  "verboseLog": "Journal détaillé",
+  "advancedNote": "Au-delà de 400 requêtes par seconde, les résolveurs publics brident l’adresse du serveur. L’encodage s’applique tout de suite (la session est rouverte) ; les autres réglages, à la prochaine session.",
+  "resolverSystemName": "Système",
+  "@resolverSystemName": {
+    "description": "name of the resolver choice: the operating system resolver"
+  },
+  "copiedClipboard": "Copié dans le presse-papiers",
+  "resume": "Reprendre",
+  "@resume": {
+    "description": "button: resume a detached session"
+  },
+  "reconnectPersistTip": "Se reconnecter et retrouver la session",
+  "reconnectTip": "Se reconnecter",
+  "detachedTitle": "Session « {name} » détachée",
+  "@detachedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detachedBody": "Elle continue sur {host} et peut être reprise là où vous l’avez laissée.",
+  "@detachedBody": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "resumeSession": "Reprendre la session",
+  "statusConnectingDirect": "connexion directe…",
+  "statusConnectingDns": "connexion par le tunnel DNS…",
+  "statusViaDirect": "SSH direct, sans DNS",
+  "statusViaDns": "via le tunnel DNS",
+  "statusFingerprint": "{via} · empreinte vérifiée",
+  "@statusFingerprint": {
+    "placeholders": {
+      "via": {
+        "type": "String"
+      }
+    }
+  },
+  "statusPersistent": "session persistante « {name} »",
+  "@statusPersistent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusAnonCut": "connexion anonyme coupée dans {time}",
+  "@statusAnonCut": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusEnded": "session terminée",
+  "statusDetached": "session « {name} » détachée",
+  "@statusDetached": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOnServer": "elle continue sur le serveur",
+  "statusFailed": "échec de la connexion",
+  "closeSshTip": "Fermer la session SSH",
+  "endSessionTitle": "Terminer la session « {name} » ?",
+  "@endSessionTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endSessionBody": "Les programmes qui tournent dans cette session sur {host} seront arrêtés.",
+  "@endSessionBody": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "endSessionNotConnected": "L’onglet n’est pas connecté : une connexion sera rouverte pour cela (mot de passe ou passphrase demandés s’ils ne sont pas enregistrés). Si elle échoue, l’onglet est fermé quand même et la session peut rester sur le serveur.",
+  "endButton": "Terminer",
+  "@endButton": {
+    "description": "button: end (kill) the persistent session on the server"
+  },
+  "detachButton": "Détacher",
+  "@detachButton": {
+    "description": "menu item: detach the persistent session (it keeps running on the server)"
+  },
+  "detachTip": "L’onglet reste ; la session continue sur le serveur et pourra être reprise",
+  "endTip": "Arrête la session « {name} » sur le serveur et ferme l’onglet",
+  "@endTip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allTerminals": "Tous les terminaux",
+  "newTerminalTo": "Nouveau terminal vers {host}",
+  "@newTerminalTo": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "fillInHosts": "À remplir dans Hôtes SSH : {fields}",
+  "@fillInHosts": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "newTerminal": "Nouveau terminal",
+  "hostIncomplete": "{host} (à compléter)",
+  "@hostIncomplete": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "noHostMenu": "Aucun hôte : ajoutez-en dans « Hôtes SSH »",
+  "noSession": "Aucune session SSH ouverte",
+  "chooseHostDirect": "Choisissez un hôte : connexion SSH directe, sans le tunnel DNS.",
+  "chooseHostDns": "Choisissez un hôte : la connexion passe par le tunnel DNS.",
+  "manageHosts": "Gérer les hôtes",
+  "prevTerminals": "Terminaux précédents",
+  "nextTerminals": "Terminaux suivants",
+  "toAdd": "à compléter",
+  "@toAdd": {
+    "description": "lowercase placeholder under the name of a host whose required fields are empty"
+  },
+  "sayDetachedHost": "Session « {name} » détachée : elle continue sur {host} et pourra être reprise (bouton Reprendre).",
+  "@sayDetachedHost": {
+    "description": "message printed in the terminal; \"Reprendre\" is the resume button label",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sayDetached": "Session « {name} » détachée : elle continue sur le serveur et pourra être reprise (bouton Reprendre).",
+  "@sayDetached": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sayConnectingDns": "Connexion à {host}:{port} par le tunnel DNS…",
+  "@sayConnectingDns": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "sayEstablished": "Session SSH établie en {seconds} s",
+  "@sayEstablished": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "sayPersistent": "Session persistante « {name} » ({tool}) : si la connexion est perdue, elle continue sur le serveur et sera reprise à la reconnexion.",
+  "@sayPersistent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "sayAnonCut": "{limit}. La session « {name} » continue sur le serveur : Reprendre la rouvre (pour {seconds} s), votre jeton supprime la limite.",
+  "@sayAnonCut": {
+    "description": "{limit} is the text of anonymousLimit",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sayDisconnected": "Déconnecté. La session « {name} » continue sur le serveur et pourra être reprise (bouton Reprendre).",
+  "@sayDisconnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sayConnectionLost": "Connexion perdue",
+  "@sayConnectionLost": {
+    "description": "reason inserted before a colon in a retry message"
+  },
+  "sayEnded": "Session terminée.",
+  "sayAnonLimit": "{limit}. Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte VPN-over-DNS et décochez « Mode anonyme ».",
+  "@sayAnonLimit": {
+    "description": "\"Réglages › Compte VPN-over-DNS\" and \"Mode anonyme\" are labels of the settings page",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "sayFailed": "Échec : {error}",
+  "@sayFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sayJump": "Rebond par {host}…",
+  "@sayJump": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sayDirect": "Connexion directe à {host}:{port} (sans le tunnel DNS)…",
+  "@sayDirect": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "sayKeyMissing": "Clé introuvable : {path}",
+  "@sayKeyMissing": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "askPassword": "Mot de passe de {host}",
+  "@askPassword": {
+    "description": "dialog title asking for the SSH password of user@host",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "askPassphrase": "Passphrase de la clé {path}",
+  "@askPassphrase": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "sayKeyUnreadable": "Clé {path} illisible : {error}",
+  "@sayKeyUnreadable": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hostKeyChangedTitle": "La clé de {host} a changé !",
+  "@hostKeyChangedTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "hostKeyFirstTitle": "Première connexion à {host}",
+  "@hostKeyFirstTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "hostKeyChangedBody": "La clé présentée diffère de celle enregistrée. C’est peut-être une attaque (interception) ou une réinstallation du serveur.",
+  "hostKeyFirstBody": "Vérifiez l’empreinte de la clé du serveur avant de l’accepter :",
+  "hostKeyStored": "Enregistrée : {fingerprint}",
+  "@hostKeyStored": {
+    "placeholders": {
+      "fingerprint": {
+        "type": "String"
+      }
+    }
+  },
+  "sayForwardLocal": "Redirection locale 127.0.0.1:{listen} → {host}:{port}",
+  "@sayForwardLocal": {
+    "placeholders": {
+      "listen": {
+        "type": "int"
+      },
+      "host": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "sayForwardRemoteRefused": "Redirection distante du port {port} refusée par le serveur",
+  "@sayForwardRemoteRefused": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "sayForwardRemote": "Redirection distante port {listen} du serveur → {host}:{port}",
+  "@sayForwardRemote": {
+    "placeholders": {
+      "listen": {
+        "type": "int"
+      },
+      "host": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "sayForwardFailed": "Redirection {type} {listen} impossible : {error}",
+  "@sayForwardFailed": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "listen": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sayGiveUp": "{why} : abandon après {tries} tentatives. La session « {name} » continue sur le serveur et pourra être reprise (bouton Reprendre).",
+  "@sayGiveUp": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      },
+      "tries": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sayRetry": "{why} : reconnexion dans {delay} s (tentative {n}/{total}), la session continue sur le serveur et sera reprise…",
+  "@sayRetry": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sayEnding": "Fin de la session « {name} » sur le serveur…",
+  "@sayEnding": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sayEndingNew": "Fin de la session « {name} » sur le serveur (nouvelle connexion)…",
+  "@sayEndingNew": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "askWhyEnd": "Pour terminer la session « {name} » sur le serveur, une connexion est rouverte.",
+  "@askWhyEnd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logEndFailed": "La session « {name} » sur {host} n’a pas pu être terminée ({error}) : l’onglet est fermé, mais elle peut continuer sur le serveur (elle réapparaîtra détachée à la prochaine connexion à cet hôte).",
+  "@logEndFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sayRetryCancelled": "Reconnexion annulée. La session « {name} » continue sur le serveur et pourra être reprise (bouton Reprendre).",
+  "@sayRetryCancelled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sayResuming": "Reprise de la session « {name} »…",
+  "@sayResuming": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errTooManyJumps": "trop de rebonds (ProxyJump)",
+  "anonymousLimit": "En mode anonyme, chaque connexion est coupée par le serveur {seconds} s après son ouverture",
+  "@anonymousLimit": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "logServiceError": "Service : {error}",
+  "@logServiceError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "logStarting": "Démarrage : {n} tunnel(s) au démarrage",
+  "@logStarting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "logCannotStart": "Impossible de démarrer le service : {error}",
+  "@logCannotStart": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "logSettingsRefused": "Réglages refusés : {error}",
+  "@logSettingsRefused": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "logDirectOn": "SSH direct : les nouvelles connexions SSH vont directement aux hôtes, sans le tunnel DNS",
+  "logDirectOff": "SSH par DNS : les nouvelles connexions SSH passent par le tunnel DNS",
+  "logTransportChanged": "Résolveur ou encodage changé : la session est rouverte avec le nouveau réglage",
+  "errLocalPort": "le port local n’a pas pu être ouvert",
+  "logProbe": "Sondage : {encoding} {size} retenu",
+  "@logProbe": {
+    "placeholders": {
+      "encoding": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "logOpening": "Ouverture de la session DNS (résolveur {resolver})…",
+  "@logOpening": {
+    "placeholders": {
+      "resolver": {
+        "type": "String"
+      }
+    }
+  },
+  "logAnonOpened": "Session anonyme {id} ouverte : ssh seulement, {seconds} s par connexion",
+  "@logAnonOpened": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "logOpened": "Session {id} ouverte, ports autorisés : {ports}",
+  "@logOpened": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "ports": {
+        "type": "String"
+      }
+    }
+  },
+  "logClosedForChange": "Session fermée pour changer de résolveur ou d’encodage : réouverture",
+  "logSessionFailed": "Échec de la session : {reason}",
+  "@logSessionFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "logSessionClosed": "Session fermée : {reason}",
+  "@logSessionClosed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "logAnonEnded": "Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS pour des sessions sans limite.",
+  "notifAnonEndedTitle": "Session anonyme terminée",
+  "notifAnonEndedBody": "Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite.",
+  "notifDnsFailed": "Connexion DNS impossible",
+  "notifDnsClosed": "Session DNS fermée",
+  "logReconnecting": "Reconnexion automatique…",
+  "logServerMessage": "Message du serveur : {text}",
+  "@logServerMessage": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "notifServerMessage": "Message du serveur VPN-over-DNS",
+  "logTunnelListening": "Tunnel « {name} » en écoute sur {bind}:{port} → {target}",
+  "@logTunnelListening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "bind": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "logListenFailed": "Écoute impossible sur {bind} : {error}",
+  "@logListenFailed": {
+    "placeholders": {
+      "bind": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTunnelDown": "Tunnel indisponible",
+  "logStream": "Flux {stream} connecté à {target}",
+  "@logStream": {
+    "placeholders": {
+      "stream": {
+        "type": "int"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "logRefused": "Connexion à {target} refusée par le serveur : {reason}",
+  "@logRefused": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRefused": "Connexion refusée",
+  "logServiceStopped": "Service arrêté : {error}",
+  "@logServiceStopped": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "keyExists": "{path} existe déjà : gardée (pas écrasée)",
+  "@keyExists": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "keygenFailed": "ssh-keygen a échoué : {error}",
+  "@keygenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "keyCreated": "Clé créée : {path}",
+  "@keyCreated": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "logTray": "Icône de la barre des menus indisponible : {error}",
+  "@logTray": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trayConnectedAnon": "● Connecté · anonyme",
+  "trayConnectedSession": "● Connecté · session {id}",
+  "@trayConnectedSession": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "trayConnecting": "◌ Connexion…",
+  "trayIdle": "○ En veille",
+  "trayQuota": "Trafic du mois : {used} / {limit}",
+  "@trayQuota": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "trayNoTunnel": "Aucun tunnel",
+  "trayTunnelItem": "{name} · :{port} — {state}",
+  "@trayTunnelItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "trayOpenWindow": "Ouvrir la fenêtre",
+  "trayQuit": "Quitter VPN-over-DNS",
+  "storeWindows": "Gestionnaire d’identification",
+  "@storeWindows": {
+    "description": "name of the Windows Credential Manager, as Windows calls it in this language"
+  },
+  "storeMac": "Trousseau",
+  "@storeMac": {
+    "description": "name of the macOS Keychain, as Apple calls it in this language (\"Keychain\")"
+  },
+  "storeOther": "trousseau du système",
+  "@storeOther": {
+    "description": "generic: the system keyring/credential store; lowercase"
+  },
+  "persistToolsAuto": "tmux, screen ou zellij",
+  "@persistToolsAuto": {
+    "description": "lowercase list of tools; the word \"ou\" is \"or\""
+  },
+  "shortcutCopy": "Ctrl+Maj+C · Entrée",
+  "@shortcutCopy": {
+    "description": "keyboard shortcuts of the Copy menu item on Windows/Linux; use the key names of the keyboard of this language (Ctrl, Shift, Enter)"
+  },
+  "shortcutPaste": "Ctrl+Maj+V · Maj+Inser",
+  "@shortcutPaste": {
+    "description": "keyboard shortcuts of the Paste menu item on Windows/Linux; key names of this language (Shift, Insert)"
+  }
+}

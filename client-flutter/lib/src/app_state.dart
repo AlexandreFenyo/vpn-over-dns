@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'l10n.dart';
 import 'model.dart';
 import 'rust/api/vod.dart' as vod;
 import 'secrets.dart';
@@ -86,7 +87,7 @@ class AppState extends ChangeNotifier {
   bool anonymousReached(DateTime? start) =>
       anonymousSession && start != null && DateTime.now().difference(start).inSeconds >= anonymousConnectionSeconds - 3;
 
-  String get anonymousLimitText => 'En mode anonyme, chaque connexion est coupée par le serveur $anonymousConnectionSeconds s après son ouverture';
+  String get anonymousLimitText => tr.anonymousLimit(anonymousConnectionSeconds);
 
   /// Open streams of the core (id -> target "host:port", opening time), for the countdown of the tunnels.
   final _streams = <int, (String, DateTime)>{};
@@ -183,10 +184,10 @@ class AppState extends ChangeNotifier {
     final forwards = store.tunnels.where((t) => t.autoStart).map(_spec).toList();
     try {
       final stream = vod.start(config: _config(), forwards: forwards);
-      _sub = stream.listen(_onEvent, onError: (Object e) => log('Service : $e', LogKind.error));
-      log('Démarrage : ${forwards.length} tunnel(s) au démarrage');
+      _sub = stream.listen(_onEvent, onError: (Object e) => log(tr.logServiceError('$e'), LogKind.error));
+      log(tr.logStarting(forwards.length));
     } catch (e) {
-      log('Impossible de démarrer le service : $e', LogKind.error);
+      log(tr.logCannotStart('$e'), LogKind.error);
     }
     notifyListeners();
   }
@@ -200,7 +201,7 @@ class AppState extends ChangeNotifier {
     try {
       vod.update(config: _config());
     } catch (e) {
-      log('Réglages refusés : $e', LogKind.error);
+      log(tr.logSettingsRefused('$e'), LogKind.error);
     }
     notifyListeners();
   }
@@ -211,9 +212,7 @@ class AppState extends ChangeNotifier {
     if (session != SessionState.idle || settings.direct == v) return;
     settings.direct = v;
     await store.save();
-    log(v
-        ? 'SSH direct : les nouvelles connexions SSH vont directement aux hôtes, sans le tunnel DNS'
-        : 'SSH par DNS : les nouvelles connexions SSH passent par le tunnel DNS');
+    log(v ? tr.logDirectOn : tr.logDirectOff);
     notifyListeners();
   }
 
@@ -225,7 +224,7 @@ class AppState extends ChangeNotifier {
     if (encoding != null) settings.encoding = encoding;
     await applySettings();
     if (changed && session != SessionState.idle) {
-      log('Résolveur ou encodage changé : la session est rouverte avec le nouveau réglage');
+      log(tr.logTransportChanged);
       _reopenAfterClose = true;
       vod.disconnect();
     }
@@ -308,7 +307,7 @@ class AppState extends ChangeNotifier {
     final c = Completer<int>();
     _waitingForwards[label] = c;
     vod.addForward(forward: vod.ForwardSpec(bindAddress: '127.0.0.1', localPort: 0, host: host, port: port, label: label));
-    final p = await c.future.timeout(const Duration(seconds: 5), onTimeout: () => throw 'le port local n’a pas pu être ouvert');
+    final p = await c.future.timeout(const Duration(seconds: 5), onTimeout: () => throw tr.errLocalPort);
     return (label: label, port: p);
   }
 
@@ -455,11 +454,11 @@ class AppState extends ChangeNotifier {
         if (!verbose || settings.verbose) log(message);
       case vod.UiEvent_Probed(:final encoding, :final size):
         this.encoding = '$encoding $size';
-        log('Sondage : $encoding $size retenu');
+        log(tr.logProbe(encoding, '$size'));
       case vod.UiEvent_SessionConnecting():
         session = SessionState.connecting;
-        resolverInUse = settings.resolver.isEmpty ? (vod.systemResolver() ?? 'système') : settings.resolver;
-        log('Ouverture de la session DNS (résolveur $resolverInUse)…');
+        resolverInUse = settings.resolver.isEmpty ? (vod.systemResolver() ?? tr.systemLower) : settings.resolver;
+        log(tr.logOpening(resolverInUse));
       case vod.UiEvent_SessionOpened(:final sessionId, :final anonymous, :final lifetimeSeconds, :final allowedPorts):
         session = SessionState.open;
         disconnectedByUser = false;
@@ -469,38 +468,36 @@ class AppState extends ChangeNotifier {
         this.lifetimeSeconds = lifetimeSeconds;
         this.allowedPorts = allowedPorts.toList();
         log(anonymous
-            ? 'Session anonyme $sessionId ouverte : ssh seulement, ${lifetimeSeconds ?? 120} s par connexion'
-            : 'Session $sessionId ouverte, ports autorisés : ${allowedPorts.join(' ')}', LogKind.ok);
+            ? tr.logAnonOpened(sessionId, lifetimeSeconds ?? 120)
+            : tr.logOpened(sessionId, allowedPorts.join(' ')), LogKind.ok);
       case vod.UiEvent_SessionClosed(:final reason, :final error):
         session = SessionState.idle;
         sessionId = null;
         _streams.clear();
         if (_reopenAfterClose) {
           _reopenAfterClose = false;
-          log('Session fermée pour changer de résolveur ou d’encodage : réouverture');
+          log(tr.logClosedForChange);
           Future<void>.delayed(const Duration(milliseconds: 300), connectNow);
           notifyListeners();
           return;
         }
-        log(error ? 'Échec de la session : $reason' : 'Session fermée : $reason', error ? LogKind.error : LogKind.info);
+        log(error ? tr.logSessionFailed(reason) : tr.logSessionClosed(reason), error ? LogKind.error : LogKind.info);
         final byUser = reason == 'disconnected' || reason.startsWith('no connection for');
         if (!byUser && anonymousSession && reason.contains('expired')) {
-          log('Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS '
-              'pour des sessions sans limite.', LogKind.warn);
-          notifier?.call('session', 'Session anonyme terminée',
-              'Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite.');
+          log(tr.logAnonEnded, LogKind.warn);
+          notifier?.call('session', tr.notifAnonEndedTitle, tr.notifAnonEndedBody);
         } else if (!byUser) {
-          notifier?.call('session', error ? 'Connexion DNS impossible' : 'Session DNS fermée', reason);
+          notifier?.call('session', error ? tr.notifDnsFailed : tr.notifDnsClosed, reason);
           // connections were open: reopen at once (the core would otherwise wait for a new local connection)
           if (settings.autoReconnect && _streamsBeforeClose > 0 && !reason.contains('quota') && !reason.contains('expired')) {
-            log('Reconnexion automatique…');
+            log(tr.logReconnecting);
             Future<void>.delayed(const Duration(seconds: 2), connectNow);
           }
         }
         _streamsBeforeClose = 0;
       case vod.UiEvent_ServerMessage(:final text):
-        log('Message du serveur : $text', LogKind.warn);
-        notifier?.call('msg:$text', 'Message du serveur VPN-over-DNS', text);
+        log(tr.logServerMessage(text), LogKind.warn);
+        notifier?.call('msg:$text', tr.notifServerMessage, text);
       case vod.UiEvent_Listening(:final label, :final bind, :final localPort, :final target):
         final w = _waitingForwards.remove(label);
         if (w != null) {
@@ -514,7 +511,7 @@ class AppState extends ChangeNotifier {
               ..error = null
               ..bind = bind
               ..localPort = localPort;
-            log('Tunnel « ${t.name} » en écoute sur $bind:$localPort → $target');
+            log(tr.logTunnelListening(t.name, bind, localPort, target));
           }
         }
       case vod.UiEvent_ForwardFailed(:final label, :final bind, :final error):
@@ -524,17 +521,17 @@ class AppState extends ChangeNotifier {
         } else {
           final t = _tunnelByLabel(label);
           if (t != null) (tunnelStatus[t.id] ??= TunnelStatus()).error = error;
-          log('Écoute impossible sur $bind : $error', LogKind.error);
-          notifier?.call('fwd:$label', 'Tunnel indisponible', '${t?.name ?? bind} : $error');
+          log(tr.logListenFailed(bind, error), LogKind.error);
+          notifier?.call('fwd:$label', tr.notifTunnelDown, '${t?.name ?? bind} : $error');
         }
       case vod.UiEvent_ForwardRemoved():
         break;
       case vod.UiEvent_StreamOpened(:final stream, :final target):
         _streams[stream] = (target, DateTime.now());
-        if (settings.verbose) log('Flux $stream connecté à $target');
+        if (settings.verbose) log(tr.logStream(stream, target));
       case vod.UiEvent_StreamRefused(:final target, :final reason):
-        log('Connexion à $target refusée par le serveur : $reason', LogKind.error);
-        notifier?.call('refused:$target', 'Connexion refusée', '$target : $reason');
+        log(tr.logRefused(target, reason), LogKind.error);
+        notifier?.call('refused:$target', tr.notifRefused, '$target : $reason');
       case vod.UiEvent_StreamClosed(:final stream):
         _streams.remove(stream);
       case vod.UiEvent_Stats(:final stats):
@@ -544,7 +541,7 @@ class AppState extends ChangeNotifier {
         quotaLimit = quotaBytes.toInt();
       case vod.UiEvent_Closed(:final error):
         session = SessionState.idle;
-        if (error != null) log('Service arrêté : $error', LogKind.error);
+        if (error != null) log(tr.logServiceStopped(error), LogKind.error);
     }
     notifyListeners();
   }
@@ -694,14 +691,14 @@ class AppState extends ChangeNotifier {
   }
 
   /// A new ed25519 key at [stored] (a config path, ~/... allowed) with [passphrase]; an existing file is never
-  /// overwritten. Returns the message to show.
-  static Future<String> generateKey(String stored, String passphrase) async {
+  /// overwritten. Returns whether a key was made, and the message to show.
+  static Future<(bool, String)> generateKey(String stored, String passphrase) async {
     final path = expandHome(stored);
-    if (await File(path).exists()) return '${shownPath(stored)} existe déjà : gardée (pas écrasée)';
+    if (await File(path).exists()) return (true, tr.keyExists(shownPath(stored)));
     await File(path).parent.create(recursive: true);
     final r = await Process.run('ssh-keygen', ['-t', 'ed25519', '-f', path, '-N', passphrase, '-C', 'vpnoverdns-app']);
-    if (r.exitCode != 0) return 'ssh-keygen a échoué : ${r.stderr}';
-    return 'Clé créée : ${shownPath(stored)}';
+    if (r.exitCode != 0) return (false, tr.keygenFailed('${r.stderr}'));
+    return (true, tr.keyCreated(shownPath(stored)));
   }
 }
 

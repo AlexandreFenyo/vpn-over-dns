@@ -4,6 +4,8 @@ import 'dart:math';
 
 import 'package:path_provider/path_provider.dart';
 
+import 'l10n.dart';
+
 int _idSeq = 0;
 final _idRandom = Random();
 
@@ -140,12 +142,12 @@ class HostDef {
           {required String name, required String host, required int? port, required String user, required String auth, required String keyPath,
           List<SshForward> forwards = const []}) =>
       [
-        if (name.trim().isEmpty) 'le nom affiché',
-        if (host.trim().isEmpty) 'l’hôte',
-        if (port == null || port < 1 || port > 65535) 'un port valide',
-        if (user.trim().isEmpty) 'l’utilisateur',
-        if (auth == 'key' && keyPath.trim().isEmpty) 'la clé privée',
-        if (forwards.any((f) => !f.valid)) 'les redirections (ports de 1 à 65535, hôte de destination)',
+        if (name.trim().isEmpty) tr.missName,
+        if (host.trim().isEmpty) tr.missHost,
+        if (port == null || port < 1 || port > 65535) tr.missPort,
+        if (user.trim().isEmpty) tr.missUser,
+        if (auth == 'key' && keyPath.trim().isEmpty) tr.missKey,
+        if (forwards.any((f) => !f.valid)) tr.missForwards,
       ];
 
   Map<String, dynamic> toJson() => {

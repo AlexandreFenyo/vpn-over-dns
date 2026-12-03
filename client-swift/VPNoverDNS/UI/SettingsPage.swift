@@ -59,7 +59,7 @@ struct SettingsPage: View {
         publicKey = AppState.publicKey(app.settings.defaultKeyPath)
     }
 
-    private func card<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
+    private func card<Content: View>(_ title: LocalizedStringKey, @ViewBuilder _ content: () -> Content) -> some View {
         Panel(padding: 18, color: C.panel) {
             VStack(alignment: .leading, spacing: 12) {
                 Text(title).font(.system(size: 15, weight: .semibold))
@@ -99,13 +99,13 @@ struct SettingsPage: View {
         let t = token.trimmed
         if !t.isEmpty {
             do { try checkToken(token: t) } catch {
-                tokenError = "Jeton invalide : il commence par vod3_ et vient du portail"
+                tokenError = L("Jeton invalide : il commence par vod3_ et vient du portail")
                 return
             }
         }
         tokenError = nil
         app.setToken(t)
-        app.showToast(t.isEmpty ? "Jeton supprimé" : "Jeton enregistré dans le \(Secrets.storeName)")
+        app.showToast(t.isEmpty ? L("Jeton supprimé") : L("Jeton enregistré dans le \(Secrets.storeName)"))
     }
 
     // MARK: resolver
@@ -130,14 +130,14 @@ struct SettingsPage: View {
                 .animation(.smooth, value: measuring)
             }
             ForEach(Self.resolvers, id: \.0) { ip, name in
-                resolverRow(ip, ip.isEmpty ? "Système (\(systemResolver() ?? "introuvable"))" : "\(name) (\(ip))")
+                resolverRow(ip, ip.isEmpty ? "Système (\(systemResolver() ?? L("introuvable")))" : "\(name) (\(ip))")
             }
             resolverRow("custom", "Personnalisé", field: true)
             if let customError { Text(customError).font(.system(size: 12)).foregroundStyle(C.redText) }
         }
     }
 
-    private func resolverRow(_ value: String, _ label: String, field: Bool = false) -> some View {
+    private func resolverRow(_ value: String, _ label: LocalizedStringKey, field: Bool = false) -> some View {
         let on = choice == value
         let key = field ? custom.trimmed : value
         return HStack(spacing: 10) {
@@ -168,20 +168,20 @@ struct SettingsPage: View {
     private func applyCustom() {
         let ip = custom.trimmed
         guard isIPAddress(ip) else {
-            customError = ip.isEmpty ? "Saisissez l’adresse IP du résolveur, puis Entrée" : "Adresse IP invalide"
+            customError = ip.isEmpty ? L("Saisissez l’adresse IP du résolveur, puis Entrée") : L("Adresse IP invalide")
             return
         }
         customError = nil
         withAnimation(.snappy) { app.setTransport(resolver: ip) }
-        app.showToast("Résolveur \(ip) utilisé")
+        app.showToast(L("Résolveur \(ip) utilisé"))
     }
 
     private func result(_ r: String) -> String {
         guard let x = results[r] else { return "" }
         if let e = x.error { return e }
-        if x.answered == 0 { return "aucune réponse (filtre le tunnel ?)" }
+        if x.answered == 0 { return L("aucune réponse (filtre le tunnel ?)") }
         let loss = 100 * Int(x.sent - x.answered) / Int(max(1, x.sent))
-        return "\(x.averageMs) ms" + (loss > 0 ? " · \(loss) % perdues" : "")
+        return "\(x.averageMs) ms" + (loss > 0 ? L(" · \(loss) % perdues") : "")
     }
 
     private func resultColor(_ r: String) -> Color {
@@ -211,12 +211,11 @@ struct SettingsPage: View {
         let ok = measured.filter { works(results[$0]) }.sorted { results[$0]!.averageMs < results[$1]!.averageMs }
         guard let b = ok.first, b != app.settings.resolver else { return }
         func name(_ r: String) -> String {
-            r.isEmpty ? "système (\(systemResolver() ?? "?"))" : (Self.resolvers.first { $0.0 == r }.map { "\($0.1) (\(r))" } ?? r)
+            r.isEmpty ? L("système (\(systemResolver() ?? "?"))") : (Self.resolvers.first { $0.0 == r }.map { "\($0.1) (\(r))" } ?? r)
         }
         let cur = results[app.settings.resolver]
-        let curText = cur == nil ? "n’a pas été mesuré" : (works(cur) ? "répond en \(cur!.averageMs) ms" : "ne répond pas correctement")
-        best = (b, "\(name(b)) répond en moyenne en \(results[b]!.averageMs) ms.\nCelui que vous utilisez, \(name(app.settings.resolver)), \(curText).\n\n"
-            + "Le changement rouvre la session en cours.")
+        let curText = cur == nil ? L("n’a pas été mesuré") : (works(cur) ? L("répond en \(Int(cur!.averageMs)) ms") : L("ne répond pas correctement"))
+        best = (b, L("\(name(b)) répond en moyenne en \(Int(results[b]!.averageMs)) ms.\nCelui que vous utilisez, \(name(app.settings.resolver)), \(curText).\n\nLe changement rouvre la session en cours."))
     }
 
     // MARK: default authentication
@@ -245,15 +244,15 @@ struct SettingsPage: View {
                     LabeledField(label: "Passphrase (gardée dans le \(Secrets.storeName) ; vide : demandée si la clé en a une)", text: $passphrase, secure: true)
                         .onChange(of: passphrase) { _, v in Secrets.write(Secrets.defaultKeyPassphrase, v.isEmpty ? nil : v) }
                     HStack(spacing: 8) {
-                        Text(publicKey.map(shortKey) ?? "pas de clé publique").font(.mono(12)).foregroundStyle(C.text2).lineLimit(1)
+                        Text(publicKey.map(shortKey) ?? L("pas de clé publique")).font(.mono(12)).foregroundStyle(C.text2).lineLimit(1)
                         if let pk = publicKey {
-                            Button("Copier la clé publique") { copyToClipboard(pk); app.showToast("Clé publique copiée") }
+                            Button("Copier la clé publique") { copyToClipboard(pk); app.showToast(L("Clé publique copiée")) }
                                 .buttonStyle(OutlineButtonStyle(small: true))
                         }
                         Button("Générer une nouvelle clé") {
                             let p = app.settings.defaultKeyPath.trimmed
                             let stored = p.isEmpty ? "~/.ssh/id_ed25519_vpnoverdns" : p
-                            let msg = AppState.generateKey(stored, passphrase)
+                            let (_, msg) = AppState.generateKey(stored, passphrase)
                             app.showToast(msg)
                             app.settings.defaultKeyPath = stored
                             app.applySettings()
@@ -296,13 +295,12 @@ struct SettingsPage: View {
             toggle("Reconnexion automatique si la session tombe pendant une connexion", \.autoReconnect)
             toggle("Notification quand un tunnel ou la session tombe", \.notifications)
             #if os(iOS)
-            Text("iOS suspend l’application peu après qu’elle quitte l’écran : les connexions s’arrêtent alors. Les sessions persistantes "
-                + "(tmux, screen) se reprennent au retour dans l’application.").font(.system(size: 12)).foregroundStyle(C.muted)
+            Text("iOS suspend l’application peu après qu’elle quitte l’écran : les connexions s’arrêtent alors. Les sessions persistantes (tmux, screen) se reprennent au retour dans l’application.").font(.system(size: 12)).foregroundStyle(C.muted)
             #endif
         }
     }
 
-    private func toggle(_ label: String, _ kp: WritableKeyPath<AppSettings, Bool>, _ extra: ((Bool) -> Void)? = nil) -> some View {
+    private func toggle(_ label: LocalizedStringKey, _ kp: WritableKeyPath<AppSettings, Bool>, _ extra: ((Bool) -> Void)? = nil) -> some View {
         Toggle(label, isOn: Binding(get: { app.settings[keyPath: kp] }, set: { v in
             app.settings[keyPath: kp] = v
             extra?(v)
@@ -336,8 +334,7 @@ struct SettingsPage: View {
                 Toggle("Journal détaillé", isOn: Binding(get: { app.settings.verbose }, set: { app.settings.verbose = $0; app.applySettings() }))
                     .font(.system(size: 13.5))
             }
-            Text("Au-delà de 400 requêtes par seconde, les résolveurs publics brident l’adresse du serveur. "
-                + "L’encodage s’applique tout de suite (la session est rouverte) ; les autres réglages, à la prochaine session.")
+            Text("Au-delà de 400 requêtes par seconde, les résolveurs publics brident l’adresse du serveur. L’encodage s’applique tout de suite (la session est rouverte) ; les autres réglages, à la prochaine session.")
                 .font(.system(size: 12)).foregroundStyle(C.muted)
         }
         .onChange(of: parallel) { _, _ in applyNumbers() }

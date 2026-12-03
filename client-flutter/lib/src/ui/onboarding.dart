@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../l10n.dart';
 import '../rust/api/vod.dart' as vod;
 import 'theme.dart';
 import 'widgets.dart';
@@ -41,7 +42,7 @@ class _OnboardingState extends State<Onboarding> {
       try {
         vod.checkToken(token: token.text.trim());
       } catch (_) {
-        setState(() => error = 'Jeton invalide : il commence par vod3_ et vient du portail');
+        setState(() => error = tr.tokenInvalid);
         return;
       }
       await app.setToken(token.text.trim());
@@ -84,51 +85,49 @@ class _OnboardingState extends State<Onboarding> {
         padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 40),
         decoration: BoxDecoration(color: C.panel, border: Border.all(color: C.border), borderRadius: BorderRadius.circular(18)),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Row(children: [
-            Icon(Icons.speed, size: 34, color: C.accent),
-            SizedBox(width: 12),
+          Row(children: [
+            const Icon(Icons.speed, size: 34, color: C.accent),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Bienvenue dans VPN-over-DNS', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
-                SizedBox(height: 4),
-                Text('Vos connexions TCP passent par le DNS, là où le reste est bloqué.', style: TextStyle(color: C.muted, fontSize: 14)),
+                Text(tr.welcome, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Text(tr.welcomeSub, style: const TextStyle(color: C.muted, fontSize: 14)),
               ]),
             ),
           ]),
           const SizedBox(height: 22),
           Row(children: [
-            _card(false, 'Avec mon compte', 'Tous vos ports autorisés, sans limite de durée. Créez un jeton sur le portail, puis collez-le ici.'),
+            _card(false, tr.cardAccount, tr.cardAccountText),
             const SizedBox(width: 14),
-            _card(true, 'Essai anonyme', 'Sans compte : ssh (port 22) uniquement, session coupée au bout de 2 minutes.'),
+            _card(true, tr.cardAnon, tr.cardAnonText),
           ]),
           const SizedBox(height: 22),
           if (!anonymous) ...[
             LabeledField(
-              label: 'Jeton d’API',
+              label: tr.apiToken,
               controller: token,
               monospace: true,
               hint: 'vod3_xxxxxxxx_…',
-              suffix: SecondaryButton('Coller', onPressed: () async {
+              suffix: SecondaryButton(tr.paste, onPressed: () async {
                 final d = await Clipboard.getData('text/plain');
                 if (d?.text != null) token.text = d!.text!.trim();
               }),
             ),
             if (error != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(error!, style: const TextStyle(color: C.redText, fontSize: 13))),
             const SizedBox(height: 6),
-            const Text('Pas encore de jeton ? Connectez-vous au portail https://www.vpnoverdns.com avec Google.',
-                style: TextStyle(fontSize: 13, color: C.muted)),
+            Text(tr.noTokenYet, style: const TextStyle(fontSize: 13, color: C.muted)),
           ] else
             Panel(
-              child: const Text('L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. '
-                  'Un compte gratuit lève ces limites.', style: TextStyle(fontSize: 13, color: C.text2, height: 1.6)),
+              child: Text(tr.anonInfo, style: TextStyle(fontSize: 13, color: C.text2, height: 1.6)),
             ),
           const SizedBox(height: 22),
           Panel(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
-                const Expanded(child: Text('Test du chemin DNS', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
+                Expanded(child: Text(tr.pathTest, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
                 Text(
-                  testing ? 'en cours…' : ok ? 'résolveur ${t.resolver} · ${t.averageMs} ms' : 'pas de réponse',
+                  testing ? tr.inProgress : ok ? tr.testResult(t.resolver, t.averageMs) : tr.noAnswer,
                   style: TextStyle(fontSize: 12, color: testing ? C.muted : ok ? C.greenText : C.redText),
                 ),
               ]),
@@ -145,16 +144,16 @@ class _OnboardingState extends State<Onboarding> {
               const SizedBox(height: 8),
               Text(
                 testing
-                    ? 'Quelques requêtes vers le serveur VPN-over-DNS à travers votre résolveur…'
+                    ? tr.testingText
                     : ok
-                        ? 'Le serveur répond à travers votre résolveur.'
-                        : 'Votre résolveur ne relaie pas les requêtes du tunnel : choisissez-en un autre dans les réglages.',
+                        ? tr.testOkText
+                        : tr.testFailText,
                 style: const TextStyle(fontSize: 12, color: C.muted),
               ),
             ]),
           ),
           const SizedBox(height: 24),
-          Row(mainAxisAlignment: MainAxisAlignment.end, children: [PrimaryButton('Continuer', onPressed: _continue)]),
+          Row(mainAxisAlignment: MainAxisAlignment.end, children: [PrimaryButton(tr.continueButton, onPressed: _continue)]),
         ]),
       ),
     );

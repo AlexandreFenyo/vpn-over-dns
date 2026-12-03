@@ -39,8 +39,7 @@ struct Onboarding: View {
                         .transition(.asymmetric(insertion: .move(edge: .leading), removal: .move(edge: .trailing)).combined(with: .opacity))
                     } else {
                         Panel {
-                            Text("L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. "
-                                + "Un compte gratuit lève ces limites.").font(.system(size: 13)).foregroundStyle(C.text2)
+                            Text("L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. Un compte gratuit lève ces limites.").font(.system(size: 13)).foregroundStyle(C.text2)
                         }
                         .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
                     }
@@ -99,7 +98,7 @@ struct Onboarding: View {
                 HStack {
                     Text("Test du chemin DNS").font(.system(size: 13, weight: .semibold))
                     Spacer()
-                    Text(testing ? "en cours…" : ok ? "résolveur \(test!.resolver) · \(test!.averageMs) ms" : "pas de réponse")
+                    Text(testing ? L("en cours…") : ok ? L("résolveur \(test!.resolver) · \(Int(test!.averageMs)) ms") : L("pas de réponse"))
                         .font(.system(size: 12)).foregroundStyle(testing ? C.muted : ok ? C.greenText : C.redText)
                         .contentTransition(.interpolate)
                 }
@@ -119,7 +118,7 @@ struct Onboarding: View {
     private func next() {
         if !anonymous {
             do { try checkToken(token: token.trimmed) } catch {
-                errorText = "Jeton invalide : il commence par vod3_ et vient du portail"
+                errorText = L("Jeton invalide : il commence par vod3_ et vient du portail")
                 return
             }
             app.setToken(token.trimmed)

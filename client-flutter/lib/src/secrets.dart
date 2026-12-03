@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import 'l10n.dart';
+
 /// API token, SSH passwords and key passphrases, in the system keychain (macOS Keychain, Windows Credential
 /// Manager, libsecret on Linux).
 class Secrets {
@@ -26,9 +28,7 @@ class Secrets {
   }
 
   /// Where the secrets are kept, as the system calls it.
-  static String get storeName => Platform.isWindows
-      ? 'Gestionnaire d’identification'
-      : (Platform.isMacOS ? 'Trousseau' : 'trousseau du système');
+  static String get storeName => Platform.isWindows ? tr.storeWindows : (Platform.isMacOS ? tr.storeMac : tr.storeOther);
 
   static String token = 'token';
   static String hostPassword(String hostId) => 'host:$hostId:password';

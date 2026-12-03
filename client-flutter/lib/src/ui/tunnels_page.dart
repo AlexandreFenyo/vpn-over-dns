@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../rust/api/vod.dart' as vod;
 import '../app_state.dart';
+import '../l10n.dart';
 import '../model.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -15,19 +16,18 @@ class TunnelsPage extends StatelessWidget {
     final refused = app.allowedPorts.isEmpty ? <TunnelDef>[] : app.store.tunnels.where((t) => !app.allowedPorts.contains(t.port)).toList();
     return ListView(padding: const EdgeInsets.all(24), children: [
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Expanded(
+        Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Tunnels permanents', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
-            SizedBox(height: 4),
+            Text(tr.permanentTunnels, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
             Text(
-              'Les tunnels « au démarrage » écoutent dès le lancement de l’application. La session DNS n’est ouverte qu’à '
-              'la première connexion locale, puis refermée après quelques minutes sans connexion.',
-              style: TextStyle(fontSize: 13, color: C.muted, height: 1.5),
+              tr.tunnelsIntro,
+              style: const TextStyle(fontSize: 13, color: C.muted, height: 1.5),
             ),
           ]),
         ),
         const SizedBox(width: 16),
-        PrimaryButton('+ Nouveau tunnel', onPressed: () => _edit(context, null)),
+        PrimaryButton(tr.newTunnelButton, onPressed: () => _edit(context, null)),
       ]),
       const SizedBox(height: 16),
       Container(
@@ -36,17 +36,16 @@ class TunnelsPage extends StatelessWidget {
         child: Column(children: [
           _header(),
           if (app.store.tunnels.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(24),
-              child: Text('Aucun tunnel. Exemple : port local 2222 vers mon-serveur.example.com:22.', style: TextStyle(color: C.muted)),
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(tr.noTunnelExample, style: const TextStyle(color: C.muted)),
             ),
           for (final t in app.store.tunnels) _row(context, t),
         ]),
       ),
       for (final t in refused) ...[
         const SizedBox(height: 12),
-        Banner2(text: '« ${t.name} » : votre compte n’autorise que les ports ${app.allowedPorts.join(', ')} (le port ${t.port} sera refusé). '
-            'Les ports se règlent sur le portail.'),
+        Banner2(text: tr.portsRefused(t.name, app.allowedPorts.join(', '), t.port)),
       ],
     ]);
   }
@@ -59,7 +58,7 @@ class TunnelsPage extends StatelessWidget {
         color: C.card,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
         child: Row(children: [
-          for (final (i, h) in ['Nom', 'Écoute locale', 'Destination', 'Au démarrage', 'État', 'Trafic'].indexed)
+          for (final (i, h) in [tr.colName, tr.colLocal, tr.colDest, tr.colAuto, tr.colState, tr.colTraffic].indexed)
             _cell(i, Text(h, style: const TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w500))),
           const SizedBox(width: 88),
         ]),
@@ -68,17 +67,17 @@ class TunnelsPage extends StatelessWidget {
   /// Anonymous mode: time left on the oldest connection of the tunnel (each one is cut after its own delay).
   String _anonLeft(vod.UiForwardStats fs) {
     final left = app.anonymousLeft(app.oldestStream(fs.target));
-    return left == null ? '' : ' · coupure ${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}';
+    return left == null ? '' : tr.cutSuffix('${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}');
   }
 
   Widget _row(BuildContext context, TunnelDef t) {
     final st = app.tunnelStatus[t.id];
     final fs = app.forwardStats[t.label];
     final (Color dot, String state) = switch ((t.autoStart, st)) {
-      (false, _) => (C.dim, 'arrêté'),
-      (true, TunnelStatus(error: final e?)) => (C.red, e.contains('in use') || e.contains('utilis') ? 'port local occupé' : 'erreur'),
-      (true, TunnelStatus(listening: true)) when (fs?.active ?? 0) > 0 => (C.green, '${fs!.active} connexion${fs.active > 1 ? 's' : ''}${_anonLeft(fs)}'),
-      (true, TunnelStatus(listening: true)) => (C.blue, 'en écoute'),
+      (false, _) => (C.dim, tr.stoppedLower),
+      (true, TunnelStatus(error: final e?)) => (C.red, e.contains('in use') || e.contains('utilis') ? tr.portBusy : tr.errorLower),
+      (true, TunnelStatus(listening: true)) when (fs?.active ?? 0) > 0 => (C.green, '${tr.connectionsCount(fs!.active)}${_anonLeft(fs)}'),
+      (true, TunnelStatus(listening: true)) => (C.blue, tr.listeningLower),
       _ => (C.dim, '…'),
     };
     return Container(
@@ -98,11 +97,11 @@ class TunnelsPage extends StatelessWidget {
         SizedBox(
           width: 88,
           child: Row(children: [
-            IconButton(tooltip: 'Modifier', onPressed: () => _edit(context, t), icon: const Icon(Icons.edit_outlined, size: 17, color: C.muted)),
+            IconButton(tooltip: tr.edit, onPressed: () => _edit(context, t), icon: const Icon(Icons.edit_outlined, size: 17, color: C.muted)),
             IconButton(
-              tooltip: 'Supprimer',
+              tooltip: tr.delete,
               onPressed: () async {
-                if (await confirm(context, 'Supprimer le tunnel ?', '« ${t.name} » ne sera plus en écoute.', ok: 'Supprimer')) {
+                if (await confirm(context, tr.deleteTunnelTitle, tr.deleteTunnelBody(t.name), ok: tr.delete)) {
                   app.deleteTunnel(t);
                 }
               },
@@ -140,8 +139,8 @@ class _TunnelDialogState extends State<_TunnelDialog> {
   void _save() {
     final lp = int.tryParse(local.text.trim());
     final rp = int.tryParse(port.text.trim());
-    if (name.text.trim().isEmpty || host.text.trim().isEmpty) return setState(() => error = 'Nom et destination obligatoires');
-    if (lp == null || lp < 1 || lp > 65535 || rp == null || rp < 1 || rp > 65535) return setState(() => error = 'Ports entre 1 et 65535');
+    if (name.text.trim().isEmpty || host.text.trim().isEmpty) return setState(() => error = tr.nameDestRequired);
+    if (lp == null || lp < 1 || lp > 65535 || rp == null || rp < 1 || rp > 65535) return setState(() => error = tr.portsBetween);
     Navigator.pop(
       context,
       TunnelDef(
@@ -158,38 +157,38 @@ class _TunnelDialogState extends State<_TunnelDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(widget.t == null ? 'Nouveau tunnel' : 'Modifier le tunnel', style: const TextStyle(fontSize: 18)),
+        title: Text(widget.t == null ? tr.newTunnelTitle : tr.editTunnelTitle, style: const TextStyle(fontSize: 18)),
         content: SizedBox(
           width: 520,
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            LabeledField(label: 'Nom', controller: name, hint: 'SSH maison'),
+            LabeledField(label: tr.colName, controller: name, hint: tr.tunnelNameHint),
             const SizedBox(height: 12),
             Row(children: [
-              Expanded(flex: 3, child: LabeledField(label: 'Adresse d’écoute', controller: bind, monospace: true)),
+              Expanded(flex: 3, child: LabeledField(label: tr.bindAddress, controller: bind, monospace: true)),
               const SizedBox(width: 12),
-              Expanded(flex: 2, child: LabeledField(label: 'Port local', controller: local, monospace: true, hint: '2222')),
+              Expanded(flex: 2, child: LabeledField(label: tr.localPort, controller: local, monospace: true, hint: '2222')),
             ]),
             const SizedBox(height: 4),
-            const Text('127.0.0.1 : cette machine seulement ; 0.0.0.0 : tout le réseau local.', style: TextStyle(fontSize: 12, color: C.muted)),
+            Text(tr.bindHelp, style: const TextStyle(fontSize: 12, color: C.muted)),
             const SizedBox(height: 12),
             Row(children: [
-              Expanded(flex: 3, child: LabeledField(label: 'Destination (nom ou adresse)', controller: host, monospace: true, hint: 'serveur.example.com')),
+              Expanded(flex: 3, child: LabeledField(label: tr.destination, controller: host, monospace: true, hint: 'serveur.example.com')),
               const SizedBox(width: 12),
-              Expanded(flex: 2, child: LabeledField(label: 'Port', controller: port, monospace: true)),
+              Expanded(flex: 2, child: LabeledField(label: tr.port, controller: port, monospace: true)),
             ]),
             const SizedBox(height: 12),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               value: auto,
               onChanged: (v) => setState(() => auto = v),
-              title: const Text('Écouter au démarrage de l’application', style: TextStyle(fontSize: 14)),
+              title: Text(tr.listenAtStart, style: const TextStyle(fontSize: 14)),
             ),
             if (error != null) Text(error!, style: const TextStyle(color: C.redText, fontSize: 13)),
           ]),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Annuler')),
-          FilledButton(onPressed: _save, child: const Text('Enregistrer')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr.cancel)),
+          FilledButton(onPressed: _save, child: Text(tr.save)),
         ],
       );
 }

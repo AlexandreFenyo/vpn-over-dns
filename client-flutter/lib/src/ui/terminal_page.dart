@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:xterm/xterm.dart';
 
 import '../app_state.dart';
+import '../l10n.dart';
 import '../ssh_session.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -120,15 +121,19 @@ class TerminalPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 10, 6, 6),
             child: Stack(children: [
               Positioned.fill(
-                child: TerminalView(
-                  cur.terminal,
-                  key: ObjectKey(cur),
-                  theme: cur.host.theme == 'light' ? _light : _night,
-                  textStyle: TerminalStyle(fontFamily: monoFamily, fontFamilyFallback: monoFallback, fontSize: cur.host.fontSize),
-                  controller: cur.controller,
-                  autofocus: true,
-                  onKeyEvent: (node, e) => _controlKey(context, cur, e),
-                  onSecondaryTapDown: (d, _) => _contextMenu(context, cur, d.globalPosition),
+                // the terminal content is left to right, whatever the language of the interface
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: TerminalView(
+                    cur.terminal,
+                    key: ObjectKey(cur),
+                    theme: cur.host.theme == 'light' ? _light : _night,
+                    textStyle: TerminalStyle(fontFamily: monoFamily, fontFamilyFallback: monoFallback, fontSize: cur.host.fontSize),
+                    controller: cur.controller,
+                    autofocus: true,
+                    onKeyEvent: (node, e) => _controlKey(context, cur, e),
+                    onSecondaryTapDown: (d, _) => _contextMenu(context, cur, d.globalPosition),
+                  ),
                 ),
               ),
               if (cur.state == TermState.detached) Center(child: _resumeCard(cur)),
@@ -229,7 +234,7 @@ class TerminalPage extends StatelessWidget {
     t.controller.clearSelection();
     if (text.isEmpty) return;
     Clipboard.setData(ClipboardData(text: text));
-    toast(context, 'Copié dans le presse-papiers');
+    toast(context, tr.copiedClipboard);
   }
 
   Future<void> _paste(SshTerminal t) async {
@@ -256,8 +261,8 @@ class TerminalPage extends StatelessWidget {
       color: C.card2,
       position: RelativeRect.fromLTRB(at.dx, at.dy, at.dx, at.dy),
       items: [
-        item('copy', 'Copier', mac ? '⌘C · ↩' : 'Ctrl+Maj+C · Entrée', hasSel),
-        item('paste', 'Coller', mac ? '⌘V' : 'Ctrl+Maj+V · Maj+Inser', true),
+        item('copy', tr.copy, mac ? '⌘C · ↩' : tr.shortcutCopy, hasSel),
+        item('paste', tr.paste, mac ? '⌘V' : tr.shortcutPaste, true),
       ],
     );
     if (r == 'copy' && context.mounted) _copy(context, t);
@@ -292,14 +297,14 @@ class TerminalPage extends StatelessWidget {
             FilledButton.icon(
               onPressed: cur.reconnect,
               icon: const Icon(Icons.play_arrow, size: 18),
-              label: const Text('Reprendre'),
+              label: Text(tr.resume),
               style: FilledButton.styleFrom(backgroundColor: C.accent, foregroundColor: C.onAccent, minimumSize: const Size(0, 38)),
             ),
             const SizedBox(width: 6),
           ],
           if (cur.state == TermState.closed || cur.state == TermState.failed) ...[
             IconButton(
-              tooltip: cur.persistent ? 'Se reconnecter et retrouver la session' : 'Se reconnecter',
+              tooltip: cur.persistent ? tr.reconnectPersistTip : tr.reconnectTip,
               onPressed: cur.reconnect,
               icon: const Icon(Icons.refresh, size: 18, color: C.text2),
               style: IconButton.styleFrom(backgroundColor: C.card2, side: const BorderSide(color: C.border2)),
@@ -319,12 +324,12 @@ class TerminalPage extends StatelessWidget {
           boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 24, offset: Offset(0, 8))],
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('Session « ${t.sessionLabel} » détachée', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          Text(tr.detachedTitle(t.sessionLabel), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
-          Text('Elle continue sur ${t.host.title} et peut être reprise là où vous l’avez laissée.',
+          Text(tr.detachedBody(t.host.title),
               textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: C.text2, height: 1.4)),
           const SizedBox(height: 14),
-          PrimaryButton('Reprendre la session', onPressed: t.reconnect),
+          PrimaryButton(tr.resumeSession, onPressed: t.reconnect),
         ]),
       );
 
@@ -332,15 +337,15 @@ class TerminalPage extends StatelessWidget {
   List<(String, Color)> _status(SshTerminal t) {
     final left = t.anonymousSecondsLeft;
     return switch (t.state) {
-      TermState.connecting => [(app.settings.direct ? 'connexion directe…' : 'connexion par le tunnel DNS…', C.muted)],
+      TermState.connecting => [(app.settings.direct ? tr.statusConnectingDirect : tr.statusConnectingDns, C.muted)],
       TermState.open => [
-          ('${t.direct ? 'SSH direct, sans DNS' : 'via le tunnel DNS'}${t.host.fingerprint != null ? ' · empreinte vérifiée' : ''}', C.muted),
-          if (t.persistent) ('session persistante « ${t.sessionLabel} »', C.muted),
-          if (left != null) ('connexion anonyme coupée dans ${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}', left <= 20 ? C.accent : C.warnText),
+          (t.host.fingerprint != null ? tr.statusFingerprint(t.direct ? tr.statusViaDirect : tr.statusViaDns) : (t.direct ? tr.statusViaDirect : tr.statusViaDns), C.muted),
+          if (t.persistent) (tr.statusPersistent(t.sessionLabel), C.muted),
+          if (left != null) (tr.statusAnonCut('${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}'), left <= 20 ? C.accent : C.warnText),
         ],
-      TermState.closed => [('session terminée', C.muted)],
-      TermState.detached => [('session « ${t.sessionLabel} » détachée', C.warnText), ('elle continue sur le serveur', C.muted)],
-      TermState.failed => [('échec de la connexion', C.redText)],
+      TermState.closed => [(tr.statusEnded, C.muted)],
+      TermState.detached => [(tr.statusDetached(t.sessionLabel), C.warnText), (tr.statusOnServer, C.muted)],
+      TermState.failed => [(tr.statusFailed, C.redText)],
     };
   }
 
@@ -387,12 +392,12 @@ class TerminalPage extends StatelessWidget {
     const cross = SizedBox(width: 20, height: 20, child: Icon(Icons.close, size: 14, color: C.muted));
     if (!t.persistent) {
       return Tooltip(
-        message: 'Fermer la session SSH',
+        message: tr.closeSshTip,
         child: InkWell(borderRadius: BorderRadius.circular(5), onTap: () => app.closeTerminal(t), child: cross),
       );
     }
     return PopupMenuButton<String>(
-      tooltip: 'Fermer',
+      tooltip: tr.close,
       color: C.card2,
       padding: EdgeInsets.zero,
       onSelected: (v) async {
@@ -400,32 +405,29 @@ class TerminalPage extends StatelessWidget {
           t.detach();
         } else if (await confirm(
             context,
-            'Terminer la session « ${t.sessionLabel} » ?',
-            'Les programmes qui tournent dans cette session sur ${t.host.title} seront arrêtés.'
-                '${t.connected ? '' : '\n\nL’onglet n’est pas connecté : une connexion sera rouverte pour cela '
-                    '(mot de passe ou passphrase demandés s’ils ne sont pas enregistrés). Si elle échoue, '
-                    'l’onglet est fermé quand même et la session peut rester sur le serveur.'}',
-            ok: 'Terminer')) {
+            tr.endSessionTitle(t.sessionLabel),
+            '${tr.endSessionBody(t.host.title)}${t.connected ? '' : '\n\n${tr.endSessionNotConnected}'}',
+            ok: tr.endButton)) {
           await t.endPersistentSession();
         }
       },
       // two short choices; the details are in their tooltips (and Terminate asks for confirmation)
       itemBuilder: (_) => [
         if (t.state != TermState.detached)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'detach',
             height: 34,
             child: Tooltip(
-              message: 'L’onglet reste ; la session continue sur le serveur et pourra être reprise',
-              child: Text('Détacher', style: TextStyle(fontSize: 13.5)),
+              message: tr.detachTip,
+              child: Text(tr.detachButton, style: const TextStyle(fontSize: 13.5)),
             ),
           ),
         PopupMenuItem(
           value: 'end',
           height: 34,
           child: Tooltip(
-            message: 'Arrête la session « ${t.sessionLabel} » sur le serveur et ferme l’onglet',
-            child: const Text('Terminer', style: TextStyle(fontSize: 13.5)),
+            message: tr.endTip(t.sessionLabel),
+            child: Text(tr.endButton, style: const TextStyle(fontSize: 13.5)),
           ),
         ),
       ],
@@ -435,7 +437,7 @@ class TerminalPage extends StatelessWidget {
 
   /// All the terminals in a menu (with their state), when they do not all fit in the bar.
   Widget _allButton() => PopupMenuButton<int>(
-        tooltip: 'Tous les terminaux',
+        tooltip: tr.allTerminals,
         color: C.card2,
         onSelected: app.selectTerminal,
         itemBuilder: (_) => [
@@ -479,7 +481,7 @@ class TerminalPage extends StatelessWidget {
     if (hosts.length == 1) {
       final h = hosts.single;
       return Tooltip(
-        message: h.missing.isEmpty ? 'Nouveau terminal vers ${h.title}' : 'À remplir dans Hôtes SSH : ${h.missing.join(', ')}',
+        message: h.missing.isEmpty ? tr.newTerminalTo(h.title) : tr.fillInHosts(h.missing.join(', ')),
         child: InkWell(
           borderRadius: BorderRadius.circular(8),
           onTap: h.missing.isEmpty ? () => app.openTerminal(h) : null,
@@ -488,7 +490,7 @@ class TerminalPage extends StatelessWidget {
       );
     }
     return PopupMenuButton<String>(
-        tooltip: 'Nouveau terminal',
+        tooltip: tr.newTerminal,
         color: C.card2,
         onSelected: (id) {
           final h = app.hostById(id);
@@ -499,9 +501,9 @@ class TerminalPage extends StatelessWidget {
             PopupMenuItem(
               value: h.id,
               enabled: h.missing.isEmpty,
-              child: Text(h.missing.isEmpty ? h.title : '${h.title} (à compléter)'),
+              child: Text(h.missing.isEmpty ? h.title : tr.hostIncomplete(h.title)),
             ),
-          if (app.store.hosts.isEmpty) const PopupMenuItem(enabled: false, child: Text('Aucun hôte : ajoutez-en dans « Hôtes SSH »')),
+          if (app.store.hosts.isEmpty) PopupMenuItem(enabled: false, child: Text(tr.noHostMenu)),
         ],
         child: box,
       );
@@ -511,17 +513,17 @@ class TerminalPage extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.terminal, size: 40, color: C.dim),
           const SizedBox(height: 14),
-          const Text('Aucune session SSH ouverte', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          Text(tr.noSession, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
-          Text(app.settings.direct ? 'Choisissez un hôte : connexion SSH directe, sans le tunnel DNS.' : 'Choisissez un hôte : la connexion passe par le tunnel DNS.', style: const TextStyle(color: C.muted)),
+          Text(app.settings.direct ? tr.chooseHostDirect : tr.chooseHostDns, style: const TextStyle(color: C.muted)),
           const SizedBox(height: 18),
           Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
             for (final h in app.store.hosts)
               Tooltip(
-                message: h.missing.isEmpty ? '' : 'À remplir dans Hôtes SSH : ${h.missing.join(', ')}',
+                message: h.missing.isEmpty ? '' : tr.fillInHosts(h.missing.join(', ')),
                 child: SecondaryButton(h.title, onPressed: h.missing.isEmpty ? () => app.openTerminal(h) : null),
               ),
-            PrimaryButton('Gérer les hôtes', onPressed: () => app.selectTab('hosts')),
+            PrimaryButton(tr.manageHosts, onPressed: () => app.selectTab('hosts')),
           ]),
         ]),
       );
@@ -638,7 +640,7 @@ class _TabStripState extends State<_TabStrip> {
 
   @override
   Widget build(BuildContext context) => Row(children: [
-        if (_left) _arrow(Icons.chevron_left, 'Terminaux précédents', () => _by(-240)),
+        if (_left) _arrow(Icons.chevron_left, tr.prevTerminals, () => _by(-240)),
         Flexible(
           child: Listener(
             // a vertical wheel scrolls the strip sideways
@@ -671,7 +673,7 @@ class _TabStripState extends State<_TabStrip> {
             ),
           ),
         ),
-        if (_right) _arrow(Icons.chevron_right, 'Terminaux suivants', () => _by(240)),
+        if (_right) _arrow(Icons.chevron_right, tr.nextTerminals, () => _by(240)),
         ...widget.trailing,
       ]);
 }

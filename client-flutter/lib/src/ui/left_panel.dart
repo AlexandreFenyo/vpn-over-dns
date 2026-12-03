@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../l10n.dart';
 import 'encoding_help.dart';
 import 'gauge.dart';
 import 'theme.dart';
@@ -35,9 +36,9 @@ class LeftPanel extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Row(children: [
-                  Expanded(child: FittedBox(fit: BoxFit.scaleDown, child: _legend(C.accent, 'réception', app.downRate))),
+                  Expanded(child: FittedBox(fit: BoxFit.scaleDown, child: _legend(C.accent, tr.legendDown, app.downRate))),
                   const SizedBox(width: 12),
-                  Expanded(child: FittedBox(fit: BoxFit.scaleDown, child: _legend(C.blue, 'émission', app.upRate))),
+                  Expanded(child: FittedBox(fit: BoxFit.scaleDown, child: _legend(C.blue, tr.legendUp, app.upRate))),
                 ]),
               ),
             ]),
@@ -76,21 +77,21 @@ class LeftPanel extends StatelessWidget {
           ending ? C.warnBg : C.greenBg,
           ending ? C.warnBorder : C.greenBorder,
           ending ? C.accent : C.green,
-          'Connecté',
+          tr.stateConnected,
           left == null
-              ? 'anonyme · ${app.anonymousConnectionSeconds} s par connexion'
-              : 'anonyme · coupure ${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}'
+              ? tr.stateAnonPerConn(app.anonymousConnectionSeconds)
+              : tr.stateAnonCut('${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}')
         ),
       SessionState.open => (
           C.greenBg,
           C.greenBorder,
           C.green,
-          'Connecté',
-          'session ${app.sessionId} · ${fmtDuration(DateTime.now().difference(app.sessionStart ?? DateTime.now()))}'
+          tr.stateConnected,
+          tr.stateSession('${app.sessionId}', fmtDuration(DateTime.now().difference(app.sessionStart ?? DateTime.now())))
         ),
-      SessionState.connecting => (const Color(0xFF1A1712), C.warnBorder, C.accent, 'Connexion…', 'sondage du résolveur'),
-      SessionState.idle when app.settings.direct => (C.card, C.border, C.blue, 'SSH direct', 'sans tunnel DNS · réseau routé'),
-      SessionState.idle => (C.card, C.border, C.dim, 'En veille', 'session ouverte à la première connexion'),
+      SessionState.connecting => (const Color(0xFF1A1712), C.warnBorder, C.accent, tr.stateConnecting, tr.stateProbing),
+      SessionState.idle when app.settings.direct => (C.card, C.border, C.blue, tr.stateDirect, tr.stateDirectSub),
+      SessionState.idle => (C.card, C.border, C.dim, tr.stateIdle, tr.stateIdleSub),
     };
     return Row(children: [
       Flexible(
@@ -112,8 +113,8 @@ class LeftPanel extends StatelessWidget {
       ),
       const SizedBox(width: 10),
       app.session == SessionState.idle
-          ? SecondaryButton('Connecter', small: true, onPressed: app.hasCredentials && !app.settings.direct ? app.connectNow : null)
-          : SecondaryButton('Déconnecter', small: true, danger: true, onPressed: app.disconnect),
+          ? SecondaryButton(tr.connect, small: true, onPressed: app.hasCredentials && !app.settings.direct ? app.connectNow : null)
+          : SecondaryButton(tr.disconnect, small: true, danger: true, onPressed: app.disconnect),
     ]);
   }
 
@@ -122,10 +123,7 @@ class LeftPanel extends StatelessWidget {
   Widget _directSwitch() {
     final idle = app.session == SessionState.idle;
     return Tooltip(
-      message: idle
-          ? 'Quand le réseau est routé vers Internet : les nouveaux terminaux SSH se connectent directement aux hôtes, '
-              'sans passer par le DNS (bien plus rapide). Les tunnels de l’onglet Tunnels passent toujours par le DNS.'
-          : 'Déconnectez d’abord la session DNS pour passer en SSH direct',
+      message: idle ? tr.directTipIdle : tr.directTipBusy,
       child: Row(children: [
         SizedBox(
           height: 28,
@@ -135,19 +133,19 @@ class LeftPanel extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         Flexible(
-          child: Text('SSH direct, sans DNS (réseau routé)',
+          child: Text(tr.directLabel,
               overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: idle ? C.text2 : C.dim)),
         ),
       ]),
     );
   }
 
-  static const _windows = {
-    HistoryWindow.minute: 'Dernière minute',
-    HistoryWindow.hour: 'Dernière heure',
-    HistoryWindow.day: 'Dernier jour',
-    HistoryWindow.all: 'Depuis le lancement',
-  };
+  static Map<HistoryWindow, String> get _windows => {
+        HistoryWindow.minute: tr.windowMinute,
+        HistoryWindow.hour: tr.windowHour,
+        HistoryWindow.day: tr.windowDay,
+        HistoryWindow.all: tr.windowAll,
+      };
 
   Widget _windowMenu() => DropdownButtonHideUnderline(
         child: DropdownButton<HistoryWindow>(
@@ -165,12 +163,12 @@ class LeftPanel extends StatelessWidget {
 
   Widget _metrics() {
     final m = [
-      ('Aller-retour', app.srttMs > 0 ? '${app.srttMs} ms' : '—'),
-      ('Pertes', app.session == SessionState.open ? '${app.lossPercent.toStringAsFixed(1).replaceAll('.', ',')} %' : '—'),
-      ('Requêtes/s', app.session == SessionState.open ? app.queriesPerSecond.toStringAsFixed(0) : '—'),
-      ('En vol', app.session == SessionState.open ? '${app.inFlight} / ${app.settings.parallel}' : '—'),
-      ('Encodage', app.encoding.isEmpty ? '—' : app.encoding),
-      ('Résolveur', app.resolverInUse.isEmpty ? (app.settings.resolver.isEmpty ? 'système' : app.settings.resolver) : app.resolverInUse),
+      (tr.metricRtt, app.srttMs > 0 ? '${app.srttMs} ms' : '—', false),
+      (tr.metricLoss, app.session == SessionState.open ? '${app.lossPercent.toStringAsFixed(1).replaceAll('.', decimalSeparator)} %' : '—', false),
+      (tr.metricQps, app.session == SessionState.open ? app.queriesPerSecond.toStringAsFixed(0) : '—', false),
+      (tr.metricInFlight, app.session == SessionState.open ? '${app.inFlight} / ${app.settings.parallel}' : '—', false),
+      (tr.metricEncoding, app.encoding.isEmpty ? '—' : app.encoding, true),
+      (tr.metricResolver, app.resolverInUse.isEmpty ? (app.settings.resolver.isEmpty ? tr.systemLower : app.settings.resolver) : app.resolverInUse, false),
     ];
     return GridView.count(
       crossAxisCount: 3,
@@ -180,8 +178,8 @@ class LeftPanel extends StatelessWidget {
       crossAxisSpacing: 8,
       childAspectRatio: 1.6,
       children: [
-        for (final (label, value) in m)
-          _help(label, Panel(
+        for (final (label, value, isEncoding) in m)
+          _help(isEncoding, Panel(
             radius: 12,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -190,7 +188,7 @@ class LeftPanel extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Text(label.toUpperCase(), maxLines: 1, style: const TextStyle(fontSize: 10.5, color: C.muted, letterSpacing: 0.8)),
-                  if (label == 'Encodage') ...[const SizedBox(width: 4), const Icon(Icons.info_outline, size: 12, color: C.dim)],
+                  if (isEncoding) ...[const SizedBox(width: 4), const Icon(Icons.info_outline, size: 12, color: C.dim)],
                 ]),
               ),
               const SizedBox(height: 3),
@@ -206,7 +204,7 @@ class LeftPanel extends StatelessWidget {
   }
 
   /// The encoding tile explains the encodings when the mouse rests on it.
-  Widget _help(String label, Widget tile) => label == 'Encodage' ? EncodingHelp(current: app.encoding, child: tile) : tile;
+  Widget _help(bool isEncoding, Widget tile) => isEncoding ? EncodingHelp(current: app.encoding, child: tile) : tile;
 
   Widget _tunnels() {
     final listening = app.store.tunnels.where((t) => app.tunnelStatus[t.id]?.listening ?? false).toList();
@@ -214,14 +212,14 @@ class LeftPanel extends StatelessWidget {
     return Panel(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          const Text('Tunnels', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          Text(tr.tabTunnels, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
           const Spacer(),
-          Text('${listening.length} en écoute · $active connexion${active > 1 ? 's' : ''}', style: const TextStyle(fontSize: 12, color: C.muted)),
+          Text(tr.tunnelsSummary(listening.length, tr.connectionsCount(active)), style: const TextStyle(fontSize: 12, color: C.muted)),
         ]),
         if (listening.isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: Text('Aucun tunnel en écoute', style: TextStyle(fontSize: 12.5, color: C.dim)),
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Text(tr.noTunnelListening, style: const TextStyle(fontSize: 12.5, color: C.dim)),
           ),
         for (final t in listening)
           Padding(
@@ -241,7 +239,7 @@ class LeftPanel extends StatelessWidget {
     );
   }
 
-  static String _activeLabel(int n) => n == 0 ? 'en écoute' : '$n connexion${n > 1 ? 's' : ''}';
+  static String _activeLabel(int n) => n == 0 ? tr.listeningLower : tr.connectionsCount(n);
 
   Widget _quota() {
     final used = app.quotaUsed ?? 0, limit = app.quotaLimit ?? 1;
@@ -249,7 +247,7 @@ class LeftPanel extends StatelessWidget {
     final color = frac >= 0.9 ? C.red : C.blue;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
-        const Text('Trafic du mois', style: TextStyle(fontSize: 12, color: C.muted)),
+        Text(tr.quotaMonth, style: const TextStyle(fontSize: 12, color: C.muted)),
         const Spacer(),
         Text('${fmtBytes(used)} / ${fmtBytes(limit)}', style: mono(size: 12)),
       ]),
@@ -259,7 +257,7 @@ class LeftPanel extends StatelessWidget {
         child: LinearProgressIndicator(value: frac, minHeight: 6, backgroundColor: const Color(0xFF1A2130), color: color),
       ),
       const SizedBox(height: 6),
-      const Text('réception + émission dans le tunnel · remis à zéro le 1er du mois', style: TextStyle(fontSize: 11, color: C.muted)),
+      Text(tr.quotaNote, style: const TextStyle(fontSize: 11, color: C.muted)),
     ]);
   }
 }

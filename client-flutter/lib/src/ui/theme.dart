@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n.dart';
+
 /// Colors of the design (dark instrument panel).
 class C {
   static const bg = Color(0xFF0B0E13);
@@ -106,16 +108,16 @@ ThemeData appTheme() {
   );
 }
 
-/// French formatting: "1,2 Mo", "640 Ko".
+/// Sizes with the units and the decimal separator of the language: "1,2 Mo", "640 Ko".
 String fmtBytes(num bytes) {
   final b = bytes.toDouble();
-  if (b < 1000) return '${b.toStringAsFixed(0)} o';
-  if (b < 1e6) return '${_dec(b / 1e3, b < 1e4 ? 1 : 0)} Ko';
-  if (b < 1e9) return '${_dec(b / 1e6, b < 1e7 ? 1 : 0)} Mo';
-  return '${_dec(b / 1e9, 1)} Go';
+  if (b < 1000) return tr.bytesB(b.toStringAsFixed(0));
+  if (b < 1e6) return tr.bytesK(_dec(b / 1e3, b < 1e4 ? 1 : 0));
+  if (b < 1e9) return tr.bytesM(_dec(b / 1e6, b < 1e7 ? 1 : 0));
+  return tr.bytesG(_dec(b / 1e9, 1));
 }
 
-String _dec(double v, int digits) => v.toStringAsFixed(digits).replaceAll('.', ',');
+String _dec(double v, int digits) => v.toStringAsFixed(digits).replaceAll('.', decimalSeparator);
 
 /// A rate in kbit/s: "4,2", "180", "1 760" (non-breaking space between thousands).
 String fmtRate(double kbits) {
@@ -125,7 +127,7 @@ String fmtRate(double kbits) {
 }
 
 String fmtDuration(Duration d) {
-  if (d.inHours > 0) return '${d.inHours} h ${d.inMinutes % 60} min';
-  if (d.inMinutes > 0) return '${d.inMinutes} min';
-  return '${d.inSeconds} s';
+  if (d.inHours > 0) return tr.durHM(d.inHours, d.inMinutes % 60);
+  if (d.inMinutes > 0) return tr.durM(d.inMinutes);
+  return tr.durS(d.inSeconds);
 }

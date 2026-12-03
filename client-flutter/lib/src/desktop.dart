@@ -9,6 +9,7 @@ import 'package:tray_manager/legacy.dart';
 import 'package:window_manager/legacy.dart';
 
 import 'app_state.dart';
+import 'l10n.dart';
 import 'model.dart';
 import 'rust/api/vod.dart' as vod;
 import 'ui/theme.dart';
@@ -41,7 +42,7 @@ class Desktop with TrayListener, WindowListener {
       trayManager.addListener(this);
       await _refreshMenu(force: true);
     } catch (e) {
-      app.log('Icône de la barre des menus indisponible : $e', LogKind.warn);
+      app.log(tr.logTray('$e'), LogKind.warn);
     }
     app.addListener(_onApp);
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _refreshTitle());
@@ -69,9 +70,9 @@ class Desktop with TrayListener, WindowListener {
   }
 
   String _status() => switch (app.session) {
-        SessionState.open => '● Connecté · ${app.anonymousSession ? 'anonyme' : 'session ${app.sessionId}'}',
-        SessionState.connecting => '◌ Connexion…',
-        SessionState.idle => '○ En veille',
+        SessionState.open => app.anonymousSession ? tr.trayConnectedAnon : tr.trayConnectedSession('${app.sessionId}'),
+        SessionState.connecting => tr.trayConnecting,
+        SessionState.idle => tr.trayIdle,
       };
 
   /// The menu is rebuilt only when what it shows changes (not every second: that would close it while open).
@@ -80,13 +81,14 @@ class Desktop with TrayListener, WindowListener {
     String tunnelState(TunnelDef t) {
       final st = app.tunnelStatus[t.id];
       final n = app.forwardStats[t.label]?.active ?? 0;
-      if (!t.autoStart) return 'arrêté';
-      if (st?.error != null) return 'erreur';
+      if (!t.autoStart) return tr.stoppedLower;
+      if (st?.error != null) return tr.errorLower;
       if (st?.listening != true) return '…';
-      return n == 0 ? 'en écoute' : '$n connexion${n > 1 ? 's' : ''}';
+      return n == 0 ? tr.listeningLower : tr.connectionsCount(n);
     }
 
     final sig = [
+      tr.localeName,
       _status(),
       for (final t in tunnels) '${t.id}${t.name}${t.autoStart}${tunnelState(t)}',
       for (final h in app.store.hosts) '${h.id}${h.title}${h.missing.isEmpty}',
@@ -97,28 +99,28 @@ class Desktop with TrayListener, WindowListener {
     final menu = Menu(items: [
       MenuItem(key: 'status', label: _status(), disabled: true),
       if (app.quotaUsed != null && app.quotaLimit != null)
-        MenuItem(key: 'quota', label: 'Trafic du mois : ${fmtBytes(app.quotaUsed!)} / ${fmtBytes(app.quotaLimit!)}', disabled: true),
+        MenuItem(key: 'quota', label: tr.trayQuota(fmtBytes(app.quotaUsed!), fmtBytes(app.quotaLimit!)), disabled: true),
       MenuItem.separator(),
-      MenuItem(key: 'tunnels', label: tunnels.isEmpty ? 'Aucun tunnel' : 'Tunnels', disabled: true),
+      MenuItem(key: 'tunnels', label: tunnels.isEmpty ? tr.trayNoTunnel : tr.tabTunnels, disabled: true),
       for (final t in tunnels)
-        MenuItem.checkbox(key: 'tunnel:${t.id}', label: '${t.name} · :${t.localPort} — ${tunnelState(t)}', checked: t.autoStart),
+        MenuItem.checkbox(key: 'tunnel:${t.id}', label: tr.trayTunnelItem(t.name, t.localPort, tunnelState(t)), checked: t.autoStart),
       MenuItem.separator(),
       MenuItem.submenu(
         key: 'terminal',
-        label: 'Ouvrir un terminal',
+        label: tr.openTerminal,
         disabled: app.store.hosts.isEmpty,
         submenu: Menu(items: [
           for (final h in app.store.hosts)
-            MenuItem(key: 'host:${h.id}', label: h.missing.isEmpty ? h.title : '${h.title} (à compléter)', disabled: h.missing.isNotEmpty),
+            MenuItem(key: 'host:${h.id}', label: h.missing.isEmpty ? h.title : tr.hostIncomplete(h.title), disabled: h.missing.isNotEmpty),
         ]),
       ),
       MenuItem.separator(),
       app.session == SessionState.idle
-          ? MenuItem(key: 'connect', label: 'Connecter', disabled: !app.hasCredentials || app.settings.direct)
-          : MenuItem(key: 'disconnect', label: 'Déconnecter'),
-      MenuItem(key: 'show', label: 'Ouvrir la fenêtre'),
+          ? MenuItem(key: 'connect', label: tr.connect, disabled: !app.hasCredentials || app.settings.direct)
+          : MenuItem(key: 'disconnect', label: tr.disconnect),
+      MenuItem(key: 'show', label: tr.trayOpenWindow),
       MenuItem.separator(),
-      MenuItem(key: 'quit', label: 'Quitter VPN-over-DNS'),
+      MenuItem(key: 'quit', label: tr.trayQuit),
     ]);
     try {
       await trayManager.setContextMenu(menu);
@@ -196,10 +198,10 @@ class Desktop with TrayListener, WindowListener {
     try {
       const darwin = DarwinInitializationSettings(requestAlertPermission: false, requestSoundPermission: false, requestBadgePermission: false);
       final ok = await _notifications.initialize(
-        settings: const InitializationSettings(
+        settings: InitializationSettings(
           macOS: darwin,
-          linux: LinuxInitializationSettings(defaultActionName: 'Ouvrir'),
-          windows: WindowsInitializationSettings(
+          linux: LinuxInitializationSettings(defaultActionName: tr.trayOpenWindow),
+          windows: const WindowsInitializationSettings(
               appName: 'VPN-over-DNS', appUserModelId: 'com.vpnoverdns.app', guid: '6c1f2a8e-3b9d-4f7a-9e2c-5d8b0a4f1e37'),
         ),
         onDidReceiveNotificationResponse: (_) => show(),

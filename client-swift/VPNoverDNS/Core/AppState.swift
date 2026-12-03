@@ -17,7 +17,7 @@ struct LogEntry: Identifiable {
 enum HistoryWindow: String, CaseIterable, Identifiable {
     case minute, hour, day, all
     var id: String { rawValue }
-    var label: String {
+    var label: LocalizedStringKey {
         switch self {
         case .minute: "Dernière minute"
         case .hour: "Dernière heure"
@@ -167,7 +167,7 @@ final class AppState {
     }
 
     var anonymousLimitText: String {
-        "En mode anonyme, chaque connexion est coupée par le serveur \(anonymousConnectionSeconds) s après son ouverture"
+        L("En mode anonyme, chaque connexion est coupée par le serveur \(anonymousConnectionSeconds) s après son ouverture")
     }
 
     var oldestAnyStream: Date? { openStreams.values.map(\.1).min() }
@@ -208,16 +208,16 @@ final class AppState {
         sink = s
         do {
             try await VpnOverDNS.start(config: config(), forwards: forwards, sink: s)
-            log("Démarrage : \(forwards.count) tunnel(s) au démarrage")
+            log(L("Démarrage : \(forwards.count) tunnel(s) au démarrage"))
         } catch {
-            log("Impossible de démarrer le service : \(error)", .error)
+            log(L("Impossible de démarrer le service : \(String(describing: error))"), .error)
         }
     }
 
     /// New settings or token: used by the next session.
     func applySettings() {
         store.save()
-        do { try update(config: config()) } catch { log("Réglages refusés : \(error)", .error) }
+        do { try update(config: config()) } catch { log(L("Réglages refusés : \(String(describing: error))"), .error) }
     }
 
     /// Direct mode: new SSH connections go straight to the hosts. Only changed while no DNS session is open.
@@ -225,8 +225,8 @@ final class AppState {
         guard session == .idle, settings.direct != v else { return }
         settings.direct = v
         store.save()
-        log(v ? "SSH direct : les nouvelles connexions SSH vont directement aux hôtes, sans le tunnel DNS"
-              : "SSH par DNS : les nouvelles connexions SSH passent par le tunnel DNS")
+        log(v ? L("SSH direct : les nouvelles connexions SSH vont directement aux hôtes, sans le tunnel DNS")
+              : L("SSH par DNS : les nouvelles connexions SSH passent par le tunnel DNS"))
     }
 
     /// Changes the resolver or the encoding: the open session is reopened at once with it.
@@ -236,7 +236,7 @@ final class AppState {
         if let encoding { settings.encoding = encoding }
         applySettings()
         if changed && session != .idle {
-            log("Résolveur ou encodage changé : la session est rouverte avec le nouveau réglage")
+            log(L("Résolveur ou encodage changé : la session est rouverte avec le nouveau réglage"))
             reopenAfterClose = true
             disconnect_core()
         }
@@ -316,7 +316,7 @@ final class AppState {
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
                 MainActor.assumeIsolated {
                     if let c = self?.waitingForwards.removeValue(forKey: label) {
-                        c.resume(throwing: VodError.Failed(message: "le port local n’a pas pu être ouvert"))
+                        c.resume(throwing: VodError.Failed(message: L("le port local n’a pas pu être ouvert")))
                     }
                 }
             }
@@ -490,11 +490,11 @@ final class AppState {
             if !verbose || settings.verbose { log(message) }
         case let .probed(enc, size):
             encoding = "\(enc) \(size)"
-            log("Sondage : \(enc) \(size) retenu")
+            log(L("Sondage : \(String(describing: enc)) \(String(describing: size)) retenu"))
         case .sessionConnecting:
             withAnimation(.smooth) { session = .connecting }
-            resolverInUse = settings.resolver.isEmpty ? (systemResolver() ?? "système") : settings.resolver
-            log("Ouverture de la session DNS (résolveur \(resolverInUse))…")
+            resolverInUse = settings.resolver.isEmpty ? (systemResolver() ?? L("système")) : settings.resolver
+            log(L("Ouverture de la session DNS (résolveur \(resolverInUse))…"))
         case let .sessionOpened(sid, anonymous, lifetime, ports):
             withAnimation(.smooth) { session = .open }
             disconnectedByUser = false
@@ -503,42 +503,41 @@ final class AppState {
             anonymousSession = anonymous
             lifetimeSeconds = lifetime.map(Int.init)
             allowedPorts = ports.map(Int.init)
-            log(anonymous ? "Session anonyme \(sid) ouverte : ssh seulement, \(lifetime.map(Int.init) ?? 120) s par connexion"
-                          : "Session \(sid) ouverte, ports autorisés : \(ports.map(String.init).joined(separator: " "))", .ok)
+            log(anonymous ? L("Session anonyme \(Int(sid)) ouverte : ssh seulement, \(lifetime.map(Int.init) ?? 120) s par connexion")
+                          : L("Session \(Int(sid)) ouverte, ports autorisés : \(ports.map(String.init).joined(separator: " "))"), .ok)
         case let .sessionClosed(reason, error):
             withAnimation(.smooth) { session = .idle }
             sessionId = nil
             openStreams.removeAll()
             if reopenAfterClose {
                 reopenAfterClose = false
-                log("Session fermée pour changer de résolveur ou d’encodage : réouverture")
+                log(L("Session fermée pour changer de résolveur ou d’encodage : réouverture"))
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in MainActor.assumeIsolated { self?.connectNow() } }
                 return
             }
-            log(error ? "Échec de la session : \(reason)" : "Session fermée : \(reason)", error ? .error : .info)
+            log(error ? L("Échec de la session : \(reason)") : L("Session fermée : \(reason)"), error ? .error : .info)
             let byUser = reason == "disconnected" || reason.hasPrefix("no connection for")
             if !byUser && anonymousSession && reason.contains("expired") {
-                log("Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS "
-                    + "pour des sessions sans limite.", .warn)
-                notify("session", "Session anonyme terminée",
-                       "Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite.")
+                log(L("Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS pour des sessions sans limite."), .warn)
+                notify("session", L("Session anonyme terminée"),
+                       L("Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite."))
             } else if !byUser {
-                notify("session", error ? "Connexion DNS impossible" : "Session DNS fermée", reason)
+                notify("session", error ? L("Connexion DNS impossible") : L("Session DNS fermée"), reason)
                 if settings.autoReconnect && streamsBeforeClose > 0 && !reason.contains("quota") && !reason.contains("expired") {
-                    log("Reconnexion automatique…")
+                    log(L("Reconnexion automatique…"))
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in MainActor.assumeIsolated { self?.connectNow() } }
                 }
             }
             streamsBeforeClose = 0
         case let .serverMessage(text):
-            log("Message du serveur : \(text)", .warn)
-            notify("msg:\(text)", "Message du serveur VPN-over-DNS", text)
+            log(L("Message du serveur : \(text)"), .warn)
+            notify("msg:\(text)", L("Message du serveur VPN-over-DNS"), text)
         case let .listening(label, bind, localPort, target):
             if let w = waitingForwards.removeValue(forKey: label) {
                 w.resume(returning: Int(localPort))
             } else if let t = tunnelByLabel(label) {
                 tunnelStatus[t.id] = TunnelStatus(listening: true, error: nil, bind: bind, localPort: Int(localPort))
-                log("Tunnel « \(t.name) » en écoute sur \(bind):\(localPort) → \(target)")
+                log(L("Tunnel « \(t.name) » en écoute sur \(bind):\(Int(localPort)) → \(target)"))
             }
         case let .forwardFailed(label, bind, error):
             if let w = waitingForwards.removeValue(forKey: label) {
@@ -546,17 +545,17 @@ final class AppState {
             } else {
                 let t = tunnelByLabel(label)
                 if let t { tunnelStatus[t.id, default: TunnelStatus()].error = error }
-                log("Écoute impossible sur \(bind) : \(error)", .error)
-                notify("fwd:\(label)", "Tunnel indisponible", "\(t?.name ?? bind) : \(error)")
+                log(L("Écoute impossible sur \(bind) : \(error)"), .error)
+                notify("fwd:\(label)", L("Tunnel indisponible"), "\(t?.name ?? bind) : \(error)")
             }
         case .forwardRemoved:
             break
         case let .streamOpened(stream, target):
             openStreams[stream] = (target, Date())
-            if settings.verbose { log("Flux \(stream) connecté à \(target)") }
+            if settings.verbose { log(L("Flux \(Int(stream)) connecté à \(target)")) }
         case let .streamRefused(_, target, reason):
-            log("Connexion à \(target) refusée par le serveur : \(reason)", .error)
-            notify("refused:\(target)", "Connexion refusée", "\(target) : \(reason)")
+            log(L("Connexion à \(target) refusée par le serveur : \(reason)"), .error)
+            notify("refused:\(target)", L("Connexion refusée"), "\(target) : \(reason)")
         case let .streamClosed(stream):
             openStreams[stream] = nil
         case let .stats(s):
@@ -566,7 +565,7 @@ final class AppState {
             quotaLimit = quota
         case let .closed(error):
             session = .idle
-            if let error { log("Service arrêté : \(error)", .error) }
+            if let error { log(L("Service arrêté : \(error)"), .error) }
         }
     }
 
@@ -662,18 +661,18 @@ final class AppState {
     }
 
     /// A new ed25519 key at `stored` (a config path, ~/... allowed) with `passphrase`; an existing file is never
-    /// overwritten. Returns the message to show.
-    static func generateKey(_ stored: String, _ passphrase: String) -> String {
+    /// overwritten. Returns whether a key was made, and the message to show.
+    static func generateKey(_ stored: String, _ passphrase: String) -> (Bool, String) {
         let path = Paths.expand(stored)
-        if FileManager.default.fileExists(atPath: path) { return "\(Paths.shown(stored)) existe déjà : gardée (pas écrasée)" }
+        if FileManager.default.fileExists(atPath: path) { return (true, L("\(Paths.shown(stored)) existe déjà : gardée (pas écrasée)")) }
         do {
             let k = try generateEd25519(passphrase: passphrase, comment: "vpnoverdns-app")
             try FileManager.default.createDirectory(atPath: (path as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
             FileManager.default.createFile(atPath: path, contents: Data(k.privateKey.utf8), attributes: [.posixPermissions: 0o600])
             try (k.publicKey + "\n").write(toFile: path + ".pub", atomically: true, encoding: .utf8)
-            return "Clé créée : \(Paths.shown(stored))"
+            return (true, L("Clé créée : \(Paths.shown(stored))"))
         } catch {
-            return "Génération impossible : \(error)"
+            return (false, L("Génération impossible : \(String(describing: error))"))
         }
     }
 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../l10n.dart';
 import '../model.dart';
 import '../persist.dart';
 import '../secrets.dart';
@@ -38,9 +39,9 @@ class _HostsPageState extends State<HostsPage> {
         decoration: const BoxDecoration(border: Border(right: BorderSide(color: C.border))),
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const FieldLabel('Rechercher'),
+          FieldLabel(tr.searchLabel),
           TextField(
-            decoration: const InputDecoration(hintText: 'nom, adresse…', prefixIcon: Icon(Icons.search, size: 18, color: C.dim)),
+            decoration: InputDecoration(hintText: tr.searchHint, prefixIcon: const Icon(Icons.search, size: 18, color: C.dim)),
             onChanged: (v) => setState(() => filter = v),
           ),
           const SizedBox(height: 10),
@@ -65,30 +66,30 @@ class _HostsPageState extends State<HostsPage> {
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Row(children: [
                                 Flexible(
-                                  child: Text(h.title.isEmpty ? '(sans nom)' : h.title,
+                                  child: Text(h.title.isEmpty ? tr.unnamed : h.title,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                           fontWeight: FontWeight.w600, fontSize: 13, color: h.title.isEmpty ? C.muted : C.text)),
                                 ),
                                 if (app.hostDrafts.containsKey(h.id))
-                                  const Tooltip(
-                                    message: 'Modifications non enregistrées',
-                                    child: Padding(padding: EdgeInsets.only(left: 6), child: Text('●', style: TextStyle(fontSize: 10, color: C.accent))),
+                                  Tooltip(
+                                    message: tr.unsavedChanges,
+                                    child: const Padding(padding: EdgeInsets.only(left: 6), child: Text('●', style: TextStyle(fontSize: 10, color: C.accent))),
                                   ),
                               ]),
-                              Text(h.userAtHost.isEmpty ? 'à compléter' : h.userAtHost,
+                              Text(h.userAtHost.isEmpty ? tr.toAdd : h.userAtHost,
                                   overflow: TextOverflow.ellipsis, style: mono(size: 12, color: C.muted)),
                             ]),
                           ),
                           IconButton(
-                            tooltip: 'Dupliquer l’hôte (nom suivi de #1, #2…)',
+                            tooltip: tr.duplicateTip,
                             visualDensity: VisualDensity.compact,
                             iconSize: 17,
                             onPressed: () => _duplicate(h),
                             icon: const Icon(Icons.content_copy_outlined, color: C.dim),
                           ),
                           IconButton(
-                            tooltip: 'Supprimer l’hôte',
+                            tooltip: tr.deleteHostTip,
                             visualDensity: VisualDensity.compact,
                             iconSize: 18,
                             onPressed: () => _delete(h),
@@ -109,19 +110,19 @@ class _HostsPageState extends State<HostsPage> {
             },
             style: OutlinedButton.styleFrom(
                 foregroundColor: C.text2, side: const BorderSide(color: C.border2), minimumSize: const Size(0, 38)),
-            child: const Text('+ Nouvel hôte'),
+            child: Text(tr.newHostButton),
           ),
           const SizedBox(height: 6),
           Tooltip(
-            message: 'Importe les hôtes de ${shownPath('~/.ssh/config')}',
-            child: SecondaryButton(Platform.isWindows ? r'Importer .ssh\config' : 'Importer ~/.ssh/config',
+            message: tr.importTip(shownPath('~/.ssh/config')),
+            child: SecondaryButton(tr.importButton(Platform.isWindows ? r'.ssh\config' : '~/.ssh/config'),
                 small: true, onPressed: _import),
           ),
         ]),
       ),
       Expanded(
         child: cur == null
-            ? Center(child: Text('Ajoutez un hôte, ou importez votre ${shownPath('~/.ssh/config')}.', style: TextStyle(color: C.muted)))
+            ? Center(child: Text(tr.emptyHosts(shownPath('~/.ssh/config')), style: const TextStyle(color: C.muted)))
             // a new key (revision) rebuilds the form from the saved host: cancels the changes
             : _HostForm(
                 key: ValueKey('${cur.id}/$_revision'),
@@ -142,7 +143,7 @@ class _HostsPageState extends State<HostsPage> {
   /// "web #1" is also "web #2").
   Future<void> _duplicate(HostDef h) async {
     var base = h.title.replaceFirst(RegExp(r'\s*(#\d+|\(copie\))$'), '').trim();
-    if (base.isEmpty) base = 'Hôte';
+    if (base.isEmpty) base = tr.hostBase;
     final names = app.store.hosts.map((x) => x.title).toSet();
     var n = 1;
     while (names.contains('$base #$n')) {
@@ -164,7 +165,7 @@ class _HostsPageState extends State<HostsPage> {
   }
 
   Future<void> _delete(HostDef h) async {
-    if (await confirm(context, 'Supprimer l’hôte ?', '« ${h.title} » et ses secrets enregistrés seront supprimés.', ok: 'Supprimer')) {
+    if (await confirm(context, tr.deleteHostTitle, tr.deleteHostBody(h.title), ok: tr.delete)) {
       await app.deleteHost(h);
       if (selected == h.id) setState(() => selected = null);
     }
@@ -173,7 +174,7 @@ class _HostsPageState extends State<HostsPage> {
   Future<void> _import() async {
     final f = File(expandHome('~/.ssh/config'));
     if (!await f.exists()) {
-      if (mounted) toast(context, '${shownPath('~/.ssh/config')} introuvable');
+      if (mounted) toast(context, tr.importNotFound(shownPath('~/.ssh/config')));
       return;
     }
     final found = parseSshConfig(await f.readAsString());
@@ -185,7 +186,7 @@ class _HostsPageState extends State<HostsPage> {
     }
     await app.store.save();
     app.changed();
-    if (mounted) toast(context, '$added hôte(s) importé(s) de ${shownPath('~/.ssh/config')}');
+    if (mounted) toast(context, tr.importedHosts(added, shownPath('~/.ssh/config')));
   }
 }
 
@@ -299,19 +300,19 @@ class _HostFormState extends State<_HostForm> {
       ..keepAlive = int.tryParse(keepAlive.text.trim()) ?? h.keepAlive;
   }
 
-  static const _persistLabels = {
-    'off': 'Non',
-    'auto': 'Auto (tmux, sinon screen, sinon zellij)',
-    'tmux': 'tmux',
-    'screen': 'screen',
-    'zellij': 'zellij',
-  };
+  static Map<String, String> get _persistLabels => {
+        'off': tr.persistNo,
+        'auto': tr.persistAuto,
+        'tmux': 'tmux',
+        'screen': 'screen',
+        'zellij': 'zellij',
+      };
 
   Widget _persistence() => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              const FieldLabel('Session persistante sur le serveur'),
+              FieldLabel(tr.persistTitle),
               DropdownButtonFormField<String>(
                 isExpanded: true, // the field width, long choices cut instead of overflowing
                 initialValue: _persistLabels.containsKey(h.persist) ? h.persist : 'off',
@@ -331,7 +332,7 @@ class _HostFormState extends State<_HostForm> {
               opacity: h.persist == 'off' ? 0.4 : 1,
               child: IgnorePointer(
                 ignoring: h.persist == 'off',
-                child: LabeledField(label: 'Nom de la session', controller: sessionName, monospace: true, onChanged: (_) => _touch()),
+                child: LabeledField(label: tr.sessionName, controller: sessionName, monospace: true, onChanged: (_) => _touch()),
               ),
             ),
           ),
@@ -339,14 +340,8 @@ class _HostFormState extends State<_HostForm> {
         const SizedBox(height: 8),
         Text(
           h.persist == 'off'
-              ? 'Avec une session persistante, vos programmes continuent sur le serveur quand la connexion est perdue, et la session peut être reprise : '
-                  'l’application se reconnecte toute seule et vous retrouvez votre écran.'
-              : 'Chaque terminal vers cet hôte a sa propre session sur le serveur : « ${sanitizeSessionName(sessionName.text)}-1 », '
-                  '« ${sanitizeSessionName(sessionName.text)}-2 »… (le premier numéro libre), créée si elle n’existe pas '
-                  '(la commande au démarrage n’est lancée qu’à sa création). Connexion perdue : reconnexion automatique, '
-                  'jusqu’à 8 tentatives sur 4 minutes. Un terminal fermé laisse sa session sur le serveur : le prochain terminal la retrouve. '
-                  '${h.persist == 'auto' ? 'Auto prend le premier outil installé sur le serveur ; s’il n’y en a aucun, un shell normal. ' : ''}'
-                  'Pour quitter sans fermer la session : détacher (tmux : Ctrl-b d, screen : Ctrl-a d, zellij : Ctrl-o d).',
+              ? tr.persistHelpOff
+              : tr.persistHelpOn(sanitizeSessionName(sessionName.text), h.persist == 'auto' ? '${tr.persistAutoNote} ' : ''),
           style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.5),
         ),
       ]);
@@ -386,13 +381,13 @@ class _HostFormState extends State<_HostForm> {
     final openMissing = missing.isNotEmpty ? missing : (dirty ? saved.missing : const <String>[]);
     final openButton = Tooltip(
       message: openMissing.isNotEmpty
-          ? 'À remplir${missing.isEmpty ? ' (réglages enregistrés)' : ''} : ${openMissing.join(', ')}'
-          : (dirty ? 'Ouvre le terminal avec les réglages enregistrés ; vos modifications restent dans le formulaire' : ''),
+          ? (missing.isEmpty ? tr.fillInSaved(openMissing.join(', ')) : tr.fillIn(openMissing.join(', ')))
+          : (dirty ? tr.openSavedTip : ''),
       child: dirty
-          ? SecondaryButton('Ouvrir un terminal sans enregistrer', onPressed: openMissing.isNotEmpty ? null : () => app.openTerminal(saved))
-          : PrimaryButton('Ouvrir un terminal', onPressed: openMissing.isNotEmpty ? null : () => app.openTerminal(saved)),
+          ? SecondaryButton(tr.openWithoutSave, onPressed: openMissing.isNotEmpty ? null : () => app.openTerminal(saved))
+          : PrimaryButton(tr.openTerminal, onPressed: openMissing.isNotEmpty ? null : () => app.openTerminal(saved)),
     );
-    final title = Text(h.title.isEmpty ? 'Nouvel hôte' : h.title,
+    final title = Text(h.title.isEmpty ? tr.newHostTitle : h.title,
         maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600));
     // the header stays at the top while the form scrolls: saving is always at hand
     final header = Container(
@@ -404,7 +399,7 @@ class _HostFormState extends State<_HostForm> {
               Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
                 Flexible(child: title),
                 const SizedBox(width: 12),
-                const Text('● Modifications non enregistrées', style: TextStyle(fontSize: 12.5, color: C.accent)),
+                Text(tr.unsavedBanner, style: const TextStyle(fontSize: 12.5, color: C.accent)),
               ]),
               const SizedBox(height: 10),
               Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 8, children: [
@@ -412,13 +407,13 @@ class _HostFormState extends State<_HostForm> {
                 // kept together, Cancel on the left of Save
                 Row(mainAxisSize: MainAxisSize.min, children: [
                   Tooltip(
-                    message: 'Annuler les modifications : le formulaire revient aux réglages enregistrés',
-                    child: SecondaryButton('Annuler', onPressed: widget.onCancel),
+                    message: tr.cancelChangesTip,
+                    child: SecondaryButton(tr.cancel, onPressed: widget.onCancel),
                   ),
                   const SizedBox(width: 8),
                   Tooltip(
-                    message: missing.isEmpty ? '' : 'À remplir avant d’enregistrer : ${missing.join(', ')}',
-                    child: PrimaryButton('Enregistrer', onPressed: missing.isEmpty ? _save : null),
+                    message: missing.isEmpty ? '' : tr.fillBeforeSave(missing.join(', ')),
+                    child: PrimaryButton(tr.save, onPressed: missing.isEmpty ? _save : null),
                   ),
                 ]),
               ]),
@@ -432,30 +427,30 @@ class _HostFormState extends State<_HostForm> {
 
   Widget _form(AppState app, List<HostDef> others) {
     return ListView(padding: const EdgeInsets.fromLTRB(24, 18, 24, 24), children: [
-      LabeledField(label: 'Nom affiché', controller: name, missing: name.text.trim().isEmpty, onChanged: (_) => _touch()),
+      LabeledField(label: tr.displayName, controller: name, missing: name.text.trim().isEmpty, onChanged: (_) => _touch()),
       const SizedBox(height: 14),
       Row(children: [
-        Expanded(flex: 2, child: LabeledField(label: 'Hôte (nom ou adresse IPv4 / IPv6)', controller: host, monospace: true, missing: host.text.trim().isEmpty, onChanged: (_) => _touch())),
+        Expanded(flex: 2, child: LabeledField(label: tr.hostField, controller: host, monospace: true, missing: host.text.trim().isEmpty, onChanged: (_) => _touch())),
         const SizedBox(width: 14),
-        Expanded(child: LabeledField(label: 'Port', controller: port, monospace: true, missing: _badPort, onChanged: (_) => _touch())),
+        Expanded(child: LabeledField(label: tr.port, controller: port, monospace: true, missing: _badPort, onChanged: (_) => _touch())),
         const SizedBox(width: 14),
-        Expanded(child: LabeledField(label: 'Utilisateur', controller: user, monospace: true, missing: user.text.trim().isEmpty, onChanged: (_) => _touch())),
+        Expanded(child: LabeledField(label: tr.userField, controller: user, monospace: true, missing: user.text.trim().isEmpty, onChanged: (_) => _touch())),
       ]),
       const SizedBox(height: 20),
       Panel(
         color: C.panel,
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Text('Authentification', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+          Text(tr.authTitle, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
           const SizedBox(height: 12),
           Align(
             alignment: Alignment.centerLeft,
             child: SegmentedButton<String>(
               segments: [
-                const ButtonSegment(value: 'inherit', label: Text('Par défaut')),
-                const ButtonSegment(value: 'key', label: Text('Clé SSH')),
-                const ButtonSegment(value: 'password', label: Text('Mot de passe')),
-                ButtonSegment(value: 'default', label: Text(Platform.isWindows ? 'Clés de .ssh' : 'Clés de ~/.ssh')),
+                ButtonSegment(value: 'inherit', label: Text(tr.authInherit)),
+                ButtonSegment(value: 'key', label: Text(tr.authKey)),
+                ButtonSegment(value: 'password', label: Text(tr.authPassword)),
+                ButtonSegment(value: 'default', label: Text(tr.authDefaultKeysDir(Platform.isWindows ? '.ssh' : '~/.ssh'))),
               ],
               selected: {h.auth},
               showSelectedIcon: false,
@@ -471,7 +466,7 @@ class _HostFormState extends State<_HostForm> {
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Expanded(
                 child: LabeledField(
-                  label: 'Clé privée',
+                  label: tr.privateKey,
                   controller: key,
                   missing: key.text.trim().isEmpty,
                   monospace: true,
@@ -482,39 +477,39 @@ class _HostFormState extends State<_HostForm> {
                 ),
               ),
               const SizedBox(width: 14),
-              Expanded(child: LabeledField(label: 'Passphrase (gardée dans le ${Secrets.storeName} ; vide : demandée si la clé en a une)', controller: secret, obscure: true, onChanged: (_) => _touch())),
+              Expanded(child: LabeledField(label: tr.passphraseLabel(Secrets.storeName), controller: secret, obscure: true, onChanged: (_) => _touch())),
             ]),
             const SizedBox(height: 10),
             Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text(publicKey == null ? 'pas de clé publique (.pub) à côté' : _short(publicKey!), style: mono(size: 12, color: C.text2)),
+              Text(publicKey == null ? tr.noPublicKey : _short(publicKey!), style: mono(size: 12, color: C.text2)),
               if (publicKey != null)
-                SecondaryButton('Copier la clé publique', small: true, onPressed: () {
+                SecondaryButton(tr.copyPublicKey, small: true, onPressed: () {
                   Clipboard.setData(ClipboardData(text: publicKey!));
-                  toast(context, 'Clé publique copiée');
+                  toast(context, tr.publicKeyCopied);
                 }),
-              SecondaryButton('Générer une nouvelle clé', small: true, onPressed: _generate),
+              SecondaryButton(tr.generateKey, small: true, onPressed: _generate),
             ]),
           ],
           if (h.auth == 'password')
             SizedBox(
               width: 380,
-              child: LabeledField(label: 'Mot de passe (gardé dans le ${Secrets.storeName} ; vide : demandé à chaque connexion)', controller: secret, obscure: true, onChanged: (_) => _touch()),
+              child: LabeledField(label: tr.passwordLabel(Secrets.storeName), controller: secret, obscure: true, onChanged: (_) => _touch()),
             ),
           if (h.auth == 'inherit')
-            Text('Authentification par défaut, réglée dans Réglages : ${_defaultAuthText(widget.app)}.',
+            Text(tr.inheritText(_defaultAuthText(widget.app)),
                 style: const TextStyle(fontSize: 13, color: C.text2)),
           if (h.auth == 'default')
-            Text('Essaie ${shownPath('~/.ssh/id_ed25519')}, id_ecdsa puis id_rsa.', style: TextStyle(fontSize: 13, color: C.text2)),
+            Text(tr.triesKeys(shownPath('~/.ssh/id_ed25519')), style: const TextStyle(fontSize: 13, color: C.text2)),
         ]),
       ),
       const SizedBox(height: 12),
       // the host key identifies the server, not the user: outside the authentication box
       Wrap(spacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            const Text('Empreinte du serveur :', style: TextStyle(fontSize: 12, color: C.muted)),
-            Text(h.fingerprint ?? 'enregistrée à la première connexion', style: mono(size: 12, color: h.fingerprint == null ? C.muted : C.greenText)),
-            if (h.fingerprintDate != null) Text('· vue le ${h.fingerprintDate}', style: const TextStyle(fontSize: 12, color: C.muted)),
+            Text(tr.fingerprintLabel, style: const TextStyle(fontSize: 12, color: C.muted)),
+            Text(h.fingerprint ?? tr.fingerprintNone, style: mono(size: 12, color: h.fingerprint == null ? C.muted : C.greenText)),
+            if (h.fingerprintDate != null) Text(tr.fingerprintSeen(h.fingerprintDate!), style: const TextStyle(fontSize: 12, color: C.muted)),
             if (h.fingerprint != null)
-              SecondaryButton('Oublier', small: true, onPressed: () {
+              SecondaryButton(tr.forget, small: true, onPressed: () {
                 setState(() {
                   h.fingerprint = null;
                   h.fingerprintDate = null;
@@ -526,31 +521,30 @@ class _HostFormState extends State<_HostForm> {
       ]),
       const SizedBox(height: 20),
       Row(children: [
-        const Expanded(child: Text('Redirections de cet hôte (dans la session SSH)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
-        SecondaryButton('+ Ajouter', small: true, onPressed: () {
+        Expanded(child: Text(tr.forwardsTitle, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
+        SecondaryButton(tr.add, small: true, onPressed: () {
           setState(() => h.forwards.add(SshForward()));
           _touch();
         }),
       ]),
       const SizedBox(height: 10),
       if (h.forwards.isEmpty)
-        const Text('Aucune. Locale (-L) : un port de cette machine vers une adresse vue du serveur ; distante (-R) : un port du serveur vers cette machine.',
-            style: TextStyle(fontSize: 12.5, color: C.muted, height: 1.5)),
+        Text(tr.forwardsNone, style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.5)),
       for (final f in h.forwards) _forwardRow(f),
       const SizedBox(height: 20),
       Row(children: [
-        Expanded(child: LabeledField(label: 'Commande au démarrage', controller: cmd, monospace: true, hint: 'htop', onChanged: (_) => _touch())),
+        Expanded(child: LabeledField(label: tr.startupCommand, controller: cmd, monospace: true, hint: 'htop', onChanged: (_) => _touch())),
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const FieldLabel('Rebond (ProxyJump)'),
+            FieldLabel(tr.jumpHost),
             DropdownButtonFormField<String?>(
               isExpanded: true, // the field width, long choices cut instead of overflowing
               initialValue: others.any((o) => o.id == h.jumpHostId) ? h.jumpHostId : null,
               dropdownColor: C.card2,
               style: const TextStyle(fontSize: 14, color: C.text),
               items: [
-                const DropdownMenuItem(value: null, child: Text('Aucun')),
+                DropdownMenuItem(value: null, child: Text(tr.none)),
                 for (final o in others) DropdownMenuItem(value: o.id, child: Text(o.title)),
               ],
               onChanged: (v) {
@@ -565,11 +559,11 @@ class _HostFormState extends State<_HostForm> {
       _persistence(),
       const SizedBox(height: 14),
       Row(children: [
-        Expanded(child: LabeledField(label: 'Keepalive (secondes, 0 : aucun)', controller: keepAlive, monospace: true, onChanged: (_) => _touch())),
+        Expanded(child: LabeledField(label: tr.keepalive, controller: keepAlive, monospace: true, onChanged: (_) => _touch())),
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const FieldLabel('Thème et police du terminal'),
+            FieldLabel(tr.themeAndFont),
             DropdownButtonFormField<String>(
               isExpanded: true, // the field width, long choices cut instead of overflowing
               initialValue: '${h.theme}/${h.fontSize.round()}',
@@ -578,7 +572,7 @@ class _HostFormState extends State<_HostForm> {
               items: [
                 for (final t in ['night', 'light'])
                   for (final s in [12, 13, 14, 16])
-                    DropdownMenuItem(value: '$t/$s', child: Text('${t == 'night' ? 'Nuit' : 'Clair'} · $s pt')),
+                    DropdownMenuItem(value: '$t/$s', child: Text(tr.themeOption(t == 'night' ? tr.themeNight : tr.themeLight, s))),
               ],
               onChanged: (v) {
                 final p = v!.split('/');
@@ -611,7 +605,7 @@ class _HostFormState extends State<_HostForm> {
         ]);
     final (listen, target, targetPort) = (c[0], c[1], c[2]);
     int port(String v) => int.tryParse(v.trim()) ?? 0;
-    const portProblem = 'Port de 1 à 65535';
+    final portProblem = tr.portRange;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(children: [
@@ -622,9 +616,9 @@ class _HostFormState extends State<_HostForm> {
             initialValue: f.type,
             dropdownColor: C.card2,
             style: const TextStyle(fontSize: 14, color: C.text),
-            items: const [
-              DropdownMenuItem(value: 'L', child: Text('Locale -L', maxLines: 1, overflow: TextOverflow.ellipsis)),
-              DropdownMenuItem(value: 'R', child: Text('Distante -R', maxLines: 1, overflow: TextOverflow.ellipsis)),
+            items: [
+              DropdownMenuItem(value: 'L', child: Text(tr.fwdLocal, maxLines: 1, overflow: TextOverflow.ellipsis)),
+              DropdownMenuItem(value: 'R', child: Text(tr.fwdRemote, maxLines: 1, overflow: TextOverflow.ellipsis)),
             ],
             onChanged: (v) {
               f.type = v!;
@@ -639,7 +633,7 @@ class _HostFormState extends State<_HostForm> {
             controller: listen,
             style: mono(size: 13),
             decoration: fieldDecoration(
-                hint: 'port',
+                hint: tr.portHint,
                 missing: !SshForward.validPort(f.listenPort),
                 problem: portProblem),
             onChanged: (v) {
@@ -655,9 +649,9 @@ class _HostFormState extends State<_HostForm> {
             controller: target,
             style: mono(size: 13),
             decoration: fieldDecoration(
-                hint: 'hôte de destination',
+                hint: tr.destHostHint,
                 missing: !SshForward.validHost(f.targetHost),
-                problem: f.targetHost.trim().isEmpty ? 'Obligatoire' : 'L’hôte seul : le port va dans le champ de droite'),
+                problem: f.targetHost.trim().isEmpty ? tr.requiredField : tr.hostOnlyProblem),
             onChanged: (v) {
               f.targetHost = v.trim();
               _touch();
@@ -670,7 +664,7 @@ class _HostFormState extends State<_HostForm> {
           child: TextField(
             controller: targetPort,
             style: mono(size: 13),
-            decoration: fieldDecoration(hint: 'port', missing: !SshForward.validPort(f.targetPort), problem: portProblem),
+            decoration: fieldDecoration(hint: tr.portHint, missing: !SshForward.validPort(f.targetPort), problem: portProblem),
             onChanged: (v) {
               f.targetPort = port(v);
               _touch();
@@ -678,7 +672,7 @@ class _HostFormState extends State<_HostForm> {
           ),
         ),
         IconButton(
-          tooltip: 'Supprimer la redirection',
+          tooltip: tr.removeForward,
           onPressed: () {
             setState(() => h.forwards.remove(f));
             _touch();
@@ -693,9 +687,9 @@ class _HostFormState extends State<_HostForm> {
   Future<void> _generate() async {
     final typed = key.text.trim();
     final stored = typed.isEmpty ? '~/.ssh/id_ed25519_vpnoverdns' : storedPath(typed);
-    final msg = await AppState.generateKey(stored, secret.text);
+    final (ok, msg) = await AppState.generateKey(stored, secret.text);
     if (mounted) toast(context, msg);
-    if (msg.startsWith('ssh-keygen')) return;
+    if (!ok) return;
     setState(() => key.text = shownPath(stored));
     _touch();
     await _loadPublicKey();
@@ -706,6 +700,6 @@ class _HostFormState extends State<_HostForm> {
 String _defaultAuthText(AppState app) {
   final s = app.store.settings;
   return s.defaultAuth == 'key'
-      ? 'clé ${shownPath(s.defaultKeyPath)}'
-      : 'clés standard de ${shownPath('~/.ssh')} (id_ed25519, id_ecdsa, id_rsa)';
+      ? tr.defaultAuthKey(shownPath(s.defaultKeyPath))
+      : tr.defaultAuthStdDir(shownPath('~/.ssh'));
 }

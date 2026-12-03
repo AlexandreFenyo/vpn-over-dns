@@ -33,7 +33,7 @@ enum Secrets {
     }
 
     /// Where the secrets are kept, as the system calls it.
-    static var storeName: String { "Trousseau" }
+    static var storeName: String { L("Trousseau") }
 
     static let token = "token"
     static func hostPassword(_ id: String) -> String { "host:\(id):password" }

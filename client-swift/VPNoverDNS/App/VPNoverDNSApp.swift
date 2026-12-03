@@ -142,9 +142,9 @@ struct MenuBarContent: View {
 
     private var stateText: String {
         switch app.session {
-        case .open: "Connecté · ↓ \(fmtRate(app.downRate)) ↑ \(fmtRate(app.upRate)) kbit/s"
-        case .connecting: "Connexion…"
-        case .idle: app.settings.direct ? "SSH direct (sans DNS)" : "En veille"
+        case .open: L("Connecté · ↓ \(fmtRate(app.downRate)) ↑ \(fmtRate(app.upRate)) kbit/s")
+        case .connecting: L("Connexion…")
+        case .idle: app.settings.direct ? L("SSH direct (sans DNS)") : L("En veille")
         }
     }
 }

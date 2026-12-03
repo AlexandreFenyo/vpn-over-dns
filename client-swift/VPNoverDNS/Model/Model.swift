@@ -173,12 +173,12 @@ struct HostDef: Codable, Identifiable, Equatable {
     static func missingFields(name: String, host: String, port: Int?, user: String, auth: String, keyPath: String,
                               forwards: [SshForward] = []) -> [String] {
         var m: [String] = []
-        if name.trimmed.isEmpty { m.append("le nom affiché") }
-        if host.trimmed.isEmpty { m.append("l’hôte") }
-        if port == nil || port! < 1 || port! > 65535 { m.append("un port valide") }
-        if user.trimmed.isEmpty { m.append("l’utilisateur") }
-        if auth == "key" && keyPath.trimmed.isEmpty { m.append("la clé privée") }
-        if forwards.contains(where: { !$0.valid }) { m.append("les redirections (ports de 1 à 65535, hôte de destination)") }
+        if name.trimmed.isEmpty { m.append(L("le nom affiché")) }
+        if host.trimmed.isEmpty { m.append(L("l’hôte")) }
+        if port == nil || port! < 1 || port! > 65535 { m.append(L("un port valide")) }
+        if user.trimmed.isEmpty { m.append(L("l’utilisateur")) }
+        if auth == "key" && keyPath.trimmed.isEmpty { m.append(L("la clé privée")) }
+        if forwards.contains(where: { !$0.valid }) { m.append(L("les redirections (ports de 1 à 65535, hôte de destination)")) }
         return m
     }
 
@@ -388,7 +388,7 @@ enum Paths {
     /// A path as shown to the user.
     static func shown(_ path: String) -> String {
         #if os(iOS)
-        if path.hasPrefix("~/.ssh/") { return "Fichiers › VPN-over-DNS › ssh › " + path.dropFirst(7) }
+        if path.hasPrefix("~/.ssh/") { return L("Fichiers › VPN-over-DNS › ssh › \(String(path.dropFirst(7)))") }
         #endif
         return path
     }

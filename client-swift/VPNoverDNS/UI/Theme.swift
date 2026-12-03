@@ -44,17 +44,21 @@ extension Font {
     }
 }
 
-/// French formatting: "1,2 Mo", "640 Ko".
+/// A localized String, for text built in code (outside of `Text("literal")`, which localizes by itself): the key is the
+/// French text, translated by Localizable.xcstrings.
+func L(_ key: LocalizedStringResource) -> String { String(localized: key) }
+
+/// Sizes with the units and the decimal separator of the language: "1,2 Mo", "640 Ko".
 func fmtBytes<T: BinaryInteger>(_ bytes: T) -> String {
     let b = Double(bytes)
-    if b < 1000 { return "\(Int(b)) o" }
-    if b < 1e6 { return "\(dec(b / 1e3, b < 1e4 ? 1 : 0)) Ko" }
-    if b < 1e9 { return "\(dec(b / 1e6, b < 1e7 ? 1 : 0)) Mo" }
-    return "\(dec(b / 1e9, 1)) Go"
+    if b < 1000 { return L("\(String(Int(b))) o") }
+    if b < 1e6 { return L("\(dec(b / 1e3, b < 1e4 ? 1 : 0)) Ko") }
+    if b < 1e9 { return L("\(dec(b / 1e6, b < 1e7 ? 1 : 0)) Mo") }
+    return L("\(dec(b / 1e9, 1)) Go")
 }
 
 func dec(_ v: Double, _ digits: Int) -> String {
-    String(format: "%.\(digits)f", v).replacingOccurrences(of: ".", with: ",")
+    String(format: "%.\(digits)f", v).replacingOccurrences(of: ".", with: Locale.current.decimalSeparator ?? ".")
 }
 
 /// A rate in kbit/s: "4,2", "180", "1 760" (non-breaking space between thousands).
@@ -66,9 +70,9 @@ func fmtRate(_ kbits: Double) -> String {
 
 func fmtDuration(_ seconds: TimeInterval) -> String {
     let s = Int(seconds)
-    if s >= 3600 { return "\(s / 3600) h \((s / 60) % 60) min" }
-    if s >= 60 { return "\(s / 60) min" }
-    return "\(s) s"
+    if s >= 3600 { return L("\(s / 3600) h \((s / 60) % 60) min") }
+    if s >= 60 { return L("\(s / 60) min") }
+    return L("\(s) s")
 }
 
 func mmss(_ s: Int) -> String { "\(s / 60):" + String(format: "%02d", s % 60) }
@@ -135,13 +139,13 @@ struct OutlineButtonStyle: ButtonStyle {
 
 /// A labelled text field of the design; `missing`: red border and cross.
 struct LabeledField: View {
-    var label: String
+    var label: LocalizedStringKey
     @Binding var text: String
-    var hint = ""
+    var hint: LocalizedStringKey = ""
     var mono = false
     var secure = false
     var missing = false
-    var problem = "Obligatoire"
+    var problem: LocalizedStringKey = "Obligatoire"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -153,11 +157,11 @@ struct LabeledField: View {
 
 struct FieldBox: View {
     @Binding var text: String
-    var hint = ""
+    var hint: LocalizedStringKey = ""
     var mono = false
     var secure = false
     var missing = false
-    var problem = "Obligatoire"
+    var problem: LocalizedStringKey = "Obligatoire"
 
     var body: some View {
         HStack(spacing: 6) {
@@ -188,7 +192,7 @@ struct FieldBox: View {
 }
 
 struct Banner: View {
-    var text: String
+    var text: LocalizedStringKey
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "info.circle").foregroundStyle(Color(hex: 0xFFB585))

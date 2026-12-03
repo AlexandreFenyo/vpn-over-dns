@@ -107,13 +107,13 @@ final class SshTerminal: Identifiable {
             if let s = try? String(contentsOf: screenFile, encoding: .utf8), !s.isEmpty {
                 savedScreen = s
             } else {
-                say("Session « \(sessionLabel) » détachée : elle continue sur \(host.title) et pourra être reprise (bouton Reprendre).", warn: true)
+                say(L("Session « \(sessionLabel) » détachée : elle continue sur \(host.title) et pourra être reprise (bouton Reprendre)."), warn: true)
             }
         }
     }
 
     var persistent: Bool { host.persist != "off" }
-    var persistLabel: String { host.persist == "auto" ? "tmux, screen ou zellij" : host.persist }
+    var persistLabel: String { host.persist == "auto" ? L("tmux, screen ou zellij") : host.persist }
     var title: String { persistent ? "\(host.userAtHost) #\(sessionNumber)" : host.userAtHost }
     var sessionLabel: String { "\(sanitizeSessionName(host.sessionName))-\(sessionNumber)" }
     /// An SSH connection of this terminal is open.
@@ -194,15 +194,14 @@ final class SshTerminal: Identifiable {
     func open() async {
         let started = Date()
         do {
-            if !app.settings.direct { say("Connexion à \(host.host):\(host.port) par le tunnel DNS…") }
+            if !app.settings.direct { say(L("Connexion à \(host.host):\(host.port) par le tunnel DNS…")) }
             let client = try await connect(host, depth: 0)
-            say("Session SSH établie en \(dec(Date().timeIntervalSince(started), 1)) s")
+            say(L("Session SSH établie en \(dec(Date().timeIntervalSince(started), 1)) s"))
             generation += 1
             let sink = ShellBridge(self, generation: generation)
             let sh: SshShell
             if persistent {
-                say("Session persistante « \(sessionLabel) » (\(persistLabel)) : "
-                    + "si la connexion est perdue, elle continue sur le serveur et sera reprise à la reconnexion.")
+                say(L("Session persistante « \(sessionLabel) » (\(persistLabel)) : si la connexion est perdue, elle continue sur le serveur et sera reprise à la reconnexion."))
                 sh = try await client.openShell(cols: UInt32(cols), rows: UInt32(rows),
                                                 command: persistCommand(host.persist, sessionLabel, host.startupCommand), sink: sink)
             } else {
@@ -220,11 +219,11 @@ final class SshTerminal: Identifiable {
         } catch {
             if retries > 0 && !closed && !app.disconnectedByUser {
                 cleanup()
-                scheduleRetry("Échec : \(error)")
+                scheduleRetry(L("Échec : \(String(describing: error))"))
                 return
             }
-            say("Échec : \(error)", error: true)
-            app.log("Terminal \(host.userAtHost) : \(error)", .error)
+            say(L("Échec : \(String(describing: error))"), error: true)
+            app.log("\(L("Terminal")) \(host.userAtHost) : \(error)", .error)
             set(.failed, "\(error)")
             cleanup()
         }
@@ -236,25 +235,23 @@ final class SshTerminal: Identifiable {
         let client = clients.last
         if persistent && status == nil && signal == nil {
             if app.anonymousReached(connectedAt) {
-                toDetached("\(app.anonymousLimitText). La session « \(sessionLabel) » continue sur le serveur : "
-                    + "Reprendre la rouvre (pour \(app.anonymousConnectionSeconds) s), votre jeton supprime la limite.")
+                toDetached(L("\(app.anonymousLimitText). La session « \(sessionLabel) » continue sur le serveur : Reprendre la rouvre (pour \(app.anonymousConnectionSeconds) s), votre jeton supprime la limite."))
             } else if app.disconnectedByUser {
-                toDetached("Déconnecté. La session « \(sessionLabel) » continue sur le serveur et pourra être reprise (bouton Reprendre).")
+                toDetached(L("Déconnecté. La session « \(sessionLabel) » continue sur le serveur et pourra être reprise (bouton Reprendre)."))
             } else {
                 cleanup()
-                scheduleRetry("Connexion perdue")
+                scheduleRetry(L("Connexion perdue"))
             }
             return
         }
         Task {
             if persistent, let client, await stillOnServer(client) {
-                toDetached("Session « \(sessionLabel) » détachée : elle continue sur le serveur et pourra être reprise (bouton Reprendre).")
+                toDetached(L("Session « \(sessionLabel) » détachée : elle continue sur le serveur et pourra être reprise (bouton Reprendre)."))
                 return
             }
-            say("Session terminée.")
+            say(L("Session terminée."))
             if app.anonymousReached(connectedAt) {
-                say("\(app.anonymousLimitText). Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte VPN-over-DNS "
-                    + "et décochez « Mode anonyme ».", warn: true)
+                say(L("\(app.anonymousLimitText). Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte VPN-over-DNS et décochez « Mode anonyme »."), warn: true)
             }
             set(.closed)
             cleanup()
@@ -267,14 +264,14 @@ final class SshTerminal: Identifiable {
 
     /// SSH client to h, through the DNS tunnel, straight (direct mode), or through its jump host (ProxyJump).
     private func connect(_ h: HostDef, depth: Int) async throws -> SshClient {
-        if depth > 3 { throw VodError.Failed(message: "trop de rebonds (ProxyJump)") }
+        if depth > 3 { throw VodError.Failed(message: L("trop de rebonds (ProxyJump)")) }
         let transport: SshTransport
         if let jump = app.hostById(h.jumpHostId) {
-            say("Rebond par \(jump.userAtHost)…")
+            say(L("Rebond par \(jump.userAtHost)…"))
             let jc = try await connect(jump, depth: depth + 1)
             transport = .jump(via: jc, host: h.host, port: UInt16(clamping: h.port))
         } else if app.settings.direct {
-            say("Connexion directe à \(h.host):\(h.port) (sans le tunnel DNS)…")
+            say(L("Connexion directe à \(h.host):\(h.port) (sans le tunnel DNS)…"))
             connectedAt = nil
             direct = true
             transport = .direct(host: h.host, port: UInt16(clamping: h.port))
@@ -304,13 +301,13 @@ final class SshTerminal: Identifiable {
         var out: [SshKey] = []
         for p in paths {
             guard let pem = try? String(contentsOfFile: Paths.expand(p), encoding: .utf8) else {
-                if auth == "key" { say("Clé introuvable : \(Paths.shown(p))", error: true) }
+                if auth == "key" { say(L("Clé introuvable : \(Paths.shown(p))"), error: true) }
                 continue
             }
             var passphrase: String?
             if keyInfo(pem: pem).encrypted {
                 passphrase = Secrets.read(passKey)
-                if passphrase == nil { passphrase = await askSecret("Passphrase de la clé \(Paths.shown(p))") }
+                if passphrase == nil { passphrase = await askSecret(L("Passphrase de la clé \(Paths.shown(p))")) }
                 if passphrase == nil { continue }
             }
             out.append(SshKey(label: (p as NSString).lastPathComponent, pem: pem, passphrase: passphrase))
@@ -337,24 +334,26 @@ final class SshTerminal: Identifiable {
     }
 
     fileprivate func askSecret(_ prompt: String) async -> String? {
-        await app.ask(.secret(title: prompt, why: why))
+        // the Rust core asks "Mot de passe de user@host" in French: shown in the language in use
+        let title = prompt.hasPrefix("Mot de passe de ") ? L("Mot de passe de \(prompt.dropFirst(16))") : prompt
+        return await app.ask(.secret(title: title, why: why))
     }
 
     private func startForward(_ client: SshClient, _ f: SshForward) async {
         do {
             if f.type == "L" {
                 try await client.forwardLocal(listenPort: UInt16(clamping: f.listenPort), targetHost: f.targetHost, targetPort: UInt16(clamping: f.targetPort))
-                say("Redirection locale 127.0.0.1:\(f.listenPort) → \(f.targetHost):\(f.targetPort)")
+                say(L("Redirection locale 127.0.0.1:\(f.listenPort) → \(f.targetHost):\(f.targetPort)"))
             } else {
                 let ok = try await client.forwardRemote(listenPort: UInt16(clamping: f.listenPort), targetHost: f.targetHost, targetPort: UInt16(clamping: f.targetPort))
                 if ok {
-                    say("Redirection distante port \(f.listenPort) du serveur → \(f.targetHost):\(f.targetPort)")
+                    say(L("Redirection distante port \(f.listenPort) du serveur → \(f.targetHost):\(f.targetPort)"))
                 } else {
-                    say("Redirection distante du port \(f.listenPort) refusée par le serveur", error: true)
+                    say(L("Redirection distante du port \(f.listenPort) refusée par le serveur"), error: true)
                 }
             }
         } catch {
-            say("Redirection \(f.type) \(f.listenPort) impossible : \(error)", error: true)
+            say(L("Redirection \(f.type) \(f.listenPort) impossible : \(String(describing: error))"), error: true)
         }
     }
 
@@ -371,13 +370,12 @@ final class SshTerminal: Identifiable {
     /// After a lost connection, reconnects (and so reattaches to the persistent session) with growing delays.
     private func scheduleRetry(_ why: String) {
         if retries >= Self.retryDelays.count {
-            toDetached("\(why) : abandon après \(Self.retryDelays.count) tentatives. La session « \(sessionLabel) » "
-                + "continue sur le serveur et pourra être reprise (bouton Reprendre).")
+            toDetached(L("\(why) : abandon après \(Self.retryDelays.count) tentatives. La session « \(sessionLabel) » continue sur le serveur et pourra être reprise (bouton Reprendre)."))
             return
         }
         let d = Self.retryDelays[retries]
         retries += 1
-        say("\(why) : reconnexion dans \(d) s (tentative \(retries)/\(Self.retryDelays.count)), la session continue sur le serveur et sera reprise…",
+        say(L("\(why) : reconnexion dans \(Int(d)) s (tentative \(retries)/\(Self.retryDelays.count)), la session continue sur le serveur et sera reprise…"),
             warn: true)
         set(.connecting)
         retryTask = Task { [weak self] in
@@ -391,15 +389,14 @@ final class SshTerminal: Identifiable {
     func endPersistentSession() async {
         retryTask?.cancel()
         let reconnect = !connected
-        say("Fin de la session « \(sessionLabel) » sur le serveur\(reconnect ? " (nouvelle connexion)" : "")…")
-        why = reconnect ? "Pour terminer la session « \(sessionLabel) » sur le serveur, une connexion est rouverte." : nil
+        say(reconnect ? L("Fin de la session « \(sessionLabel) » sur le serveur (nouvelle connexion)…") : L("Fin de la session « \(sessionLabel) » sur le serveur…"))
+        why = reconnect ? L("Pour terminer la session « \(sessionLabel) » sur le serveur, une connexion est rouverte.") : nil
         do {
             let c: SshClient
             if let last = clients.last { c = last } else { c = try await connect(host, depth: 0) }
             _ = try await c.run(command: killPersistentCommand(sessionLabel), timeoutSeconds: 20)
         } catch {
-            app.log("La session « \(sessionLabel) » sur \(host.title) n’a pas pu être terminée (\(error)) : l’onglet est fermé, "
-                + "mais elle peut continuer sur le serveur (elle réapparaîtra détachée à la prochaine connexion à cet hôte).", .warn)
+            app.log(L("La session « \(sessionLabel) » sur \(host.title) n’a pas pu être terminée (\(String(describing: error))) : l’onglet est fermé, mais elle peut continuer sur le serveur (elle réapparaîtra détachée à la prochaine connexion à cet hôte)."), .warn)
         }
         why = nil
         app.closeTerminal(self)
@@ -409,13 +406,13 @@ final class SshTerminal: Identifiable {
     func cancelRetry() {
         if let t = retryTask, !t.isCancelled, state == .connecting, retries > 0 {
             t.cancel()
-            toDetached("Reconnexion annulée. La session « \(sessionLabel) » continue sur le serveur et pourra être reprise (bouton Reprendre).")
+            toDetached(L("Reconnexion annulée. La session « \(sessionLabel) » continue sur le serveur et pourra être reprise (bouton Reprendre)."))
         }
     }
 
     /// The user detaches the terminal: the tab stays, the session goes on running on the server.
     func detach() {
-        toDetached("Session « \(sessionLabel) » détachée : elle continue sur le serveur et pourra être reprise (bouton Reprendre).")
+        toDetached(L("Session « \(sessionLabel) » détachée : elle continue sur le serveur et pourra être reprise (bouton Reprendre)."))
     }
 
     private func toDetached(_ message: String) {
@@ -433,7 +430,7 @@ final class SshTerminal: Identifiable {
     func reconnect() async {
         app.disconnectedByUser = false
         retryTask?.cancel()
-        if state == .detached { say("Reprise de la session « \(sessionLabel) »…") }
+        if state == .detached { say(L("Reprise de la session « \(sessionLabel) »…")) }
         retries = 0
         cleanup()
         set(.connecting)
