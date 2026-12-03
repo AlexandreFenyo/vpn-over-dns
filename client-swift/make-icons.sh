@@ -5,7 +5,11 @@ cd "$(dirname "$0")"
 SRC=../client-flutter/assets/app_icon_1024.png
 D=VPNoverDNS/Assets.xcassets/AppIcon.appiconset
 mkdir -p $D
-cp $SRC $D/icon-1024.png
+# iOS: opaque square (no alpha, the App Store refuses it; iOS rounds the corners itself), made from the Flutter icon with
+# its transparent margin cut and corners filled with its background colour (icon-ios-1024.png, kept in git); macOS keeps
+# the Flutter icon with its margin and rounded corners
+cp icon-ios-1024.png $D/icon-1024.png
+cp $SRC $D/mac-1024.png
 for s in 16 32 64 128 256 512; do sips -z $s $s $SRC --out $D/mac-$s.png >/dev/null; done
 cat > VPNoverDNS/Assets.xcassets/Contents.json <<'EOF'
 { "info" : { "author" : "xcode", "version" : 1 } }
@@ -23,7 +27,7 @@ cat > $D/Contents.json <<'EOF'
     { "filename" : "mac-256.png", "idiom" : "mac", "scale" : "1x", "size" : "256x256" },
     { "filename" : "mac-512.png", "idiom" : "mac", "scale" : "2x", "size" : "256x256" },
     { "filename" : "mac-512.png", "idiom" : "mac", "scale" : "1x", "size" : "512x512" },
-    { "filename" : "icon-1024.png", "idiom" : "mac", "scale" : "2x", "size" : "512x512" }
+    { "filename" : "mac-1024.png", "idiom" : "mac", "scale" : "2x", "size" : "512x512" }
   ],
   "info" : { "author" : "xcode", "version" : 1 }
 }
