@@ -19,6 +19,17 @@ enum DebugHooks {
             if !t.isEmpty { app.settings.anonymous = false }
             app.setToken(t)
         }
+        #if os(iOS)
+        // VOD_LANDSCAPE=1: interface in landscape (iPad screenshots; simctl can not rotate the simulator)
+        if env["VOD_LANDSCAPE"] == "1" {
+            Task {
+                try? await Task.sleep(for: .milliseconds(300))
+                for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                    scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) { _ in }
+                }
+            }
+        }
+        #endif
         if let tab = env["VOD_TAB"] { app.tab = tab }
         if env["VOD_CONNECT"] == "1" { app.connectNow() }
         if let spec = env["VOD_TEST_HOST"] {

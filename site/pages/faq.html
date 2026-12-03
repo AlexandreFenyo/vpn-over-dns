@@ -2,7 +2,7 @@
 <h2>Frequently Asked Questions</h2>
 
 <h3 id="why">Why would DNS work when nothing else does?</h3>
-<p>Almost every network gives its users a DNS resolver, even when it blocks everything else: a hotel WiFi before you pay, an airport captive portal,
+<p>Almost every network gives its users a DNS resolver, even when it blocks everything else: a WiFi whose password you no longer remember, an airport captive portal,
 a guest network, a firewall that only lets web traffic through a proxy. The resolver does not answer by itself: it asks the name servers of the
 domain on the Internet. VPN-over-DNS puts your data in the names of the queries for <code>vpnoverdns.com</code>, and our name servers put the answers in
 the DNS records they return. Your resolver relays both, without knowing it carries a tunnel.</p>

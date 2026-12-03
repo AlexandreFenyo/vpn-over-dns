@@ -20,7 +20,7 @@ iPhone 6.9" 1320x2868, iPad 13" 2064x2752; suggested order for the iPhone: 1, 5,
 Subtitle (30): `SSH terminals and tunnels`
 
 Promotional text (170):
-Hotel WiFi before you pay, airport captive portal, filtered network: when only the DNS resolver answers, open your SSH
+Forgot the WiFi password? Airport captive portal, filtered network: when only the DNS resolver answers, open your SSH
 terminals through it.
 
 Keywords (100):
@@ -28,7 +28,7 @@ Keywords (100):
 
 Description:
 VPN-over-DNS carries SSH connections inside DNS queries. Almost every network lets DNS through, even when it blocks
-everything else: a hotel or airport WiFi before you log in, a filtered company or school network. With VPN-over-DNS, your
+everything else: a WiFi whose password you no longer remember, an airport captive portal, a filtered company or school network. With VPN-over-DNS, your
 iPhone or iPad reaches your servers through that DNS resolver.
 
 It is a complete SSH client:
@@ -56,7 +56,7 @@ What's new (3.1.0): first release on the App Store.
 Sous-titre (30) : `Terminaux SSH et tunnels`
 
 Texte promotionnel (170) :
-WiFi d’hôtel avant paiement, portail captif d’aéroport, réseau filtré : quand seul le résolveur DNS répond, ouvrez vos
+Mot de passe WiFi oublié, portail captif d’aéroport, réseau filtré : quand seul le résolveur DNS répond, ouvrez vos
 terminaux SSH à travers lui.
 
 Mots-clés (100) :
@@ -64,8 +64,7 @@ Mots-clés (100) :
 
 Description :
 VPN-over-DNS fait passer les connexions SSH dans des requêtes DNS. Presque tous les réseaux laissent passer le DNS, même
-quand ils bloquent tout le reste : le WiFi d’un hôtel ou d’un aéroport avant connexion, un réseau d’entreprise ou d’école
-filtré. Avec VPN-over-DNS, votre iPhone ou votre iPad joint vos serveurs à travers ce résolveur DNS.
+quand ils bloquent tout le reste : un WiFi dont vous ne vous rappelez plus le mot de passe, le portail captif d’un aéroport, un réseau d’entreprise ou d’école filtré. Avec VPN-over-DNS, votre iPhone ou votre iPad joint vos serveurs à travers ce résolveur DNS.
 
 C’est un client SSH complet :
 • Terminaux en onglets, zoom au pincement, thèmes clair et sombre
