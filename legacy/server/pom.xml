@@ -159,12 +159,12 @@
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-core</artifactId>
-			<version>5.3.20.Final</version>
+			<version>5.3.39.Final</version>
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-entitymanager</artifactId>
-			<version>5.3.20.Final</version>
+			<version>5.3.39.Final</version>
 		</dependency>
 
 <!-- 		
@@ -233,13 +233,13 @@
         <dependency>
 			<groupId>com.google.oauth-client</groupId>
 			<artifactId>google-oauth-client</artifactId>
-			<version>1.31.0</version>
+			<version>1.39.0</version>
 		</dependency>
 
         <dependency>
             <groupId>com.google.oauth-client</groupId>
             <artifactId>google-oauth-client-servlet</artifactId>
-            <version>1.31.0</version>
+            <version>1.39.0</version>
         </dependency>
 
         </dependencies>
