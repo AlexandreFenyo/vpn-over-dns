@@ -60,6 +60,11 @@ services:
       GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
       GOOGLE_CLIENT_SECRET_FILE: /run/secrets/google_client_secret
       PORTAL_TEMPLATE: /www/portal-template.html
+      # App Store review: demo.vpnoverdns.com (no public record) leads to the demo-ssh container, for the account ids of
+      # V3_DEMO_ACCOUNTS (.env) only; for every other account the name is refused like a private destination
+      V3_DEMO_HOST: demo.vpnoverdns.com
+      V3_DEMO_TARGET: "demo-ssh:22"
+      V3_DEMO_ACCOUNTS: "${V3_DEMO_ACCOUNTS:-}"
     secrets: [db_password, google_client_secret]
     volumes:
       - ./zone:/etc/vpnoverdns:ro
@@ -69,7 +74,7 @@ services:
       - "${PUBLIC_IP}:53:53/tcp"
       - "[${PUBLIC_IP6}]:53:53/udp"
       - "[${PUBLIC_IP6}]:53:53/tcp"
-    networks: [backend, egress]
+    networks: [backend, egress, demo]
     mem_limit: 320m
 
   # Web site www.vpnoverdns.com. Pages are edited and generated (make.sh) on the host in /root/www/vpnoverdns.
@@ -112,8 +117,21 @@ services:
       RES_NAMESERVERS: ${PUBLIC_IP}
     networks: [egress]
 
+  # demo SSH server of the App Store review (demo-ssh/): only the server reaches it, it reaches nothing
+  demo-ssh:
+    build: ./demo-ssh
+    image: vpnoverdns/demo-ssh:1
+    restart: unless-stopped
+    secrets: [demo_password]
+    networks: [demo]
+    mem_limit: 64m
+    pids_limit: 64
+    cpus: 0.25
+
 networks:
   backend:
+    internal: true
+  demo:
     internal: true
   # IPv6 enabled: published IPv6 ports are DNATed straight to the containers (real client address seen) and
   # v3 streams can reach IPv6 destinations (outgoing traffic masqueraded behind the host's address).
@@ -133,3 +151,5 @@ secrets:
     file: ./secrets/db_password
   google_client_secret:
     file: ./secrets/google_client_secret
+  demo_password:
+    file: ./secrets/demo_password

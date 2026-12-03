@@ -29,7 +29,14 @@ public final class V3Handler {
      * anonymousSeconds: lifetime of each connection (stream) of an anonymous session, from its OPEN (as the 2012
      * server did per connection); anonymousSessionSeconds: lifetime of the anonymous session itself.
      */
-    public record Settings(boolean anonymousEnabled, long anonymousSeconds, long anonymousSessionSeconds, boolean ipv6, String motd) {}
+    public record Settings(boolean anonymousEnabled, long anonymousSeconds, long anonymousSessionSeconds, boolean ipv6, String motd, Demo demo) {}
+
+    /**
+     * Exception to the destination policy for the App Store reviewers: the reserved name {@code host} (no public DNS record)
+     * leads to {@code targetHost:targetPort}, a demo SSH server on an internal Docker network, for these accounts only. For
+     * every other account the name is refused like any destination that is not allowed.
+     */
+    public record Demo(String host, String targetHost, int targetPort, Set<Long> accounts) {}
 
     private final String suffix;
     private final Database db;
@@ -154,6 +161,7 @@ public final class V3Handler {
             random.nextBytes(ns);
             s = new V3Session(newSid(), false, token.accountId(), tokenId, token.allowedPorts(), settings.ipv6(), enc, max, 0, 0,
                     token.kt(), nc, ns);
+            s.demo = settings.demo();
             s.initialUsed = token.usedBytes();
             s.initialLimit = token.quotaBytes();
             final byte[] aid = new byte[10];

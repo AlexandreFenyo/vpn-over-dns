@@ -42,7 +42,11 @@ public record Config(
         String portalBaseUrl,
         String googleClientId,
         String googleClientSecret,
-        Path portalTemplate) {
+        Path portalTemplate,
+        /** App Store review: reserved name of the demo SSH server, its internal address host:port, account ids allowed */
+        String v3DemoHost,
+        String v3DemoTarget,
+        java.util.Set<Long> v3DemoAccounts) {
 
     public static Config fromEnv() {
         final String apex = env("DNS_ZONE", "vpnoverdns.com").toLowerCase(Locale.ROOT);
@@ -74,7 +78,11 @@ public record Config(
                 env("PORTAL_BASE_URL", "https://www." + apex),
                 env("GOOGLE_CLIENT_ID", ""),
                 secret("GOOGLE_CLIENT_SECRET"),
-                Path.of(env("PORTAL_TEMPLATE", "/www/portal-template.html")));
+                Path.of(env("PORTAL_TEMPLATE", "/www/portal-template.html")),
+                env("V3_DEMO_HOST", "").toLowerCase(Locale.ROOT),
+                env("V3_DEMO_TARGET", ""),
+                Arrays.stream(env("V3_DEMO_ACCOUNTS", "").split("[ ,]+")).filter(x -> !x.isBlank()).map(Long::valueOf)
+                        .collect(java.util.stream.Collectors.toUnmodifiableSet()));
     }
 
     private static InetAddress address(final String literal) {

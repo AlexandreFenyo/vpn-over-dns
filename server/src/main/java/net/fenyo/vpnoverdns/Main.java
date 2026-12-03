@@ -48,7 +48,10 @@ public final class Main {
         final TunnelHandler tunnel = new TunnelHandler(config.tunnelDomain(), messages, commands, processing, legacyActivity);
         final V3Activity activity = new V3Activity(db);
         final V3Handler v3 = new V3Handler(config.tunnelDomain(), db, processing, new V3Handler.Settings(
-                config.v3Anonymous(), config.v3AnonymousSeconds(), config.v3AnonymousSessionSeconds(), config.v3Ipv6(), config.v3Motd()), activity);
+                config.v3Anonymous(), config.v3AnonymousSeconds(), config.v3AnonymousSessionSeconds(), config.v3Ipv6(), config.v3Motd(),
+                config.v3DemoHost().isEmpty() || config.v3DemoTarget().isEmpty() ? null : new V3Handler.Demo(config.v3DemoHost(),
+                        config.v3DemoTarget().replaceAll(":\\d+$", ""), Integer.parseInt(config.v3DemoTarget().replaceAll("^.*:", "")),
+                        config.v3DemoAccounts())), activity);
         final DnsServer server = new DnsServer(config, zone, tunnel, v3);
 
         final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();

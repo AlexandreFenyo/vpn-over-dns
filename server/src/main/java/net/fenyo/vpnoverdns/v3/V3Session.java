@@ -73,6 +73,7 @@ final class V3Session {
     // token activity (authenticated sessions only): recorder, id of the session row, number of the last connection
     V3Activity activity;
     String activityId;
+    V3Handler.Demo demo;              // demo SSH server of the App Store review (authenticated sessions), or null
     private int connSeq;
 
     private void record(final net.fenyo.vpnoverdns.db.Database.ActivityEvent e) {
@@ -366,7 +367,21 @@ final class V3Session {
         InetAddress chosen = null;
         int err = V3.OPEN_ERR_DNS;
         String reason = "can not resolve " + host;
-        try {
+        int destPort = port;
+        if (demo != null && host.equalsIgnoreCase(demo.host())) {
+            // the only destination on a private network: the demo server, for the review accounts
+            if (!anonymous && demo.accounts().contains(accountId)) {
+                try {
+                    chosen = InetAddress.getByName(demo.targetHost());
+                    destPort = demo.targetPort();
+                } catch (final java.net.UnknownHostException ex) {
+                    reason = "demo server unavailable";
+                }
+            } else {
+                err = V3.OPEN_ERR_DENIED;
+                reason = "destination not allowed: " + host;
+            }
+        } else try {
             final InetAddress[] all = InetAddress.getAllByName(host);
             for (final boolean wantV4 : new boolean[] { true, false }) {
                 for (final InetAddress a : all) {
@@ -386,7 +401,7 @@ final class V3Session {
         }
         V3Stream s = null;
         if (chosen != null) {
-            s = new V3Stream(slot.id, chosen, port);
+            s = new V3Stream(slot.id, chosen, destPort);
             try {
                 s.connect();
             } catch (final java.io.IOException ex) {
