@@ -7,10 +7,9 @@ cd "$(dirname "$0")"
 sql() { docker compose exec -T db psql -U vpnoverdns -d vpnoverdns -v ON_ERROR_STOP=1 -q "$@"; }
 
 usage() {
-  echo "usage: $0 {adduser USERNAME [NORMAL|TRIAL] [UUID] | users | block USERNAME | unblock USERNAME | deluser USERNAME | psql"
+  echo "usage: $0 {psql"
   echo "        | legacy [DAYS] | v3account EMAIL [PORTS] | v3token EMAIL NAME | v3tokens | v3revoke TOKEN_ID"
   echo "        | v3quota EMAIL SIZE | v3usage | v3resetusage [EMAIL] | gdpr EMAIL}"
-  echo "  adduser with an UUID recreates an old account (uuid seen in '$0 legacy') so that its old client works again"
   echo "  v3quota: monthly traffic quota (up + down through the DNS tunnel), SIZE in bytes or with a unit: 500M, 2G (powers of 10)"
   echo "  v3resetusage: sets the traffic used this month back to 0 (all accounts, or one); run by cron on the 1st of each month"
   echo "  gdpr: everything recorded about the v3 accounts (deleted ones included) of an email address (GDPR request)"
@@ -18,26 +17,6 @@ usage() {
 }
 
 case "${1:-}" in
-  adduser)
-    [ $# -ge 2 ] || usage
-    type=${3:-NORMAL}
-    uuid=${4:-$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')}
-    echo "INSERT INTO users (username, uuid, type) VALUES (:'u', :'id', :'t');" | sql -v u="$2" -v id="$uuid" -v t="$type"
-    echo "user $2 created, uuid: $uuid"
-    echo "client setup: vpnoverdns.pl -u $uuid"
-    ;;
-  users)
-    echo "SELECT username, uuid, type, bytes_in, bytes_out, last_seen FROM users ORDER BY id;" | sql
-    ;;
-  block|unblock)
-    [ $# -eq 2 ] || usage
-    t=BLOCKED; [ "$1" = unblock ] && t=NORMAL
-    echo "UPDATE users SET type = :'t' WHERE username = :'u';" | sql -v u="$2" -v t="$t"
-    ;;
-  deluser)
-    [ $# -eq 2 ] || usage
-    echo "DELETE FROM users WHERE username = :'u';" | sql -v u="$2"
-    ;;
   psql)
     shift; docker compose exec db psql -U vpnoverdns -d vpnoverdns "$@"
     ;;

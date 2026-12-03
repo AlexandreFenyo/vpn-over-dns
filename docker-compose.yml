@@ -42,9 +42,8 @@ services:
       ANONYMOUS_ENABLED: "false"
       # secondary name servers (ovh.fenyo.net, BIND slave): allowed to AXFR, notified at startup
       SECONDARIES: "51.75.31.39"
-      # account web service (reverse-proxied by web) and target of the "vpnoverdns.pl -i" CONNECT proxy
+      # web service (user portal), reverse-proxied by web
       WEB_PORT: "8080"
-      WEB_BACKEND: "web:443"
       # dual stack: IPv4 and IPv6 queries on the same sockets
       DNS_BIND: "::"
       # protocol v3: anonymous sessions (port 22, 2 minutes) and IPv6 destinations

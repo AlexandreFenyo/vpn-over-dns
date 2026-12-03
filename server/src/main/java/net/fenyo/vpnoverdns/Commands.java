@@ -27,8 +27,6 @@ import net.fenyo.vpnoverdns.tunnel.Msg;
 public final class Commands implements Msg.Processor {
     private static final Logger log = Logger.getLogger(Commands.class.getName());
     private static final String SEP = "§";
-    /** the INITIALIZE uuid is shared by all clients running "vpnoverdns.pl -i" */
-    private static final int MAX_INITIALIZE_RELAYS = 64;
 
     // reply codes (VpnCode.java)
     static final int SRV2CLT_OK = 0, SRV2CLT_NO_SUCH_COMMAND = 1, SRV2CLT_EXCEPTION = 2, SRV2CLT_ERROR = 6,
@@ -107,7 +105,6 @@ public final class Commands implements Msg.Processor {
                     final int port = Integer.parseInt(fields[2]);
                     final String host = fields[3];
                     log.info("TRACE: ConnectSocket;" + username + ";" + port + ";" + host + ";" + addr + ";");
-                    if (user.type() == UserType.INITIALIZE) return connectInitialize(uuid, host, port, addr);
                     switch (user.type()) {
                         case ANONYMOUS -> {
                             if (!config.anonymousEnabled()) throw new SecurityException("anonymous access disabled");
@@ -142,30 +139,6 @@ public final class Commands implements Msg.Processor {
             log.warning("query from " + addr + " failed: " + ex);
             return SRV2CLT_EXCEPTION + SEP + "Error: exception";
         }
-    }
-
-    /**
-     * "vpnoverdns.pl -i" (INITIALIZE uuid, shared by every client) tunnels to 127.0.0.1:3130 on the server, an
-     * HTTP CONNECT proxy that only reaches the web site (127.0.0.1:443 for very old LWP versions, which talk TLS
-     * directly: mapped to the web container). Nothing else is reachable with this uuid.
-     */
-    private String connectInitialize(final String uuid, final String host, final int port, final String addr) throws IOException {
-        if (!host.equals("127.0.0.1") && !host.equalsIgnoreCase("localhost")) throw new SecurityException("initialize: invalid host " + host);
-        final Inet4Address dest;
-        final int destPort;
-        if (port == 3130) {
-            dest = (Inet4Address) InetAddress.getByName("127.0.0.1");
-            destPort = config.connectProxyPort();
-        } else if (port == 443) {
-            dest = DestinationPolicy.resolve(config.webBackendHost());
-            destPort = config.webBackendPort();
-        } else {
-            throw new SecurityException("initialize: invalid remote port " + port);
-        }
-        if (relays.countFor(uuid) >= MAX_INITIALIZE_RELAYS) throw new SecurityException("too many initialize sockets");
-        final Relay relay = relays.create(uuid, dest, destPort);
-        log.info("TRACE: ConnectSocket id;initialize;" + port + ";" + dest.getHostAddress() + ":" + destPort + ";" + relay.id() + ";" + addr + ";");
-        return SRV2CLT_SOCKET_ID + SEP + relay.id();
     }
 
     private BinaryReply processBinary(final String query, final byte[] data, final InetAddress address) {

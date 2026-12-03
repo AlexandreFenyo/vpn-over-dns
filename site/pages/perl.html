@@ -32,11 +32,6 @@ $ ssh -p 2222 user@127.0.0.1</pre>
 <p>Compare the SHA-256 checksum of the client with the one published on the <a href="/download.html#perl">Download</a> page, and in the DNS:</p>
 <pre class="term">$ shasum -a 256 vpnoverdns3.pl
 $ dig sha256.vpnoverdns.com txt +short</pre>
-
-<h3>Legacy client (protocol v2)</h3>
-<p><a href="/vpnoverdns.pl">vpnoverdns.pl</a> is the 2015 client, still served for the accounts created between 2012 and 2016 (it needs Net::DNS).
-New users should use <code>vpnoverdns3.pl</code>: it is 10 to 30 times faster and its secret never travels in clear.</p>
-
 <h3>Docker</h3>
 <p>The Perl client runs in any image with Perl, for instance:</p>
 <pre class="term">$ docker run --rm -it -v "$PWD":/w -w /w -p 2222:2222 perl:slim \

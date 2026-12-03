@@ -16,7 +16,6 @@ import net.fenyo.vpnoverdns.tunnel.LegacyActivity;
 import net.fenyo.vpnoverdns.tunnel.TunnelHandler;
 import net.fenyo.vpnoverdns.v3.V3Activity;
 import net.fenyo.vpnoverdns.v3.V3Handler;
-import net.fenyo.vpnoverdns.web.ConnectProxy;
 import net.fenyo.vpnoverdns.web.Portal;
 import net.fenyo.vpnoverdns.web.WebService;
 
@@ -68,7 +67,6 @@ public final class Main {
         final WebService web = new WebService(config.webPort());
         web.add(new Portal(db, config.portalBaseUrl(), config.googleClientId(), config.googleClientSecret(), config.portalTemplate()));
         web.start();
-        new ConnectProxy(config.connectProxyPort(), config.zoneApex(), config.webBackendHost(), config.webBackendPort()).start();
         Thread.currentThread().join();
     }
 

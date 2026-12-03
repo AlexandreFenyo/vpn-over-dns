@@ -73,8 +73,6 @@ public final class Database {
         try (Statement st = connection().createStatement()) {
             st.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto");
             st.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash TEXT");
-            // Well-known uuid used by "vpnoverdns.pl -i": it may only reach the web site, to fetch a uuid.
-            st.execute("INSERT INTO users (username, uuid, type) VALUES ('initialize', 'initiali', 'INITIALIZE') ON CONFLICT DO NOTHING");
             // Legacy protocol activity (v0-v2), to find the old clients still in use (manage.sh legacy).
             st.execute("""
                     CREATE TABLE IF NOT EXISTS legacy_queries (

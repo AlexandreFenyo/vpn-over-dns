@@ -30,11 +30,6 @@ public record Config(
         Set<InetAddress> secondaries,
         /** port of the web service (user portal), reverse-proxied by the web container */
         int webPort,
-        /** loopback port of the CONNECT proxy used by "vpnoverdns.pl -i" (INITIALIZE uuid) */
-        int connectProxyPort,
-        /** TLS web server reached by the CONNECT proxy, host:port */
-        String webBackendHost,
-        int webBackendPort,
         /** protocol v3: sessions without token (port 22 only, limited lifetime) */
         boolean v3Anonymous,
         int v3AnonymousSeconds,
@@ -71,9 +66,6 @@ public record Config(
                 Arrays.stream(env("SECONDARIES", "").split("[ ,]+"))
                         .filter(s -> !s.isBlank()).map(Config::address).collect(Collectors.toUnmodifiableSet()),
                 Integer.parseInt(env("WEB_PORT", "8080")),
-                Integer.parseInt(env("CONNECT_PROXY_PORT", "3130")),
-                env("WEB_BACKEND", "web:443").replaceAll(":\\d+$", ""),
-                Integer.parseInt(env("WEB_BACKEND", "web:443").replaceAll("^.*:", "")),
                 Boolean.parseBoolean(env("V3_ANONYMOUS", "true")),
                 Integer.parseInt(env("V3_ANONYMOUS_SECONDS", "120")),
                 Integer.parseInt(env("V3_ANONYMOUS_SESSION_SECONDS", "900")),
