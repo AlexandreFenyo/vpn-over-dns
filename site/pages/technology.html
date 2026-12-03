@@ -6,7 +6,7 @@ local port; the client cuts the stream into DNS queries, our server rebuilds it 
 more throughput.</p>
 
 <h3>Protocol v3</h3>
-<p>The 2012 protocol used five kinds of queries per message (book, write, poll, read, acknowledge) and carried about 6&nbsp;KB/s. Protocol v3, introduced in
+<p>The 2012 protocol used five kinds of queries per message (book, write, poll, read, acknowledge) and carried about 48&nbsp;kbit/s. Protocol v3, introduced in
 2026, carries data in both directions in every query:</p>
 <ul class="list">
 <li><b>Upstream</b>, data goes in the query name, base32-encoded (case-insensitive, so it survives resolvers that randomize the case of names):
@@ -27,11 +27,11 @@ is in <code>docs/protocol-v3.md</code> on <a href="https://github.com/AlexandreF
 <table class="dl">
 <thead><tr><th>Path</th><th>Downstream</th><th>Upstream</th></tr></thead>
 <tbody>
-<tr><td>Straight to the server, without resolver</td><td>5.7&nbsp;MB/s</td><td>556&nbsp;KB/s</td></tr>
-<tr><td>Through the resolver of the hosting provider</td><td>263&nbsp;KB/s</td><td>&mdash;</td></tr>
-<tr><td>Through Google Public DNS (8.8.8.8)</td><td>116 to 185&nbsp;KB/s</td><td>210&nbsp;KB/s</td></tr>
-<tr><td>Through Cloudflare (1.1.1.1)</td><td>20 to 32&nbsp;KB/s</td><td>13&nbsp;KB/s</td></tr>
-<tr><td>Protocol v2 (2012), for comparison</td><td>about 6&nbsp;KB/s</td><td>2.4&nbsp;KB/s</td></tr>
+<tr><td>Straight to the server, without resolver</td><td>45,600&nbsp;kbit/s</td><td>4,450&nbsp;kbit/s</td></tr>
+<tr><td>Through the resolver of the hosting provider</td><td>2,100&nbsp;kbit/s</td><td>&mdash;</td></tr>
+<tr><td>Through Google Public DNS (8.8.8.8)</td><td>930 to 1,480&nbsp;kbit/s</td><td>1,680&nbsp;kbit/s</td></tr>
+<tr><td>Through Cloudflare (1.1.1.1)</td><td>160 to 256&nbsp;kbit/s</td><td>104&nbsp;kbit/s</td></tr>
+<tr><td>Protocol v2 (2012), for comparison</td><td>about 48&nbsp;kbit/s</td><td>19&nbsp;kbit/s</td></tr>
 </tbody></table>
 <p>With DNS tunneling, the round-trip time to the resolver and the policy of the resolver (rate limits, message size, record types) make the speed.
 The applications measure the resolvers for you and keep at most 400 queries per second, above which public resolvers throttle our server.</p>

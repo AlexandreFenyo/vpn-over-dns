@@ -13,8 +13,8 @@ answers), the DNS goes out and a tunnel is possible. If the name does not resolv
 must print a few lines.</p>
 
 <h3>How fast is it?</h3>
-<p>It depends mostly on the resolver: through a large public resolver, 100 to 200&nbsp;KB/s downstream; through restrictive corporate resolvers (512-byte
-messages, A records only), around 20&nbsp;KB/s. Interactive SSH feels normal; copying files works, slowly. See <a href="/technology.html#speed">Technology</a>.</p>
+<p>It depends mostly on the resolver: through a large public resolver, 800 to 1,600&nbsp;kbit/s downstream; through restrictive corporate resolvers (512-byte
+messages, A records only), around 160&nbsp;kbit/s. Interactive SSH feels normal; copying files works, slowly. See <a href="/technology.html#speed">Technology</a>.</p>
 
 <h3>Is my traffic encrypted?</h3>
 <p>The tunnel itself is not: every resolver on the way can read the queries. But what goes through it is SSH, encrypted from end to end between
