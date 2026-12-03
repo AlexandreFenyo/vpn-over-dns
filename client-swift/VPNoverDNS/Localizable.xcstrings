@@ -18699,6 +18699,305 @@
         }
       }
     },
+    "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يعد هذا الرمز صالحًا: فقد حُذف، أو حُذف حسابك. أنشئ رمزًا جديدًا على البوابة ثم احفظه في الإعدادات › حساب VPN-over-DNS، أو انتقل إلى الوضع المجهول."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই টোকেনটি আর বৈধ নয়: এটি মুছে ফেলা হয়েছে, অথবা আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে। পোর্টালে একটি নতুন টোকেন তৈরি করুন এবং সেটিংস › VPN-over-DNS অ্যাকাউন্ট-এ সংরক্ষণ করুন, অথবা বেনামী মোডে যান।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquest testimoni ja no és vàlid: s’ha suprimit, o s’ha suprimit el vostre compte. Creeu-ne un de nou al portal i deseu-lo a Ajustos › Compte de VPN-over-DNS, o passeu al mode anònim."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento token již není platný: byl smazán, nebo byl smazán váš účet. Vytvořte na portálu nový token a uložte jej v Nastavení › Účet VPN-over-DNS, nebo přejděte do anonymního režimu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette token er ikke længere gyldigt: det er slettet, eller din konto er slettet. Opret et nyt token på portalen, og gem det under Indstillinger › VPN-over-DNS-konto, eller skift til anonym tilstand."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Token ist nicht mehr gültig: Es wurde gelöscht, oder Ihr Konto wurde gelöscht. Erstellen Sie im Portal ein neues Token und speichern Sie es unter Einstellungen › VPN-over-DNS-Konto, oder wechseln Sie in den anonymen Modus."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το διακριτικό δεν ισχύει πλέον: διαγράφηκε ή διαγράφηκε ο λογαριασμός σας. Δημιουργήστε νέο διακριτικό στην πύλη και αποθηκεύστε το στο Ρυθμίσεις › Λογαριασμός VPN-over-DNS, ή περάστε σε ανώνυμη λειτουργία."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+          }
+        },
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este token ya no es válido: se eliminó, o se eliminó tu cuenta. Crea un token nuevo en el portal y guárdalo en Ajustes › Cuenta VPN-over-DNS, o pasa al modo anónimo."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este token ya no es válido: se eliminó, o se eliminó tu cuenta. Crea un token nuevo en el portal y guárdalo en Ajustes › Cuenta VPN-over-DNS, o pasa al modo anónimo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä tunnus ei ole enää voimassa: se on poistettu, tai tilisi on poistettu. Luo portaalissa uusi tunnus ja tallenna se kohtaan Asetukset › VPN-over-DNS-tili, tai siirry anonyymiin tilaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ ટોકન હવે માન્ય નથી: તે કાઢી નાખવામાં આવ્યું છે, અથવા તમારું ખાતું કાઢી નાખવામાં આવ્યું છે. પોર્ટલ પર નવું ટોકન બનાવો અને તેને સેટિંગ્સ › VPN-over-DNS ખાતું માં સાચવો, અથવા અનામી મોડ પર જાઓ."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האסימון הזה אינו תקף עוד: הוא נמחק, או שהחשבון שלך נמחק. צרו אסימון חדש בפורטל ושמרו אותו בהגדרות › חשבון VPN-over-DNS, או עברו למצב אנונימי."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह टोकन अब मान्य नहीं है: इसे हटा दिया गया है, या आपका खाता हटा दिया गया है। पोर्टल पर नया टोकन बनाएँ और उसे सेटिंग › VPN-over-DNS खाता में सहेजें, या अनाम मोड पर जाएँ।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ovaj token više nije valjan: izbrisan je ili je izbrisan vaš račun. Izradite novi token na portalu i spremite ga u Postavke › VPN-over-DNS račun ili prijeđite u anonimni način."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez a token már nem érvényes: törölték, vagy törölték a fiókját. Hozzon létre új tokent a portálon, és mentse el itt: Beállítások › VPN-over-DNS-fiók, vagy váltson névtelen módra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token ini sudah tidak berlaku: token telah dihapus, atau akun Anda telah dihapus. Buat token baru di portal dan simpan di Pengaturan › Akun VPN-over-DNS, atau beralih ke mode anonim."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo token non è più valido: è stato eliminato, oppure è stato eliminato il tuo account. Crea un nuovo token sul portale e salvalo in Impostazioni › Account VPN-over-DNS, oppure passa alla modalità anonima."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このトークンは無効になりました。削除されたか、アカウントが削除されています。ポータルで新しいトークンを作成して「設定 › VPN-over-DNSアカウント」に保存するか、匿名モードに切り替えてください。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಈ ಟೋಕನ್ ಇನ್ನು ಮುಂದೆ ಮಾನ್ಯವಲ್ಲ: ಅದನ್ನು ಅಳಿಸಲಾಗಿದೆ, ಅಥವಾ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ. ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಹೊಸ ಟೋಕನ್ ರಚಿಸಿ ಮತ್ತು ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು › VPN-over-DNS ಖಾತೆ ನಲ್ಲಿ ಉಳಿಸಿ, ಅಥವಾ ಅನಾಮಧೇಯ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 토큰은 더 이상 유효하지 않습니다. 토큰이 삭제되었거나 계정이 삭제되었습니다. 포털에서 새 토큰을 만들어 설정 › VPN-over-DNS 계정에 저장하거나 익명 모드로 전환하세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഈ ടോക്കൺ ഇനി സാധുവല്ല: അത് ഇല്ലാതാക്കി, അല്ലെങ്കിൽ നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കി. പോർട്ടലിൽ പുതിയ ടോക്കൺ സൃഷ്ടിച്ച് ക്രമീകരണങ്ങൾ › VPN-over-DNS അക്കൗണ്ട്-ൽ സംരക്ഷിക്കുക, അല്ലെങ്കിൽ അജ്ഞാത മോഡിലേക്ക് മാറുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हे टोकन आता वैध नाही: ते हटवले गेले आहे, किंवा तुमचे खाते हटवले गेले आहे. पोर्टलवर नवीन टोकन तयार करा आणि ते सेटिंग्ज › VPN-over-DNS खाते मध्ये जतन करा, किंवा अनामिक मोडवर जा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token ini tidak sah lagi: ia telah dipadam, atau akaun anda telah dipadam. Cipta token baharu di portal dan simpan dalam Tetapan › Akaun VPN-over-DNS, atau tukar ke mod tanpa nama."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette tokenet er ikke lenger gyldig: det er slettet, eller kontoen din er slettet. Opprett et nytt token på portalen og lagre det under Innstillinger › VPN-over-DNS-konto, eller bytt til anonym modus."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit token is niet meer geldig: het is verwijderd, of je account is verwijderd. Maak een nieuw token aan op het portaal en sla het op in Instellingen › VPN-over-DNS-account, of schakel over naar de anonieme modus."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଏହି ଟୋକେନ୍ ଆଉ ବୈଧ ନୁହେଁ: ଏହାକୁ ବିଲୋପ କରାଯାଇଛି, କିମ୍ବା ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବିଲୋପ କରାଯାଇଛି। ପୋର୍ଟାଲରେ ଏକ ନୂଆ ଟୋକେନ୍ ତିଆରି କରି ସେଟିଂସ୍ › VPN-over-DNS ଆକାଉଣ୍ଟ ରେ ସେଭ୍ କରନ୍ତୁ, କିମ୍ବା ଅଜ୍ଞାତ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਹ ਟੋਕਨ ਹੁਣ ਵੈਧ ਨਹੀਂ ਹੈ: ਇਸਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ, ਜਾਂ ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਪੋਰਟਲ ’ਤੇ ਨਵਾਂ ਟੋਕਨ ਬਣਾਓ ਅਤੇ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ › VPN-over-DNS ਖਾਤਾ ਵਿੱਚ ਸੰਭਾਲੋ, ਜਾਂ ਗੁਮਨਾਮ ਮੋਡ ’ਤੇ ਜਾਓ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten token nie jest już ważny: został usunięty lub usunięto Twoje konto. Utwórz nowy token w portalu i zapisz go w Ustawienia › Konto VPN-over-DNS albo przejdź do trybu anonimowego."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este token não é mais válido: ele foi excluído, ou sua conta foi excluída. Crie um novo token no portal e salve-o em Ajustes › Conta VPN-over-DNS, ou passe para o modo anônimo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest token nu mai este valabil: a fost șters sau contul dvs. a fost șters. Creați un token nou pe portal și salvați-l în Setări › Cont VPN-over-DNS sau treceți în modul anonim."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот токен больше не действует: он удалён, или удалена ваша учётная запись. Создайте новый токен на портале и сохраните его в разделе Настройки › Учётная запись VPN-over-DNS или перейдите в анонимный режим."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento token už nie je platný: bol odstránený, alebo bol odstránený váš účet. Vytvorte na portáli nový token a uložte ho v Nastavenia › Účet VPN-over-DNS, alebo prejdite do anonymného režimu."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta žeton ni več veljaven: izbrisan je bil ali pa je bil izbrisan vaš račun. Na portalu ustvarite nov žeton in ga shranite v Nastavitve › Račun VPN-over-DNS ali preklopite v anonimni način."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här token är inte längre giltig: den har tagits bort, eller så har ditt konto tagits bort. Skapa en ny token på portalen och spara den under Inställningar › VPN-over-DNS-konto, eller byt till anonymt läge."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இந்த டோக்கன் இனி செல்லாது: அது நீக்கப்பட்டது, அல்லது உங்கள் கணக்கு நீக்கப்பட்டது. போர்ட்டலில் புதிய டோக்கனை உருவாக்கி அமைப்புகள் › VPN-over-DNS கணக்கு இல் சேமிக்கவும், அல்லது அநாமதேய பயன்முறைக்கு மாறவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ టోకెన్ ఇకపై చెల్లదు: అది తొలగించబడింది, లేదా మీ ఖాతా తొలగించబడింది. పోర్టల్‌లో కొత్త టోకెన్‌ను సృష్టించి సెట్టింగ్‌లు › VPN-over-DNS ఖాతాలో సేవ్ చేయండి, లేదా అనామక మోడ్‌కు మారండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โทเค็นนี้ใช้ไม่ได้แล้ว: ถูกลบไปแล้ว หรือบัญชีของคุณถูกลบ สร้างโทเค็นใหม่ในพอร์ทัลแล้วบันทึกไว้ใน การตั้งค่า › บัญชี VPN-over-DNS หรือเปลี่ยนเป็นโหมดไม่ระบุตัวตน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu belirteç artık geçerli değil: silinmiş veya hesabınız silinmiş. Portalda yeni bir belirteç oluşturup Ayarlar › VPN-over-DNS hesabı bölümüne kaydedin ya da anonim moda geçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей токен більше не дійсний: його видалено, або видалено ваш обліковий запис. Створіть новий токен на порталі та збережіть його в розділі Налаштування › Обліковий запис VPN-over-DNS або перейдіть в анонімний режим."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہ ٹوکن اب درست نہیں: اسے حذف کر دیا گیا ہے، یا آپ کا اکاؤنٹ حذف کر دیا گیا ہے۔ پورٹل پر نیا ٹوکن بنائیں اور اسے ترتیبات › VPN-over-DNS اکاؤنٹ میں محفوظ کریں، یا گمنام موڈ پر جائیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã thông báo này không còn hợp lệ: nó đã bị xóa, hoặc tài khoản của bạn đã bị xóa. Hãy tạo mã thông báo mới trên cổng thông tin và lưu vào Cài đặt › Tài khoản VPN-over-DNS, hoặc chuyển sang chế độ ẩn danh."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此令牌已失效：它已被删除，或您的账户已被删除。请在门户网站上创建新令牌并保存到“设置 › VPN-over-DNS 账户”，或切换到匿名模式。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此權杖已失效：它已被刪除，或您的帳號已被刪除。請在入口網站建立新權杖並儲存到「設定 › VPN-over-DNS 帳號」，或切換到匿名模式。"
+          }
+        }
+      }
+    },
     "Changer": {
       "extractionState": "manual",
       "localizations": {
@@ -42316,6 +42615,305 @@
           "stringUnit": {
             "state": "translated",
             "value": "權杖無效：權杖以 vod3_ 開頭，由入口網站核發"
+          }
+        }
+      }
+    },
+    "Jeton refusé": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم رفض الرمز"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "টোকেন প্রত্যাখ্যাত"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testimoni rebutjat"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token odmítnut"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token afvist"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token abgelehnt"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το διακριτικό απορρίφθηκε"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token refused"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token refused"
+          }
+        },
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token refused"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token refused"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token rechazado"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token rechazado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunnus hylätty"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeton refusé"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeton refusé"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ટોકન નકારાયું"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האסימון נדחה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टोकन अस्वीकृत"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token odbijen"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token elutasítva"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token ditolak"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token rifiutato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トークンが拒否されました"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಟೋಕನ್ ನಿರಾಕರಿಸಲಾಗಿದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "토큰 거부됨"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ടോക്കൺ നിരസിച്ചു"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टोकन नाकारले"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token ditolak"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token avvist"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token geweigerd"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଟୋକେନ୍ ପ୍ରତ୍ୟାଖ୍ୟାତ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਟੋਕਨ ਰੱਦ ਕੀਤਾ ਗਿਆ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token odrzucony"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token recusado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token refuzat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Токен отклонён"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token odmietnutý"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žeton zavrnjen"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token nekad"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "டோக்கன் மறுக்கப்பட்டது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "టోకెన్ తిరస్కరించబడింది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โทเค็นถูกปฏิเสธ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirteç reddedildi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Токен відхилено"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ٹوکن مسترد"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã thông báo bị từ chối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "令牌被拒绝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "權杖遭拒"
           }
         }
       }

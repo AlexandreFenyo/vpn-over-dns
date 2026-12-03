@@ -17,6 +17,8 @@ pub const FLAG_PACKET: u8 = 1;
 
 pub const RC_OK: u8 = 0;
 pub const RC_BAD_SESSION: u8 = 1;
+pub const RC_AUTH_FAILED: u8 = 3;
+pub const RC_DENIED: u8 = 4;
 pub const RC_EXPIRED: u8 = 7;
 pub const RC_QUOTA: u8 = 8;
 const RC_NAMES: [&str; 9] = [

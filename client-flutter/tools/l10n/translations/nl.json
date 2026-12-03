@@ -401,5 +401,7 @@
 "iosFilesPath": "Bestanden › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Directe SSH-verbindingen en tunnels kunnen machines op het lokale netwerk benaderen.",
 "emptyHostsPlus": "Voeg een host toe met +.",
-"openPortal": "Inloggen of een account aanmaken"
+"openPortal": "Inloggen of een account aanmaken",
+"tokenRefusedTitle": "Token geweigerd",
+"tokenRefused": "Dit token is niet meer geldig: het is verwijderd, of je account is verwijderd. Maak een nieuw token aan op het portaal en sla het op in Instellingen › VPN-over-DNS-account, of schakel over naar de anonieme modus."
 }

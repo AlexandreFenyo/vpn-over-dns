@@ -329,6 +329,13 @@ class AppLocalizationsHr extends AppLocalizations {
   String get openPortal => 'Prijavite se ili izradite račun';
 
   @override
+  String get tokenRefusedTitle => 'Token odbijen';
+
+  @override
+  String get tokenRefused =>
+      'Ovaj token više nije valjan: izbrisan je ili je izbrisan vaš račun. Izradite novi token na portalu i spremite ga u Postavke › VPN-over-DNS račun ili prijeđite u anonimni način.';
+
+  @override
   String get anonInfo =>
       'Anonimno isprobavanje otvara sesiju od 2 minute prema portu 22 računala po vašem izboru. Besplatan račun uklanja ta ograničenja.';
 

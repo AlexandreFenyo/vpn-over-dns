@@ -401,5 +401,7 @@
 "iosFilesPath": "Files › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Direct SSH connections and tunnels can target machines on the local network.",
 "emptyHostsPlus": "Add a host with +.",
-"openPortal": "Sign in or create an account"
+"openPortal": "Sign in or create an account",
+"tokenRefusedTitle": "Token refused",
+"tokenRefused": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
 }

@@ -733,6 +733,18 @@ abstract class AppLocalizations {
   /// **'Se connecter ou créer un compte'**
   String get openPortal;
 
+  /// notification title: the server refused the API token
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeton refusé'**
+  String get tokenRefusedTitle;
+
+  /// use the translated names of the Settings tab and of the VPN-over-DNS account card
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme.'**
+  String get tokenRefused;
+
   /// No description provided for @anonInfo.
   ///
   /// In fr, this message translates to:

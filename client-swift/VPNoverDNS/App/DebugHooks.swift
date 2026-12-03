@@ -7,12 +7,17 @@ import SwiftUI
 ///   VOD_TYPE=text                      typed in that terminal once open ("\n" for Enter), VOD_TYPE_WAIT seconds after (default 3)
 ///   VOD_SHOTS=dir                      macOS: PNG of the window every VOD_SHOT_EVERY seconds (default 4), VOD_SHOT_COUNT times (6)
 ///   VOD_TAB=hosts|tunnels|settings|log selects a tab at launch
+///   VOD_TOKEN=vod3_...                 saves this token and leaves the anonymous mode (empty: removes the token)
 @MainActor
 enum DebugHooks {
     static var env: [String: String] { ProcessInfo.processInfo.environment }
     static var acceptHostKeys: Bool { env["VOD_ACCEPT_HOSTKEYS"] == "1" }
 
     static func run(_ app: AppState) {
+        if let t = env["VOD_TOKEN"] {
+            if !t.isEmpty { app.settings.anonymous = false }
+            app.setToken(t)
+        }
         if let tab = env["VOD_TAB"] { app.tab = tab }
         if env["VOD_CONNECT"] == "1" { app.connectNow() }
         if let spec = env["VOD_TEST_HOST"] {

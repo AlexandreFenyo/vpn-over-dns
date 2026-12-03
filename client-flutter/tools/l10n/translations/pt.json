@@ -401,5 +401,7 @@
 "iosFilesPath": "Arquivos › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "As conexões SSH diretas e os túneis podem visar máquinas da rede local.",
 "emptyHostsPlus": "Adicione um host com +.",
-"openPortal": "Entrar ou criar uma conta"
+"openPortal": "Entrar ou criar uma conta",
+"tokenRefusedTitle": "Token recusado",
+"tokenRefused": "Este token não é mais válido: ele foi excluído, ou sua conta foi excluída. Crie um novo token no portal e salve-o em Ajustes › Conta VPN-over-DNS, ou passe para o modo anônimo."
 }

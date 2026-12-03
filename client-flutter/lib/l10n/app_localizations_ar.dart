@@ -333,6 +333,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openPortal => 'تسجيل الدخول أو إنشاء حساب';
 
   @override
+  String get tokenRefusedTitle => 'تم رفض الرمز';
+
+  @override
+  String get tokenRefused =>
+      'لم يعد هذا الرمز صالحًا: فقد حُذف، أو حُذف حسابك. أنشئ رمزًا جديدًا على البوابة ثم احفظه في الإعدادات › حساب VPN-over-DNS، أو انتقل إلى الوضع المجهول.';
+
+  @override
   String get anonInfo =>
       'تفتح التجربة المجهولة جلسة مدتها دقيقتان إلى المنفذ 22 للجهاز الذي تختاره. الحساب المجاني يرفع هذه القيود.';
 

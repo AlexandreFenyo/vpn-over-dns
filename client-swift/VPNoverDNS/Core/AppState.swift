@@ -128,6 +128,10 @@ final class AppState {
 
     /// The user pressed Disconnect: terminals do not reconnect by themselves.
     var disconnectedByUser = false
+    /// The server refused the token (deleted, or account deleted): no automatic retry until the token changes or a session opens.
+    var tokenRefused = false
+    /// Wording of the core (HELLO refused) and of the server (BYE after a revocation).
+    static func isTokenRefusal(_ reason: String) -> Bool { reason.contains("token revoked") || reason.contains("token unknown") }
     private var reopenAfterClose = false
     private var streamsBeforeClose = 0
     private var waitingForwards: [String: CheckedContinuation<Int, Error>] = [:]
@@ -245,6 +249,7 @@ final class AppState {
     func setToken(_ value: String?) {
         let v = value?.trimmed ?? ""
         token = v.isEmpty ? nil : v
+        tokenRefused = false
         Secrets.write(Secrets.token, token)
         applySettings()
     }
@@ -498,6 +503,7 @@ final class AppState {
         case let .sessionOpened(sid, anonymous, lifetime, ports):
             withAnimation(.smooth) { session = .open }
             disconnectedByUser = false
+            tokenRefused = false
             sessionId = sid
             sessionStart = Date()
             anonymousSession = anonymous
@@ -517,7 +523,11 @@ final class AppState {
             }
             log(error ? L("Échec de la session : \(reason)") : L("Session fermée : \(reason)"), error ? .error : .info)
             let byUser = reason == "disconnected" || reason.hasPrefix("no connection for")
-            if !byUser && anonymousSession && reason.contains("expired") {
+            if Self.isTokenRefusal(reason) {
+                tokenRefused = true
+                log(L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."), .error)
+                notify("token", L("Jeton refusé"), L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."))
+            } else if !byUser && anonymousSession && reason.contains("expired") {
                 log(L("Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS pour des sessions sans limite."), .warn)
                 notify("session", L("Session anonyme terminée"),
                        L("Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite."))

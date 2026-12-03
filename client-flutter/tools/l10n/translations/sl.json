@@ -401,5 +401,7 @@
 "iosFilesPath": "Datoteke › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Neposredne povezave SSH in tuneli lahko ciljajo na računalnike v lokalnem omrežju.",
 "emptyHostsPlus": "Dodajte gostitelja s +.",
-"openPortal": "Prijava ali ustvarjanje računa"
+"openPortal": "Prijava ali ustvarjanje računa",
+"tokenRefusedTitle": "Žeton zavrnjen",
+"tokenRefused": "Ta žeton ni več veljaven: izbrisan je bil ali pa je bil izbrisan vaš račun. Na portalu ustvarite nov žeton in ga shranite v Nastavitve › Račun VPN-over-DNS ali preklopite v anonimni način."
 }

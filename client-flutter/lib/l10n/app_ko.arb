@@ -91,6 +91,8 @@
   "apiToken": "API 토큰",
   "noTokenYet": "아직 토큰이 없나요? Google 계정으로 포털 https://www.vpnoverdns.com 에 로그인하세요.",
   "openPortal": "로그인 또는 계정 만들기",
+  "tokenRefusedTitle": "토큰 거부됨",
+  "tokenRefused": "이 토큰은 더 이상 유효하지 않습니다. 토큰이 삭제되었거나 계정이 삭제되었습니다. 포털에서 새 토큰을 만들어 설정 › VPN-over-DNS 계정에 저장하거나 익명 모드로 전환하세요.",
   "anonInfo": "익명 체험은 원하는 컴퓨터의 포트 22로 2분간 세션을 엽니다. 무료 계정을 만들면 이 제한이 해제됩니다.",
   "pathTest": "DNS 경로 테스트",
   "inProgress": "진행 중…",

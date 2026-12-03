@@ -91,6 +91,8 @@
   "apiToken": "Token API",
   "noTokenYet": "Non hai ancora un token? Accedi al portale https://www.vpnoverdns.com con Google.",
   "openPortal": "Accedi o crea un account",
+  "tokenRefusedTitle": "Token rifiutato",
+  "tokenRefused": "Questo token non è più valido: è stato eliminato, oppure è stato eliminato il tuo account. Crea un nuovo token sul portale e salvalo in Impostazioni › Account VPN-over-DNS, oppure passa alla modalità anonima.",
   "anonInfo": "La prova anonima apre una sessione di 2 minuti verso la porta 22 della macchina che preferisci. Un account gratuito toglie questi limiti.",
   "pathTest": "Test del percorso DNS",
   "inProgress": "in corso…",

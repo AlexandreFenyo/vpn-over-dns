@@ -401,5 +401,7 @@
 "iosFilesPath": "Tiedostot › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Suorat SSH-yhteydet ja tunnelit voivat kohdistua paikallisverkon koneisiin.",
 "emptyHostsPlus": "Lisää isäntä +-painikkeella.",
-"openPortal": "Kirjaudu sisään tai luo tili"
+"openPortal": "Kirjaudu sisään tai luo tili",
+"tokenRefusedTitle": "Tunnus hylätty",
+"tokenRefused": "Tämä tunnus ei ole enää voimassa: se on poistettu, tai tilisi on poistettu. Luo portaalissa uusi tunnus ja tallenna se kohtaan Asetukset › VPN-over-DNS-tili, tai siirry anonyymiin tilaan."
 }

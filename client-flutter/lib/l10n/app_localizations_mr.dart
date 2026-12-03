@@ -329,6 +329,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get openPortal => 'साइन इन करा किंवा खाते तयार करा';
 
   @override
+  String get tokenRefusedTitle => 'टोकन नाकारले';
+
+  @override
+  String get tokenRefused =>
+      'हे टोकन आता वैध नाही: ते हटवले गेले आहे, किंवा तुमचे खाते हटवले गेले आहे. पोर्टलवर नवीन टोकन तयार करा आणि ते सेटिंग्ज › VPN-over-DNS खाते मध्ये जतन करा, किंवा अनामिक मोडवर जा.';
+
+  @override
   String get anonInfo =>
       'अनामिक चाचणी तुम्ही निवडलेल्या मशीनच्या पोर्ट 22 वर 2 मिनिटांचे सत्र उघडते. मोफत खाते या मर्यादा काढून टाकते.';
 

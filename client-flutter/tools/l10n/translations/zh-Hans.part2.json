@@ -243,5 +243,7 @@
 "iosFilesPath": "文件 › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "直连 SSH 连接和隧道可以访问本地网络中的机器。",
 "emptyHostsPlus": "点按 + 添加主机。",
-"openPortal": "登录或创建账户"
+"openPortal": "登录或创建账户",
+"tokenRefusedTitle": "令牌被拒绝",
+"tokenRefused": "此令牌已失效：它已被删除，或您的账户已被删除。请在门户网站上创建新令牌并保存到“设置 › VPN-over-DNS 账户”，或切换到匿名模式。"
 }

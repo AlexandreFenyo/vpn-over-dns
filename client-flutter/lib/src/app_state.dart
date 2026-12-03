@@ -234,6 +234,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> setToken(String? value) async {
     token = (value == null || value.trim().isEmpty) ? null : value.trim();
+    tokenRefused = false;
     await Secrets.write(Secrets.token, token);
     await applySettings();
   }
@@ -241,6 +242,12 @@ class AppState extends ChangeNotifier {
   /// The user pressed Disconnect: terminals do not reconnect by themselves (until the next connection the user asks
   /// for, or the next session).
   bool disconnectedByUser = false;
+
+  /// The server refused the token (deleted, or account deleted): no automatic retry until the token changes or a session opens.
+  bool tokenRefused = false;
+
+  /// Wording of the core (HELLO refused) and of the server (BYE after a revocation).
+  static bool isTokenRefusal(String reason) => reason.contains('token revoked') || reason.contains('token unknown');
 
   void connectNow() {
     disconnectedByUser = false;
@@ -462,6 +469,7 @@ class AppState extends ChangeNotifier {
       case vod.UiEvent_SessionOpened(:final sessionId, :final anonymous, :final lifetimeSeconds, :final allowedPorts):
         session = SessionState.open;
         disconnectedByUser = false;
+        tokenRefused = false;
         this.sessionId = sessionId;
         sessionStart = DateTime.now();
         anonymousSession = anonymous;
@@ -483,7 +491,11 @@ class AppState extends ChangeNotifier {
         }
         log(error ? tr.logSessionFailed(reason) : tr.logSessionClosed(reason), error ? LogKind.error : LogKind.info);
         final byUser = reason == 'disconnected' || reason.startsWith('no connection for');
-        if (!byUser && anonymousSession && reason.contains('expired')) {
+        if (isTokenRefusal(reason)) {
+          tokenRefused = true;
+          log(tr.tokenRefused, LogKind.error);
+          notifier?.call('token', tr.tokenRefusedTitle, tr.tokenRefused);
+        } else if (!byUser && anonymousSession && reason.contains('expired')) {
           log(tr.logAnonEnded, LogKind.warn);
           notifier?.call('session', tr.notifAnonEndedTitle, tr.notifAnonEndedBody);
         } else if (!byUser) {

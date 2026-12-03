@@ -331,6 +331,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get openPortal => 'Přihlásit se nebo vytvořit účet';
 
   @override
+  String get tokenRefusedTitle => 'Token odmítnut';
+
+  @override
+  String get tokenRefused =>
+      'Tento token již není platný: byl smazán, nebo byl smazán váš účet. Vytvořte na portálu nový token a uložte jej v Nastavení › Účet VPN-over-DNS, nebo přejděte do anonymního režimu.';
+
+  @override
   String get anonInfo =>
       'Anonymní zkouška otevře 2minutovou relaci na port 22 stroje podle vašeho výběru. Bezplatný účet tato omezení odstraní.';
 

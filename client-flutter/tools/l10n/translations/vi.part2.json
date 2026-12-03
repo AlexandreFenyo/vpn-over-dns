@@ -213,5 +213,7 @@
 "iosFilesPath": "Tệp › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Các kết nối SSH trực tiếp và các đường hầm có thể nhắm tới các máy trong mạng cục bộ.",
 "emptyHostsPlus": "Hãy thêm một máy chủ bằng +.",
-"openPortal": "Đăng nhập hoặc tạo tài khoản"
+"openPortal": "Đăng nhập hoặc tạo tài khoản",
+"tokenRefusedTitle": "Mã thông báo bị từ chối",
+"tokenRefused": "Mã thông báo này không còn hợp lệ: nó đã bị xóa, hoặc tài khoản của bạn đã bị xóa. Hãy tạo mã thông báo mới trên cổng thông tin và lưu vào Cài đặt › Tài khoản VPN-over-DNS, hoặc chuyển sang chế độ ẩn danh."
 }

@@ -243,5 +243,7 @@
 "iosFilesPath": "파일 › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "직접 SSH 연결과 터널은 로컬 네트워크의 컴퓨터를 대상으로 할 수 있습니다.",
 "emptyHostsPlus": "+로 호스트를 추가하세요.",
-"openPortal": "로그인 또는 계정 만들기"
+"openPortal": "로그인 또는 계정 만들기",
+"tokenRefusedTitle": "토큰 거부됨",
+"tokenRefused": "이 토큰은 더 이상 유효하지 않습니다. 토큰이 삭제되었거나 계정이 삭제되었습니다. 포털에서 새 토큰을 만들어 설정 › VPN-over-DNS 계정에 저장하거나 익명 모드로 전환하세요."
 }

@@ -332,6 +332,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openPortal => 'Iniciar sesión o crear una cuenta';
 
   @override
+  String get tokenRefusedTitle => 'Token rechazado';
+
+  @override
+  String get tokenRefused =>
+      'Este token ya no es válido: se eliminó, o se eliminó tu cuenta. Crea un token nuevo en el portal y guárdalo en Ajustes › Cuenta VPN-over-DNS, o pasa al modo anónimo.';
+
+  @override
   String get anonInfo =>
       'La prueba anónima abre una sesión de 2 minutos hacia el puerto 22 de la máquina que quieras. Una cuenta gratuita elimina estos límites.';
 
@@ -1735,6 +1742,13 @@ class AppLocalizationsEsMx extends AppLocalizationsEs {
 
   @override
   String get openPortal => 'Iniciar sesión o crear una cuenta';
+
+  @override
+  String get tokenRefusedTitle => 'Token rechazado';
+
+  @override
+  String get tokenRefused =>
+      'Este token ya no es válido: se eliminó, o se eliminó tu cuenta. Crea un token nuevo en el portal y guárdalo en Ajustes › Cuenta VPN-over-DNS, o pasa al modo anónimo.';
 
   @override
   String get anonInfo =>

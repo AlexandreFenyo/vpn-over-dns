@@ -328,6 +328,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get openPortal => 'התחברות או יצירת חשבון';
 
   @override
+  String get tokenRefusedTitle => 'האסימון נדחה';
+
+  @override
+  String get tokenRefused =>
+      'האסימון הזה אינו תקף עוד: הוא נמחק, או שהחשבון שלך נמחק. צרו אסימון חדש בפורטל ושמרו אותו בהגדרות › חשבון VPN-over-DNS, או עברו למצב אנונימי.';
+
+  @override
   String get anonInfo =>
       'הניסיון האנונימי פותח הפעלה של 2 דקות ליציאה 22 של המחשב לפי בחירתכם. חשבון חינמי מסיר את ההגבלות.';
 

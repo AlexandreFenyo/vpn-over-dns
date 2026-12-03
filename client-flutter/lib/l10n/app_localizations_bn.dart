@@ -328,6 +328,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get openPortal => 'সাইন ইন করুন বা অ্যাকাউন্ট তৈরি করুন';
 
   @override
+  String get tokenRefusedTitle => 'টোকেন প্রত্যাখ্যাত';
+
+  @override
+  String get tokenRefused =>
+      'এই টোকেনটি আর বৈধ নয়: এটি মুছে ফেলা হয়েছে, অথবা আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে। পোর্টালে একটি নতুন টোকেন তৈরি করুন এবং সেটিংস › VPN-over-DNS অ্যাকাউন্ট-এ সংরক্ষণ করুন, অথবা বেনামী মোডে যান।';
+
+  @override
   String get anonInfo =>
       'বেনামি পরীক্ষা আপনার পছন্দের মেশিনের পোর্ট ২২-এ ২ মিনিটের একটি সেশন খোলে। একটি বিনামূল্যের অ্যাকাউন্ট এই সীমা তুলে দেয়।';
 

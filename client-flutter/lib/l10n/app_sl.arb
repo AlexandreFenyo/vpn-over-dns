@@ -91,6 +91,8 @@
   "apiToken": "Žeton API",
   "noTokenYet": "Še nimate žetona? Prijavite se na portal https://www.vpnoverdns.com z Googlom.",
   "openPortal": "Prijava ali ustvarjanje računa",
+  "tokenRefusedTitle": "Žeton zavrnjen",
+  "tokenRefused": "Ta žeton ni več veljaven: izbrisan je bil ali pa je bil izbrisan vaš račun. Na portalu ustvarite nov žeton in ga shranite v Nastavitve › Račun VPN-over-DNS ali preklopite v anonimni način.",
   "anonInfo": "Anonimni preizkus odpre 2-minutno sejo do vrat 22 izbranega računalnika. Brezplačen račun odpravi te omejitve.",
   "pathTest": "Preizkus poti DNS",
   "inProgress": "v teku…",

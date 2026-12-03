@@ -329,6 +329,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get openPortal => 'Log masuk atau cipta akaun';
 
   @override
+  String get tokenRefusedTitle => 'Token ditolak';
+
+  @override
+  String get tokenRefused =>
+      'Token ini tidak sah lagi: ia telah dipadam, atau akaun anda telah dipadam. Cipta token baharu di portal dan simpan dalam Tetapan › Akaun VPN-over-DNS, atau tukar ke mod tanpa nama.';
+
+  @override
   String get anonInfo =>
       'Percubaan tanpa nama membuka sesi 2 minit ke port 22 mesin pilihan anda. Akaun percuma menghapuskan had ini.';
 

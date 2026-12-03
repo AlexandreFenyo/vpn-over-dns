@@ -331,6 +331,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get openPortal => 'Увійти або створити обліковий запис';
 
   @override
+  String get tokenRefusedTitle => 'Токен відхилено';
+
+  @override
+  String get tokenRefused =>
+      'Цей токен більше не дійсний: його видалено, або видалено ваш обліковий запис. Створіть новий токен на порталі та збережіть його в розділі Налаштування › Обліковий запис VPN-over-DNS або перейдіть в анонімний режим.';
+
+  @override
   String get anonInfo =>
       'Анонімна проба відкриває 2-хвилинну сесію на порт 22 обраної вами машини. Безкоштовний обліковий запис знімає ці обмеження.';
 

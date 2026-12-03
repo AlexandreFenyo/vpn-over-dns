@@ -91,6 +91,8 @@
   "apiToken": "API token",
   "noTokenYet": "Još nemate token? Prijavite se na portal https://www.vpnoverdns.com putem Googlea.",
   "openPortal": "Prijavite se ili izradite račun",
+  "tokenRefusedTitle": "Token odbijen",
+  "tokenRefused": "Ovaj token više nije valjan: izbrisan je ili je izbrisan vaš račun. Izradite novi token na portalu i spremite ga u Postavke › VPN-over-DNS račun ili prijeđite u anonimni način.",
   "anonInfo": "Anonimno isprobavanje otvara sesiju od 2 minute prema portu 22 računala po vašem izboru. Besplatan račun uklanja ta ograničenja.",
   "pathTest": "Test DNS puta",
   "inProgress": "u tijeku…",

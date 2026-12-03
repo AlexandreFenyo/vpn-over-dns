@@ -137,6 +137,11 @@ E('noTokenYet', 'Pas encore de jeton ? Connectez-vous au portail https://www.vpn
   note='keep the URL unchanged')
 E('openPortal', 'Se connecter ou créer un compte', sw=True,
   note='button: opens the web portal (sign-in with Google) where the user creates an account and API tokens')
+E('tokenRefusedTitle', 'Jeton refusé', sw=True, note='notification title: the server refused the API token')
+E('tokenRefused',
+  'Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, '
+  'puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme.', sw=True,
+  note='use the translated names of the Settings tab and of the VPN-over-DNS account card')
 E('anonInfo',
   'L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. '
   'Un compte gratuit lève ces limites.', sw=True)

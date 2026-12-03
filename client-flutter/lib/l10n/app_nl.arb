@@ -91,6 +91,8 @@
   "apiToken": "API-token",
   "noTokenYet": "Nog geen token? Log met Google in op het portaal https://www.vpnoverdns.com.",
   "openPortal": "Inloggen of een account aanmaken",
+  "tokenRefusedTitle": "Token geweigerd",
+  "tokenRefused": "Dit token is niet meer geldig: het is verwijderd, of je account is verwijderd. Maak een nieuw token aan op het portaal en sla het op in Instellingen › VPN-over-DNS-account, of schakel over naar de anonieme modus.",
   "anonInfo": "De anonieme proef opent een sessie van 2 minuten naar poort 22 van een machine naar keuze. Een gratis account heft deze beperkingen op.",
   "pathTest": "Test van het DNS-pad",
   "inProgress": "bezig…",

@@ -401,5 +401,7 @@
 "iosFilesPath": "Datoteke › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Izravne SSH veze i tuneli mogu ciljati računala na lokalnoj mreži.",
 "emptyHostsPlus": "Dodajte host pomoću +.",
-"openPortal": "Prijavite se ili izradite račun"
+"openPortal": "Prijavite se ili izradite račun",
+"tokenRefusedTitle": "Token odbijen",
+"tokenRefused": "Ovaj token više nije valjan: izbrisan je ili je izbrisan vaš račun. Izradite novi token na portalu i spremite ga u Postavke › VPN-over-DNS račun ili prijeđite u anonimni način."
 }

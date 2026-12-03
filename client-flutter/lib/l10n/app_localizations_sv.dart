@@ -329,6 +329,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get openPortal => 'Logga in eller skapa ett konto';
 
   @override
+  String get tokenRefusedTitle => 'Token nekad';
+
+  @override
+  String get tokenRefused =>
+      'Den här token är inte längre giltig: den har tagits bort, eller så har ditt konto tagits bort. Skapa en ny token på portalen och spara den under Inställningar › VPN-over-DNS-konto, eller byt till anonymt läge.';
+
+  @override
   String get anonInfo =>
       'Den anonyma provperioden öppnar en session på 2 minuter till port 22 på valfri maskin. Ett gratis konto tar bort dessa begränsningar.';
 

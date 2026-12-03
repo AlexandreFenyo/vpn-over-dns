@@ -91,6 +91,8 @@
   "apiToken": "Token d’API",
   "noTokenYet": "Encara no teniu cap token? Inicieu la sessió al portal https://www.vpnoverdns.com amb Google.",
   "openPortal": "Inicia la sessió o crea un compte",
+  "tokenRefusedTitle": "Testimoni rebutjat",
+  "tokenRefused": "Aquest testimoni ja no és vàlid: s’ha suprimit, o s’ha suprimit el vostre compte. Creeu-ne un de nou al portal i deseu-lo a Ajustos › Compte de VPN-over-DNS, o passeu al mode anònim.",
   "anonInfo": "La prova anònima obre una sessió de 2 minuts cap al port 22 de la màquina que trieu. Un compte gratuït elimina aquests límits.",
   "pathTest": "Prova del camí DNS",
   "inProgress": "en curs…",

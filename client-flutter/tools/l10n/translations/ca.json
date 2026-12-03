@@ -401,5 +401,7 @@
 "iosFilesPath": "Fitxers › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Les connexions SSH directes i els túnels poden apuntar a màquines de la xarxa local.",
 "emptyHostsPlus": "Afegiu un amfitrió amb +.",
-"openPortal": "Inicia la sessió o crea un compte"
+"openPortal": "Inicia la sessió o crea un compte",
+"tokenRefusedTitle": "Testimoni rebutjat",
+"tokenRefused": "Aquest testimoni ja no és vàlid: s’ha suprimit, o s’ha suprimit el vostre compte. Creeu-ne un de nou al portal i deseu-lo a Ajustos › Compte de VPN-over-DNS, o passeu al mode anònim."
 }

@@ -330,6 +330,13 @@ class AppLocalizationsOr extends AppLocalizations {
   String get openPortal => 'ସାଇନ୍ ଇନ୍ କରନ୍ତୁ କିମ୍ବା ଆକାଉଣ୍ଟ ତିଆରି କରନ୍ତୁ';
 
   @override
+  String get tokenRefusedTitle => 'ଟୋକେନ୍ ପ୍ରତ୍ୟାଖ୍ୟାତ';
+
+  @override
+  String get tokenRefused =>
+      'ଏହି ଟୋକେନ୍ ଆଉ ବୈଧ ନୁହେଁ: ଏହାକୁ ବିଲୋପ କରାଯାଇଛି, କିମ୍ବା ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବିଲୋପ କରାଯାଇଛି। ପୋର୍ଟାଲରେ ଏକ ନୂଆ ଟୋକେନ୍ ତିଆରି କରି ସେଟିଂସ୍ › VPN-over-DNS ଆକାଉଣ୍ଟ ରେ ସେଭ୍ କରନ୍ତୁ, କିମ୍ବା ଅଜ୍ଞାତ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ।';
+
+  @override
   String get anonInfo =>
       'ଅଜ୍ଞାତ ଟ୍ରାଏଲ୍ ଆପଣ ବାଛିଥିବା ମେସିନ୍‌ର ପୋର୍ଟ 22କୁ 2 ମିନିଟ୍‌ର ଏକ ସେସନ୍ ଖୋଲେ। ଏକ ମାଗଣା ଆକାଉଣ୍ଟ ଏହି ସୀମା ହଟାଇଦିଏ।';
 

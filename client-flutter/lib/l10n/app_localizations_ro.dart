@@ -330,6 +330,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get openPortal => 'Conectează-te sau creează un cont';
 
   @override
+  String get tokenRefusedTitle => 'Token refuzat';
+
+  @override
+  String get tokenRefused =>
+      'Acest token nu mai este valabil: a fost șters sau contul dvs. a fost șters. Creați un token nou pe portal și salvați-l în Setări › Cont VPN-over-DNS sau treceți în modul anonim.';
+
+  @override
   String get anonInfo =>
       'Încercarea anonimă deschide o sesiune de 2 minute către portul 22 al mașinii alese de dumneavoastră. Un cont gratuit ridică aceste limite.';
 

@@ -366,7 +366,12 @@ async fn open_session(link: &mut Link, cfg: &Config, creds: &Credentials, enc: E
             let name = query_name(&header(0, KIND_HELLO, 0, link.next_qid(), 0, 0, None, &data), &data);
             let (rc, body) = link.exchange(&name, enc, tries, cfg.max_timeout).await.ok_or("no answer to the session request")?;
             if rc != RC_OK || body.len() < 11 {
-                return Err(format!("session refused: {}", rc_name(rc)));
+                // stable wording: the applications recognize "token unknown" / "token revoked" to explain what to do
+                return Err(match rc {
+                    RC_AUTH_FAILED => "token unknown: deleted, or mistyped; create a new one at https://www.vpnoverdns.com/account/".into(),
+                    RC_DENIED => "token revoked or account deleted; create a new one at https://www.vpnoverdns.com/account/".into(),
+                    _ => format!("session refused: {}", rc_name(rc)),
+                });
             }
             let sid3 = body[0..3].to_vec();
             let ns = body[3..11].to_vec();

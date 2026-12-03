@@ -243,5 +243,7 @@
 "iosFilesPath": "檔案 › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "直接 SSH 連線與通道可以存取區域網路中的機器。",
 "emptyHostsPlus": "點一下 + 加入主機。",
-"openPortal": "登入或建立帳戶"
+"openPortal": "登入或建立帳戶",
+"tokenRefusedTitle": "權杖遭拒",
+"tokenRefused": "此權杖已失效：它已被刪除，或您的帳號已被刪除。請在入口網站建立新權杖並儲存到「設定 › VPN-over-DNS 帳號」，或切換到匿名模式。"
 }

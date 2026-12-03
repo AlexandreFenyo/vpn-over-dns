@@ -91,6 +91,8 @@
   "apiToken": "API-token",
   "noTokenYet": "Még nincs tokenje? Jelentkezzen be a https://www.vpnoverdns.com portálra Google-fiókkal.",
   "openPortal": "Bejelentkezés vagy fiók létrehozása",
+  "tokenRefusedTitle": "Token elutasítva",
+  "tokenRefused": "Ez a token már nem érvényes: törölték, vagy törölték a fiókját. Hozzon létre új tokent a portálon, és mentse el itt: Beállítások › VPN-over-DNS-fiók, vagy váltson névtelen módra.",
   "anonInfo": "A névtelen kipróbálás 2 perces munkamenetet nyit a választott gép 22-es portjára. Egy ingyenes fiók megszünteti ezeket a korlátokat.",
   "pathTest": "DNS-útvonal tesztelése",
   "inProgress": "folyamatban…",

@@ -401,5 +401,7 @@
 "iosFilesPath": "Filer › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Direkte SSH-forbindelser og tunneler kan nå maskiner på det lokale netværk.",
 "emptyHostsPlus": "Tilføj en vært med +.",
-"openPortal": "Log ind eller opret en konto"
+"openPortal": "Log ind eller opret en konto",
+"tokenRefusedTitle": "Token afvist",
+"tokenRefused": "Dette token er ikke længere gyldigt: det er slettet, eller din konto er slettet. Opret et nyt token på portalen, og gem det under Indstillinger › VPN-over-DNS-konto, eller skift til anonym tilstand."
 }

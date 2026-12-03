@@ -330,6 +330,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get openPortal => 'Kirjaudu sisään tai luo tili';
 
   @override
+  String get tokenRefusedTitle => 'Tunnus hylätty';
+
+  @override
+  String get tokenRefused =>
+      'Tämä tunnus ei ole enää voimassa: se on poistettu, tai tilisi on poistettu. Luo portaalissa uusi tunnus ja tallenna se kohtaan Asetukset › VPN-over-DNS-tili, tai siirry anonyymiin tilaan.';
+
+  @override
   String get anonInfo =>
       'Anonyymi kokeilu avaa 2 minuutin istunnon valitsemasi koneen porttiin 22. Ilmainen tili poistaa nämä rajoitukset.';
 

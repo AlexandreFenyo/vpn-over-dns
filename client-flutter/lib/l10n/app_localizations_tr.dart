@@ -329,6 +329,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openPortal => 'Giriş yap veya hesap oluştur';
 
   @override
+  String get tokenRefusedTitle => 'Belirteç reddedildi';
+
+  @override
+  String get tokenRefused =>
+      'Bu belirteç artık geçerli değil: silinmiş veya hesabınız silinmiş. Portalda yeni bir belirteç oluşturup Ayarlar › VPN-over-DNS hesabı bölümüne kaydedin ya da anonim moda geçin.';
+
+  @override
   String get anonInfo =>
       'Anonim deneme, seçtiğiniz makinenin 22. portuna 2 dakikalık bir oturum açar. Ücretsiz bir hesap bu sınırları kaldırır.';
 

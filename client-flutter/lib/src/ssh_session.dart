@@ -160,6 +160,14 @@ class SshTerminal {
         }
       }));
     } catch (e) {
+      // the local connection drops before the core reports why the session failed: wait for its event
+      if (!app.tokenRefused) await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (app.tokenRefused) {
+        _say(tr.tokenRefused, error: true);
+        _set(TermState.failed, tr.tokenRefusedTitle);
+        _cleanup();
+        return;
+      }
       if (_retries > 0 && !_closed && !app.disconnectedByUser) {
         _cleanup();
         _scheduleRetry(tr.sayFailed('$e'));

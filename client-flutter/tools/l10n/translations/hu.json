@@ -401,5 +401,7 @@
 "iosFilesPath": "Fájlok › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "A közvetlen SSH-kapcsolatok és az alagutak a helyi hálózat gépeit is célozhatják.",
 "emptyHostsPlus": "Adjon hozzá gazdagépet a + gombbal.",
-"openPortal": "Bejelentkezés vagy fiók létrehozása"
+"openPortal": "Bejelentkezés vagy fiók létrehozása",
+"tokenRefusedTitle": "Token elutasítva",
+"tokenRefused": "Ez a token már nem érvényes: törölték, vagy törölték a fiókját. Hozzon létre új tokent a portálon, és mentse el itt: Beállítások › VPN-over-DNS-fiók, vagy váltson névtelen módra."
 }

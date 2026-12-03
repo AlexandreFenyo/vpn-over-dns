@@ -91,6 +91,8 @@
   "apiToken": "API belirteci",
   "noTokenYet": "Henüz belirteciniz yok mu? Portala https://www.vpnoverdns.com adresinden Google ile giriş yapın.",
   "openPortal": "Giriş yap veya hesap oluştur",
+  "tokenRefusedTitle": "Belirteç reddedildi",
+  "tokenRefused": "Bu belirteç artık geçerli değil: silinmiş veya hesabınız silinmiş. Portalda yeni bir belirteç oluşturup Ayarlar › VPN-over-DNS hesabı bölümüne kaydedin ya da anonim moda geçin.",
   "anonInfo": "Anonim deneme, seçtiğiniz makinenin 22. portuna 2 dakikalık bir oturum açar. Ücretsiz bir hesap bu sınırları kaldırır.",
   "pathTest": "DNS yolu testi",
   "inProgress": "sürüyor…",

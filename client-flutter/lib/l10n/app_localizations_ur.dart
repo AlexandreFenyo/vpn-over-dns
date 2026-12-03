@@ -329,6 +329,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get openPortal => 'سائن ان کریں یا اکاؤنٹ بنائیں';
 
   @override
+  String get tokenRefusedTitle => 'ٹوکن مسترد';
+
+  @override
+  String get tokenRefused =>
+      'یہ ٹوکن اب درست نہیں: اسے حذف کر دیا گیا ہے، یا آپ کا اکاؤنٹ حذف کر دیا گیا ہے۔ پورٹل پر نیا ٹوکن بنائیں اور اسے ترتیبات › VPN-over-DNS اکاؤنٹ میں محفوظ کریں، یا گمنام موڈ پر جائیں۔';
+
+  @override
   String get anonInfo =>
       'گمنام آزمائش آپ کی منتخب مشین کی پورٹ 22 تک 2 منٹ کا سیشن کھولتی ہے۔ مفت اکاؤنٹ یہ حدیں ہٹا دیتا ہے۔';
 

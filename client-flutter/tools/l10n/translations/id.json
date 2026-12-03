@@ -401,5 +401,7 @@
 "iosFilesPath": "Berkas › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Koneksi SSH langsung dan tunnel dapat menjangkau mesin di jaringan lokal.",
 "emptyHostsPlus": "Tambahkan host dengan +.",
-"openPortal": "Masuk atau buat akun"
+"openPortal": "Masuk atau buat akun",
+"tokenRefusedTitle": "Token ditolak",
+"tokenRefused": "Token ini sudah tidak berlaku: token telah dihapus, atau akun Anda telah dihapus. Buat token baru di portal dan simpan di Pengaturan › Akun VPN-over-DNS, atau beralih ke mode anonim."
 }

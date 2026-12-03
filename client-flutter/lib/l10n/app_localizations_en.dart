@@ -329,6 +329,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openPortal => 'Sign in or create an account';
 
   @override
+  String get tokenRefusedTitle => 'Token refused';
+
+  @override
+  String get tokenRefused =>
+      'This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode.';
+
+  @override
   String get anonInfo =>
       'The anonymous trial opens a 2-minute session to port 22 of the machine of your choice. A free account lifts these limits.';
 
@@ -1729,6 +1736,13 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get openPortal => 'Sign in or create an account';
+
+  @override
+  String get tokenRefusedTitle => 'Token refused';
+
+  @override
+  String get tokenRefused =>
+      'This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode.';
 
   @override
   String get anonInfo =>
@@ -3133,6 +3147,13 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get openPortal => 'Sign in or create an account';
 
   @override
+  String get tokenRefusedTitle => 'Token refused';
+
+  @override
+  String get tokenRefused =>
+      'This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode.';
+
+  @override
   String get anonInfo =>
       'The anonymous trial opens a 2-minute session to port 22 of the machine of your choice. A free account removes these limits.';
 
@@ -4533,6 +4554,13 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get openPortal => 'Sign in or create an account';
+
+  @override
+  String get tokenRefusedTitle => 'Token refused';
+
+  @override
+  String get tokenRefused =>
+      'This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode.';
 
   @override
   String get anonInfo =>

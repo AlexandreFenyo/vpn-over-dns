@@ -330,6 +330,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get openPortal => 'సైన్ ఇన్ చేయండి లేదా ఖాతాను సృష్టించండి';
 
   @override
+  String get tokenRefusedTitle => 'టోకెన్ తిరస్కరించబడింది';
+
+  @override
+  String get tokenRefused =>
+      'ఈ టోకెన్ ఇకపై చెల్లదు: అది తొలగించబడింది, లేదా మీ ఖాతా తొలగించబడింది. పోర్టల్‌లో కొత్త టోకెన్‌ను సృష్టించి సెట్టింగ్‌లు › VPN-over-DNS ఖాతాలో సేవ్ చేయండి, లేదా అనామక మోడ్‌కు మారండి.';
+
+  @override
   String get anonInfo =>
       'అజ్ఞాత ట్రయల్ మీరు ఎంచుకున్న మెషీన్ పోర్ట్ 22కు 2 నిమిషాల సెషన్‌ను తెరుస్తుంది. ఉచిత ఖాతా ఈ పరిమితులను తొలగిస్తుంది.';
 

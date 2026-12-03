@@ -91,6 +91,8 @@
   "apiToken": "Token API",
   "noTokenYet": "Belum ada token? Log masuk ke portal https://www.vpnoverdns.com dengan Google.",
   "openPortal": "Log masuk atau cipta akaun",
+  "tokenRefusedTitle": "Token ditolak",
+  "tokenRefused": "Token ini tidak sah lagi: ia telah dipadam, atau akaun anda telah dipadam. Cipta token baharu di portal dan simpan dalam Tetapan › Akaun VPN-over-DNS, atau tukar ke mod tanpa nama.",
   "anonInfo": "Percubaan tanpa nama membuka sesi 2 minit ke port 22 mesin pilihan anda. Akaun percuma menghapuskan had ini.",
   "pathTest": "Ujian laluan DNS",
   "inProgress": "sedang berjalan…",

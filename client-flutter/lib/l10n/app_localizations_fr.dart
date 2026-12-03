@@ -330,6 +330,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get openPortal => 'Se connecter ou créer un compte';
 
   @override
+  String get tokenRefusedTitle => 'Jeton refusé';
+
+  @override
+  String get tokenRefused =>
+      'Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme.';
+
+  @override
   String get anonInfo =>
       'L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. Un compte gratuit lève ces limites.';
 
@@ -1731,6 +1738,13 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get openPortal => 'Se connecter ou créer un compte';
+
+  @override
+  String get tokenRefusedTitle => 'Jeton refusé';
+
+  @override
+  String get tokenRefused =>
+      'Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme.';
 
   @override
   String get anonInfo =>

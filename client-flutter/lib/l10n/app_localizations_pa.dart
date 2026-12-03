@@ -329,6 +329,13 @@ class AppLocalizationsPa extends AppLocalizations {
   String get openPortal => 'ਸਾਈਨ ਇਨ ਕਰੋ ਜਾਂ ਖਾਤਾ ਬਣਾਓ';
 
   @override
+  String get tokenRefusedTitle => 'ਟੋਕਨ ਰੱਦ ਕੀਤਾ ਗਿਆ';
+
+  @override
+  String get tokenRefused =>
+      'ਇਹ ਟੋਕਨ ਹੁਣ ਵੈਧ ਨਹੀਂ ਹੈ: ਇਸਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ, ਜਾਂ ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਪੋਰਟਲ ’ਤੇ ਨਵਾਂ ਟੋਕਨ ਬਣਾਓ ਅਤੇ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ › VPN-over-DNS ਖਾਤਾ ਵਿੱਚ ਸੰਭਾਲੋ, ਜਾਂ ਗੁਮਨਾਮ ਮੋਡ ’ਤੇ ਜਾਓ।';
+
+  @override
   String get anonInfo =>
       'ਗੁਮਨਾਮ ਅਜ਼ਮਾਇਸ਼ ਤੁਹਾਡੀ ਚੁਣੀ ਮਸ਼ੀਨ ਦੇ ਪੋਰਟ 22 ਤੱਕ 2 ਮਿੰਟ ਦਾ ਸੈਸ਼ਨ ਖੋਲ੍ਹਦੀ ਹੈ। ਮੁਫ਼ਤ ਖਾਤਾ ਇਹ ਸੀਮਾਵਾਂ ਹਟਾ ਦਿੰਦਾ ਹੈ।';
 

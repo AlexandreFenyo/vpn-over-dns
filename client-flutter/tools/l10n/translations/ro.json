@@ -401,5 +401,7 @@
 "iosFilesPath": "Fișiere › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Conexiunile SSH directe și tunelurile pot viza mașini din rețeaua locală.",
 "emptyHostsPlus": "Adăugați un host cu +.",
-"openPortal": "Conectează-te sau creează un cont"
+"openPortal": "Conectează-te sau creează un cont",
+"tokenRefusedTitle": "Token refuzat",
+"tokenRefused": "Acest token nu mai este valabil: a fost șters sau contul dvs. a fost șters. Creați un token nou pe portal și salvați-l în Setări › Cont VPN-over-DNS sau treceți în modul anonim."
 }

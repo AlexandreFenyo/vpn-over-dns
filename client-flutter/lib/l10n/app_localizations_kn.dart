@@ -330,6 +330,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get openPortal => 'ಸೈನ್ ಇನ್ ಮಾಡಿ ಅಥವಾ ಖಾತೆ ರಚಿಸಿ';
 
   @override
+  String get tokenRefusedTitle => 'ಟೋಕನ್ ನಿರಾಕರಿಸಲಾಗಿದೆ';
+
+  @override
+  String get tokenRefused =>
+      'ಈ ಟೋಕನ್ ಇನ್ನು ಮುಂದೆ ಮಾನ್ಯವಲ್ಲ: ಅದನ್ನು ಅಳಿಸಲಾಗಿದೆ, ಅಥವಾ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ. ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಹೊಸ ಟೋಕನ್ ರಚಿಸಿ ಮತ್ತು ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು › VPN-over-DNS ಖಾತೆ ನಲ್ಲಿ ಉಳಿಸಿ, ಅಥವಾ ಅನಾಮಧೇಯ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ.';
+
+  @override
   String get anonInfo =>
       'ಅನಾಮಧೇಯ ಪ್ರಯೋಗವು ನೀವು ಆರಿಸಿದ ಯಂತ್ರದ ಪೋರ್ಟ್ 22 ಗೆ 2 ನಿಮಿಷಗಳ ಸೆಷನ್ ತೆರೆಯುತ್ತದೆ. ಉಚಿತ ಖಾತೆ ಈ ಮಿತಿಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.';
 

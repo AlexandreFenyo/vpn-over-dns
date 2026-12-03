@@ -401,5 +401,7 @@
 "iosFilesPath": "Filer › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Direkta SSH-anslutningar och tunnlar kan nå datorer på det lokala nätverket.",
 "emptyHostsPlus": "Lägg till en värd med +.",
-"openPortal": "Logga in eller skapa ett konto"
+"openPortal": "Logga in eller skapa ett konto",
+"tokenRefusedTitle": "Token nekad",
+"tokenRefused": "Den här token är inte längre giltig: den har tagits bort, eller så har ditt konto tagits bort. Skapa en ny token på portalen och spara den under Inställningar › VPN-over-DNS-konto, eller byt till anonymt läge."
 }

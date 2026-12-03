@@ -331,6 +331,13 @@ class AppLocalizationsSl extends AppLocalizations {
   String get openPortal => 'Prijava ali ustvarjanje računa';
 
   @override
+  String get tokenRefusedTitle => 'Žeton zavrnjen';
+
+  @override
+  String get tokenRefused =>
+      'Ta žeton ni več veljaven: izbrisan je bil ali pa je bil izbrisan vaš račun. Na portalu ustvarite nov žeton in ga shranite v Nastavitve › Račun VPN-over-DNS ali preklopite v anonimni način.';
+
+  @override
   String get anonInfo =>
       'Anonimni preizkus odpre 2-minutno sejo do vrat 22 izbranega računalnika. Brezplačen račun odpravi te omejitve.';
 

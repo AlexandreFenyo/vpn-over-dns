@@ -217,6 +217,14 @@ final class SshTerminal: Identifiable {
             if !persistent && !host.startupCommand.trimmed.isEmpty { sh.write(data: Data((host.startupCommand.trimmed + "\n").utf8)) }
             for f in host.forwards { await startForward(client, f) }
         } catch {
+            // the local connection drops before the core reports why the session failed: wait for its event
+            if !app.tokenRefused { try? await Task.sleep(for: .milliseconds(500)) }
+            if app.tokenRefused {
+                say(L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."), error: true)
+                set(.failed, L("Jeton refusé"))
+                cleanup()
+                return
+            }
             if retries > 0 && !closed && !app.disconnectedByUser {
                 cleanup()
                 scheduleRetry(L("Échec : \(String(describing: error))"))

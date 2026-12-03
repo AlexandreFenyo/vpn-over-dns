@@ -328,6 +328,13 @@ class AppLocalizationsGu extends AppLocalizations {
   String get openPortal => 'સાઇન ઇન કરો અથવા એકાઉન્ટ બનાવો';
 
   @override
+  String get tokenRefusedTitle => 'ટોકન નકારાયું';
+
+  @override
+  String get tokenRefused =>
+      'આ ટોકન હવે માન્ય નથી: તે કાઢી નાખવામાં આવ્યું છે, અથવા તમારું ખાતું કાઢી નાખવામાં આવ્યું છે. પોર્ટલ પર નવું ટોકન બનાવો અને તેને સેટિંગ્સ › VPN-over-DNS ખાતું માં સાચવો, અથવા અનામી મોડ પર જાઓ.';
+
+  @override
   String get anonInfo =>
       'અનામી અજમાયશ તમારી પસંદગીના મશીનના પોર્ટ 22 સુધી 2 મિનિટનું સેશન ખોલે છે. મફત ખાતું આ મર્યાદાઓ દૂર કરે છે.';
 

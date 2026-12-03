@@ -329,6 +329,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get openPortal => 'साइन इन करें या खाता बनाएँ';
 
   @override
+  String get tokenRefusedTitle => 'टोकन अस्वीकृत';
+
+  @override
+  String get tokenRefused =>
+      'यह टोकन अब मान्य नहीं है: इसे हटा दिया गया है, या आपका खाता हटा दिया गया है। पोर्टल पर नया टोकन बनाएँ और उसे सेटिंग › VPN-over-DNS खाता में सहेजें, या अनाम मोड पर जाएँ।';
+
+  @override
   String get anonInfo =>
       'अनाम परीक्षण आपकी चुनी हुई मशीन के पोर्ट 22 तक 2 मिनट का सेशन खोलता है। मुफ़्त खाता इन सीमाओं को हटा देता है।';
 

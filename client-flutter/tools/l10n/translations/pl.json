@@ -401,5 +401,7 @@
 "iosFilesPath": "Pliki › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Bezpośrednie połączenia SSH i tunele mogą dotyczyć maszyn w sieci lokalnej.",
 "emptyHostsPlus": "Dodaj hosta przyciskiem +.",
-"openPortal": "Zaloguj się lub utwórz konto"
+"openPortal": "Zaloguj się lub utwórz konto",
+"tokenRefusedTitle": "Token odrzucony",
+"tokenRefused": "Ten token nie jest już ważny: został usunięty lub usunięto Twoje konto. Utwórz nowy token w portalu i zapisz go w Ustawienia › Konto VPN-over-DNS albo przejdź do trybu anonimowego."
 }

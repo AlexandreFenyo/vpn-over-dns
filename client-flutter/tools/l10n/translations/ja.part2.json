@@ -243,5 +243,7 @@
 "iosFilesPath": "ファイル › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "直接SSH接続とトンネルは、ローカルネットワーク上のマシンを対象にできます。",
 "emptyHostsPlus": "+ でホストを追加してください。",
-"openPortal": "ログインまたはアカウント作成"
+"openPortal": "ログインまたはアカウント作成",
+"tokenRefusedTitle": "トークンが拒否されました",
+"tokenRefused": "このトークンは無効になりました。削除されたか、アカウントが削除されています。ポータルで新しいトークンを作成して「設定 › VPN-over-DNSアカウント」に保存するか、匿名モードに切り替えてください。"
 }

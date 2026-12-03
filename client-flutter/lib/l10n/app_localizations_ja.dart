@@ -323,6 +323,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openPortal => 'ログインまたはアカウント作成';
 
   @override
+  String get tokenRefusedTitle => 'トークンが拒否されました';
+
+  @override
+  String get tokenRefused =>
+      'このトークンは無効になりました。削除されたか、アカウントが削除されています。ポータルで新しいトークンを作成して「設定 › VPN-over-DNSアカウント」に保存するか、匿名モードに切り替えてください。';
+
+  @override
   String get anonInfo =>
       '匿名お試しでは、任意のマシンのポート22に2分間のセッションを開きます。無料アカウントを作成すると、これらの制限がなくなります。';
 

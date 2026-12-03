@@ -91,6 +91,8 @@
   "apiToken": "API-Token",
   "noTokenYet": "Noch kein Token? Melden Sie sich mit Google im Portal https://www.vpnoverdns.com an.",
   "openPortal": "Anmelden oder Konto erstellen",
+  "tokenRefusedTitle": "Token abgelehnt",
+  "tokenRefused": "Dieses Token ist nicht mehr gültig: Es wurde gelöscht, oder Ihr Konto wurde gelöscht. Erstellen Sie im Portal ein neues Token und speichern Sie es unter Einstellungen › VPN-over-DNS-Konto, oder wechseln Sie in den anonymen Modus.",
   "anonInfo": "Der anonyme Test öffnet eine Sitzung von 2 Minuten zu Port 22 eines beliebigen Rechners. Ein kostenloses Konto hebt diese Beschränkungen auf.",
   "pathTest": "Test des DNS-Pfads",
   "inProgress": "läuft …",

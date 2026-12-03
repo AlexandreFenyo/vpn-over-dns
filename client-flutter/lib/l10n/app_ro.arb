@@ -91,6 +91,8 @@
   "apiToken": "Token API",
   "noTokenYet": "Nu aveți încă un token? Conectați-vă la portalul https://www.vpnoverdns.com cu Google.",
   "openPortal": "Conectează-te sau creează un cont",
+  "tokenRefusedTitle": "Token refuzat",
+  "tokenRefused": "Acest token nu mai este valabil: a fost șters sau contul dvs. a fost șters. Creați un token nou pe portal și salvați-l în Setări › Cont VPN-over-DNS sau treceți în modul anonim.",
   "anonInfo": "Încercarea anonimă deschide o sesiune de 2 minute către portul 22 al mașinii alese de dumneavoastră. Un cont gratuit ridică aceste limite.",
   "pathTest": "Testul căii DNS",
   "inProgress": "în curs…",

@@ -322,6 +322,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openPortal => '登录或创建账户';
 
   @override
+  String get tokenRefusedTitle => '令牌被拒绝';
+
+  @override
+  String get tokenRefused =>
+      '此令牌已失效：它已被删除，或您的账户已被删除。请在门户网站上创建新令牌并保存到“设置 › VPN-over-DNS 账户”，或切换到匿名模式。';
+
+  @override
   String get anonInfo => '匿名试用会打开一个 2 分钟的会话，连接到您所选机器的端口 22。免费账户可解除这些限制。';
 
   @override
@@ -1691,6 +1698,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get openPortal => '登录或创建账户';
 
   @override
+  String get tokenRefusedTitle => '令牌被拒绝';
+
+  @override
+  String get tokenRefused =>
+      '此令牌已失效：它已被删除，或您的账户已被删除。请在门户网站上创建新令牌并保存到“设置 › VPN-over-DNS 账户”，或切换到匿名模式。';
+
+  @override
   String get anonInfo => '匿名试用会打开一个 2 分钟的会话，连接到您所选机器的端口 22。免费账户可解除这些限制。';
 
   @override
@@ -3058,6 +3072,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get openPortal => '登入或建立帳戶';
+
+  @override
+  String get tokenRefusedTitle => '權杖遭拒';
+
+  @override
+  String get tokenRefused =>
+      '此權杖已失效：它已被刪除，或您的帳號已被刪除。請在入口網站建立新權杖並儲存到「設定 › VPN-over-DNS 帳號」，或切換到匿名模式。';
 
   @override
   String get anonInfo => '匿名試用會開啟一個 2 分鐘的工作階段，連線到您所選機器的連接埠 22。免費帳號可解除這些限制。';

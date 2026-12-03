@@ -401,5 +401,7 @@
 "iosFilesPath": "Dosyalar › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Doğrudan SSH bağlantıları ve tüneller yerel ağdaki makinelere yönelebilir.",
 "emptyHostsPlus": "+ ile bir sunucu ekleyin.",
-"openPortal": "Giriş yap veya hesap oluştur"
+"openPortal": "Giriş yap veya hesap oluştur",
+"tokenRefusedTitle": "Belirteç reddedildi",
+"tokenRefused": "Bu belirteç artık geçerli değil: silinmiş veya hesabınız silinmiş. Portalda yeni bir belirteç oluşturup Ayarlar › VPN-over-DNS hesabı bölümüne kaydedin ya da anonim moda geçin."
 }

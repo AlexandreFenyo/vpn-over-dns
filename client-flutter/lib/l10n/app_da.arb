@@ -91,6 +91,8 @@
   "apiToken": "API-token",
   "noTokenYet": "Intet token endnu? Log ind på portalen https://www.vpnoverdns.com med Google.",
   "openPortal": "Log ind eller opret en konto",
+  "tokenRefusedTitle": "Token afvist",
+  "tokenRefused": "Dette token er ikke længere gyldigt: det er slettet, eller din konto er slettet. Opret et nyt token på portalen, og gem det under Indstillinger › VPN-over-DNS-konto, eller skift til anonym tilstand.",
   "anonInfo": "Den anonyme prøve åbner en session på 2 minutter til port 22 på en valgfri maskine. En gratis konto fjerner disse begrænsninger.",
   "pathTest": "Test af DNS-vejen",
   "inProgress": "i gang …",

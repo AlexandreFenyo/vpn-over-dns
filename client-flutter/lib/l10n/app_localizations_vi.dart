@@ -329,6 +329,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get openPortal => 'Đăng nhập hoặc tạo tài khoản';
 
   @override
+  String get tokenRefusedTitle => 'Mã thông báo bị từ chối';
+
+  @override
+  String get tokenRefused =>
+      'Mã thông báo này không còn hợp lệ: nó đã bị xóa, hoặc tài khoản của bạn đã bị xóa. Hãy tạo mã thông báo mới trên cổng thông tin và lưu vào Cài đặt › Tài khoản VPN-over-DNS, hoặc chuyển sang chế độ ẩn danh.';
+
+  @override
   String get anonInfo =>
       'Dùng thử ẩn danh mở một phiên 2 phút tới cổng 22 của máy bạn chọn. Tài khoản miễn phí sẽ bỏ các giới hạn này.';
 

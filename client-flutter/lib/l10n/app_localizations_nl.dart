@@ -330,6 +330,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get openPortal => 'Inloggen of een account aanmaken';
 
   @override
+  String get tokenRefusedTitle => 'Token geweigerd';
+
+  @override
+  String get tokenRefused =>
+      'Dit token is niet meer geldig: het is verwijderd, of je account is verwijderd. Maak een nieuw token aan op het portaal en sla het op in Instellingen › VPN-over-DNS-account, of schakel over naar de anonieme modus.';
+
+  @override
   String get anonInfo =>
       'De anonieme proef opent een sessie van 2 minuten naar poort 22 van een machine naar keuze. Een gratis account heft deze beperkingen op.';
 

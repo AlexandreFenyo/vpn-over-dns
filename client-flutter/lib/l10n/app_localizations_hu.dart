@@ -330,6 +330,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get openPortal => 'Bejelentkezés vagy fiók létrehozása';
 
   @override
+  String get tokenRefusedTitle => 'Token elutasítva';
+
+  @override
+  String get tokenRefused =>
+      'Ez a token már nem érvényes: törölték, vagy törölték a fiókját. Hozzon létre új tokent a portálon, és mentse el itt: Beállítások › VPN-over-DNS-fiók, vagy váltson névtelen módra.';
+
+  @override
   String get anonInfo =>
       'A névtelen kipróbálás 2 perces munkamenetet nyit a választott gép 22-es portjára. Egy ingyenes fiók megszünteti ezeket a korlátokat.';
 

@@ -401,5 +401,7 @@
 "iosFilesPath": "Súbory › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Priame spojenia SSH a tunely môžu mieriť na stroje v miestnej sieti.",
 "emptyHostsPlus": "Pridajte hostiteľa tlačidlom +.",
-"openPortal": "Prihlásiť sa alebo vytvoriť účet"
+"openPortal": "Prihlásiť sa alebo vytvoriť účet",
+"tokenRefusedTitle": "Token odmietnutý",
+"tokenRefused": "Tento token už nie je platný: bol odstránený, alebo bol odstránený váš účet. Vytvorte na portáli nový token a uložte ho v Nastavenia › Účet VPN-over-DNS, alebo prejdite do anonymného režimu."
 }

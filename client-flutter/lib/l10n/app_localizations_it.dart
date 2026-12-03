@@ -330,6 +330,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get openPortal => 'Accedi o crea un account';
 
   @override
+  String get tokenRefusedTitle => 'Token rifiutato';
+
+  @override
+  String get tokenRefused =>
+      'Questo token non è più valido: è stato eliminato, oppure è stato eliminato il tuo account. Crea un nuovo token sul portale e salvalo in Impostazioni › Account VPN-over-DNS, oppure passa alla modalità anonima.';
+
+  @override
   String get anonInfo =>
       'La prova anonima apre una sessione di 2 minuti verso la porta 22 della macchina che preferisci. Un account gratuito toglie questi limiti.';
 

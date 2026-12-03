@@ -401,5 +401,7 @@
 "iosFilesPath": "Fail › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Sambungan SSH terus dan terowong boleh menyasarkan mesin pada rangkaian setempat.",
 "emptyHostsPlus": "Tambah hos dengan +.",
-"openPortal": "Log masuk atau cipta akaun"
+"openPortal": "Log masuk atau cipta akaun",
+"tokenRefusedTitle": "Token ditolak",
+"tokenRefused": "Token ini tidak sah lagi: ia telah dipadam, atau akaun anda telah dipadam. Cipta token baharu di portal dan simpan dalam Tetapan › Akaun VPN-over-DNS, atau tukar ke mod tanpa nama."
 }

@@ -331,6 +331,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get openPortal => 'ลงชื่อเข้าใช้หรือสร้างบัญชี';
 
   @override
+  String get tokenRefusedTitle => 'โทเค็นถูกปฏิเสธ';
+
+  @override
+  String get tokenRefused =>
+      'โทเค็นนี้ใช้ไม่ได้แล้ว: ถูกลบไปแล้ว หรือบัญชีของคุณถูกลบ สร้างโทเค็นใหม่ในพอร์ทัลแล้วบันทึกไว้ใน การตั้งค่า › บัญชี VPN-over-DNS หรือเปลี่ยนเป็นโหมดไม่ระบุตัวตน';
+
+  @override
   String get anonInfo =>
       'การทดลองใช้แบบไม่ระบุตัวตนจะเปิดเซสชัน 2 นาทีไปยังพอร์ต 22 ของเครื่องที่คุณเลือก บัญชีฟรีจะยกเลิกข้อจำกัดเหล่านี้';
 

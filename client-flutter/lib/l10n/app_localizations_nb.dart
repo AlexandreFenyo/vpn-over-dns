@@ -330,6 +330,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get openPortal => 'Logg inn eller opprett en konto';
 
   @override
+  String get tokenRefusedTitle => 'Token avvist';
+
+  @override
+  String get tokenRefused =>
+      'Dette tokenet er ikke lenger gyldig: det er slettet, eller kontoen din er slettet. Opprett et nytt token på portalen og lagre det under Innstillinger › VPN-over-DNS-konto, eller bytt til anonym modus.';
+
+  @override
   String get anonInfo =>
       'Den anonyme prøven åpner en økt på 2 minutter mot port 22 på maskinen du velger. En gratis konto fjerner disse begrensningene.';
 

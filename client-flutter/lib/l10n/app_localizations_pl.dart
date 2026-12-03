@@ -331,6 +331,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get openPortal => 'Zaloguj się lub utwórz konto';
 
   @override
+  String get tokenRefusedTitle => 'Token odrzucony';
+
+  @override
+  String get tokenRefused =>
+      'Ten token nie jest już ważny: został usunięty lub usunięto Twoje konto. Utwórz nowy token w portalu i zapisz go w Ustawienia › Konto VPN-over-DNS albo przejdź do trybu anonimowego.';
+
+  @override
   String get anonInfo =>
       'Próba anonimowa otwiera 2-minutową sesję do portu 22 wybranej maszyny. Bezpłatne konto znosi te ograniczenia.';
 
