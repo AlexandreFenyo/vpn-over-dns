@@ -49,7 +49,7 @@ TOP = """<!DOCTYPE html>
 <meta name="description" content="{description}">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/assets/favicon.png">
-<script src="/assets/account.js" defer></script>
+<script src="/assets/account.js"></script>
 </head>
 <body>
 <div class="page">
