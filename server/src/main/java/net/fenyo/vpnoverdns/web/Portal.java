@@ -176,6 +176,19 @@ public final class Portal {
             html(r.ex, 503, "Sign-in unavailable", "<p>Sign-in with Google is not available yet. Please come back later.</p>");
             return;
         }
+        if ("signup".equals(r.query.get("mode")) && !"1".equals(r.query.get("go"))) {
+            // "Create account": first a page saying that the account is created by signing in with Google
+            html(r.ex, 200, "Create an account", "<p>A VPN-over-DNS account is created with your <b>Google account</b>: there is no "
+                    + "password to choose, Google tells us who you are.</p>"
+                    + "<p>The next step opens Google's sign-in page, where you choose the Google account to use. Google then gives us your "
+                    + "name, email address, language and profile picture address, and nothing else (no contacts, no files). Back here, "
+                    + "you will see what we record and accept the terms of use before the account is created.</p>"
+                    + "<p><a class=\"btn\" href=\"" + P + "login?mode=signup&amp;go=1\">Continue with Google</a> "
+                    + "<a class=\"btn secondary\" href=\"/\">Cancel</a></p>"
+                    + "<p>See the <a href=\"/privacy.html\">terms of use and privacy policy</a>. Already have an account? "
+                    + "<a href=\"" + P + "login\">Sign in</a>.</p>");
+            return;
+        }
         purge();
         final String browser = rnd(24);
         final String state = rnd(24);
