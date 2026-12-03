@@ -400,5 +400,6 @@
 "iosSuspend": "iOS menggantung aplikasi sejurus selepas ia meninggalkan skrin: sambungan kemudian terhenti. Sesi berterusan (tmux, screen) disambung semula apabila kembali ke aplikasi.",
 "iosFilesPath": "Fail › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Sambungan SSH terus dan terowong boleh menyasarkan mesin pada rangkaian setempat.",
-"emptyHostsPlus": "Tambah hos dengan +."
+"emptyHostsPlus": "Tambah hos dengan +.",
+"openPortal": "Log masuk atau cipta akaun"
 }

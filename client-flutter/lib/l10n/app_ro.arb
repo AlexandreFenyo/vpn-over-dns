@@ -90,6 +90,7 @@
   "cardAnonText": "Fără cont: doar ssh (portul 22), sesiune întreruptă după 2 minute.",
   "apiToken": "Token API",
   "noTokenYet": "Nu aveți încă un token? Conectați-vă la portalul https://www.vpnoverdns.com cu Google.",
+  "openPortal": "Conectează-te sau creează un cont",
   "anonInfo": "Încercarea anonimă deschide o sesiune de 2 minute către portul 22 al mașinii alese de dumneavoastră. Un cont gratuit ridică aceste limite.",
   "pathTest": "Testul căii DNS",
   "inProgress": "în curs…",

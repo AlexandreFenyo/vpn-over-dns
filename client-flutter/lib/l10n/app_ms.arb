@@ -90,6 +90,7 @@
   "cardAnonText": "Tanpa akaun: ssh (port 22) sahaja, sesi diputuskan selepas 2 minit.",
   "apiToken": "Token API",
   "noTokenYet": "Belum ada token? Log masuk ke portal https://www.vpnoverdns.com dengan Google.",
+  "openPortal": "Log masuk atau cipta akaun",
   "anonInfo": "Percubaan tanpa nama membuka sesi 2 minit ke port 22 mesin pilihan anda. Akaun percuma menghapuskan had ini.",
   "pathTest": "Ujian laluan DNS",
   "inProgress": "sedang berjalan…",

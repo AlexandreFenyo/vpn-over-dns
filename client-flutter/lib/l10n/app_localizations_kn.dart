@@ -327,6 +327,9 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಇನ್ನೂ ಟೋಕನ್ ಇಲ್ಲವೇ? Google ಮೂಲಕ https://www.vpnoverdns.com ಪೋರ್ಟಲ್‌ಗೆ ಲಾಗಿನ್ ಆಗಿ.';
 
   @override
+  String get openPortal => 'ಸೈನ್ ಇನ್ ಮಾಡಿ ಅಥವಾ ಖಾತೆ ರಚಿಸಿ';
+
+  @override
   String get anonInfo =>
       'ಅನಾಮಧೇಯ ಪ್ರಯೋಗವು ನೀವು ಆರಿಸಿದ ಯಂತ್ರದ ಪೋರ್ಟ್ 22 ಗೆ 2 ನಿಮಿಷಗಳ ಸೆಷನ್ ತೆರೆಯುತ್ತದೆ. ಉಚಿತ ಖಾತೆ ಈ ಮಿತಿಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.';
 

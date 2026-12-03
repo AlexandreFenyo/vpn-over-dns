@@ -242,5 +242,6 @@
 "iosSuspend": "iOSはアプリが画面から離れた直後にアプリを一時停止するため、接続は停止します。永続セッション（tmux、screen）は、アプリに戻ると再開されます。",
 "iosFilesPath": "ファイル › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "直接SSH接続とトンネルは、ローカルネットワーク上のマシンを対象にできます。",
-"emptyHostsPlus": "+ でホストを追加してください。"
+"emptyHostsPlus": "+ でホストを追加してください。",
+"openPortal": "ログインまたはアカウント作成"
 }

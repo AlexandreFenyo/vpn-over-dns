@@ -90,6 +90,7 @@
   "cardAnonText": "Senza account: solo ssh (porta 22), sessione interrotta dopo 2 minuti.",
   "apiToken": "Token API",
   "noTokenYet": "Non hai ancora un token? Accedi al portale https://www.vpnoverdns.com con Google.",
+  "openPortal": "Accedi o crea un account",
   "anonInfo": "La prova anonima apre una sessione di 2 minuti verso la porta 22 della macchina che preferisci. Un account gratuito toglie questi limiti.",
   "pathTest": "Test del percorso DNS",
   "inProgress": "in corso…",

@@ -400,5 +400,6 @@
 "iosSuspend": "iOS sospende l’applicazione poco dopo che esce dallo schermo: le connessioni si interrompono. Le sessioni persistenti (tmux, screen) riprendono al ritorno nell’applicazione.",
 "iosFilesPath": "File › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Le connessioni SSH dirette e i tunnel possono raggiungere macchine della rete locale.",
-"emptyHostsPlus": "Aggiungi un host con +."
+"emptyHostsPlus": "Aggiungi un host con +.",
+"openPortal": "Accedi o crea un account"
 }

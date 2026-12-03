@@ -82,6 +82,7 @@ struct SettingsPage: View {
             }
             HStack {
                 Button("Enregistrer le jeton", action: saveToken).buttonStyle(AccentButtonStyle())
+                Link(destination: portalURL) { Text("Se connecter ou créer un compte") }.buttonStyle(OutlineButtonStyle())
                 if !app.allowedPorts.isEmpty && !app.anonymousSession {
                     Text("Ports autorisés : \(app.allowedPorts.map(String.init).joined(separator: ", "))").font(.system(size: 12)).foregroundStyle(C.muted)
                 }

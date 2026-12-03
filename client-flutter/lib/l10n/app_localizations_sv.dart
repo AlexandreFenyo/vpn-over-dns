@@ -326,6 +326,9 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ingen token än? Logga in på portalen https://www.vpnoverdns.com med Google.';
 
   @override
+  String get openPortal => 'Logga in eller skapa ett konto';
+
+  @override
   String get anonInfo =>
       'Den anonyma provperioden öppnar en session på 2 minuter till port 22 på valfri maskin. Ett gratis konto tar bort dessa begränsningar.';
 

@@ -135,6 +135,8 @@ E('cardAnonText', 'Sans compte : ssh (port 22) uniquement, session coupée au bo
 E('apiToken', 'Jeton d’API', sw=True, note='API token (secret string starting with vod3_)')
 E('noTokenYet', 'Pas encore de jeton ? Connectez-vous au portail https://www.vpnoverdns.com avec Google.', sw=True,
   note='keep the URL unchanged')
+E('openPortal', 'Se connecter ou créer un compte', sw=True,
+  note='button: opens the web portal (sign-in with Google) where the user creates an account and API tokens')
 E('anonInfo',
   'L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. '
   'Un compte gratuit lève ces limites.', sw=True)

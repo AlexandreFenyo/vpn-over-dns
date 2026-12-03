@@ -326,6 +326,9 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਹਾਲੇ ਟੋਕਨ ਨਹੀਂ ਹੈ? Google ਨਾਲ ਪੋਰਟਲ https://www.vpnoverdns.com ਉੱਤੇ ਲੌਗ ਇਨ ਕਰੋ।';
 
   @override
+  String get openPortal => 'ਸਾਈਨ ਇਨ ਕਰੋ ਜਾਂ ਖਾਤਾ ਬਣਾਓ';
+
+  @override
   String get anonInfo =>
       'ਗੁਮਨਾਮ ਅਜ਼ਮਾਇਸ਼ ਤੁਹਾਡੀ ਚੁਣੀ ਮਸ਼ੀਨ ਦੇ ਪੋਰਟ 22 ਤੱਕ 2 ਮਿੰਟ ਦਾ ਸੈਸ਼ਨ ਖੋਲ੍ਹਦੀ ਹੈ। ਮੁਫ਼ਤ ਖਾਤਾ ਇਹ ਸੀਮਾਵਾਂ ਹਟਾ ਦਿੰਦਾ ਹੈ।';
 

@@ -70,6 +70,20 @@ final class V3Session {
     long quotaUsed = -1, quotaLimit = -1;
     long initialUsed, initialLimit;   // from the token lookup, sent once authenticated
     boolean quotaExceeded, quotaWarned;
+    // token activity (authenticated sessions only): recorder, id of the session row, number of the last connection
+    V3Activity activity;
+    String activityId;
+    private int connSeq;
+
+    private void record(final net.fenyo.vpnoverdns.db.Database.ActivityEvent e) {
+        if (activity != null) activity.add(e);
+    }
+
+    private void onClose(final V3Stream s) {
+        if (activity == null) return;
+        final int seq = s.seq;
+        s.onClose = () -> record(new net.fenyo.vpnoverdns.db.Database.ConnClose(activityId, seq, System.currentTimeMillis(), s.bytesOut, s.bytesIn));
+    }
 
     private static final class Packet {
         final int dseq;
@@ -324,20 +338,25 @@ final class V3Session {
         }
         final int port = V3.u16(data, 0);
         final String host = new String(data, 2, data.length - 2, StandardCharsets.UTF_8);
-        if (quotaExceeded) {
-            openError(stream, V3.OPEN_ERR_DENIED, "monthly quota exceeded");
-            return;
+        final int seq = ++connSeq;
+        record(new net.fenyo.vpnoverdns.db.Database.ConnOpen(activityId, seq, who, accountId, stream, host, port, System.currentTimeMillis()));
+        String refused = null;
+        int code = V3.OPEN_ERR_DENIED;
+        if (quotaExceeded) refused = "monthly quota exceeded";
+        else if (!allowedPorts.contains(port)) refused = "port " + port + " not allowed";
+        else if (streams.size() >= MAX_STREAMS) {
+            refused = "too many streams";
+            code = V3.OPEN_ERR_LIMIT;
         }
-        if (!allowedPorts.contains(port)) {
-            openError(stream, V3.OPEN_ERR_DENIED, "port " + port + " not allowed");
-            return;
-        }
-        if (streams.size() >= MAX_STREAMS) {
-            openError(stream, V3.OPEN_ERR_LIMIT, "too many streams");
+        if (refused != null) {
+            record(new net.fenyo.vpnoverdns.db.Database.ConnResult(activityId, seq, null, refused));
+            openError(stream, code, refused);
             return;
         }
         // placeholder until the connection is established (keeps the stream id reserved)
         final V3Stream pendingSlot = new V3Stream(stream, null, port);
+        pendingSlot.seq = seq;
+        onClose(pendingSlot);
         streams.put(stream, pendingSlot);
         log.info("TRACE: v3 OPEN;" + who + ";" + sid + ";" + stream + ";" + host + ";" + port + ";");
         executor.execute(() -> connect(pendingSlot, host, port));
@@ -383,10 +402,15 @@ final class V3Session {
             }
             if (s == null) {
                 streams.remove(slot.id);
+                record(new net.fenyo.vpnoverdns.db.Database.ConnResult(activityId, slot.seq, null, reason));
                 openError(slot.id, err, reason);
+                slot.close();
                 return;
             }
             s.opened = slot.opened;                            // the lifetime counts from the OPEN
+            s.seq = slot.seq;
+            onClose(s);
+            record(new net.fenyo.vpnoverdns.db.Database.ConnResult(activityId, slot.seq, chosen.getHostAddress(), "OK"));
             streams.put(slot.id, s);
             frame(V3.F_OPEN_OK, slot.id, new byte[0]);
             log.info("TRACE: v3 OPEN_OK;" + who + ";" + sid + ";" + slot.id + ";" + chosen.getHostAddress() + ";" + port + ";");
@@ -402,11 +426,26 @@ final class V3Session {
         log.info("TRACE: v3 OPEN_ERR;" + who + ";" + sid + ";" + stream + ";" + reason + ";");
     }
 
+    /** The token was revoked or its account deleted: streams reset, BYE (the session answers until the client gets it). */
+    void revoke() {
+        if (quotaExceeded || closed) return;
+        quotaExceeded = true;                          // refuses new streams
+        for (final Map.Entry<Integer, V3Stream> e : streams.entrySet()) {
+            e.getValue().close();
+            frame(V3.F_RST, e.getKey(), new byte[0]);
+        }
+        streams.clear();
+        frame(V3.F_BYE, 0, "token revoked or account closed; see https://www.vpnoverdns.com".getBytes(StandardCharsets.UTF_8));
+        log.info("TRACE: v3 token revoked;" + who + ";" + sid + ";");
+        record(new net.fenyo.vpnoverdns.db.Database.SessionEnd(activityId, System.currentTimeMillis(), "token revoked or account closed", bytesUp, bytesDown));
+    }
+
     void close(final String reason) {
         if (closed) return;
         closed = true;
         for (final V3Stream s : streams.values()) s.close();
         streams.clear();
+        record(new net.fenyo.vpnoverdns.db.Database.SessionEnd(activityId, System.currentTimeMillis(), reason, bytesUp, bytesDown));
         log.info("TRACE: v3 session closed;" + who + ";" + sid + ";" + reason + ";up=" + bytesUp + ";down=" + bytesDown + ";");
     }
 

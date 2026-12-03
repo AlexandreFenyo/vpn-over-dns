@@ -242,5 +242,6 @@
 "iosSuspend": "应用离开屏幕后不久，iOS 就会挂起它，连接随之中断。持久会话（tmux、screen）会在您回到应用时恢复。",
 "iosFilesPath": "文件 › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "直连 SSH 连接和隧道可以访问本地网络中的机器。",
-"emptyHostsPlus": "点按 + 添加主机。"
+"emptyHostsPlus": "点按 + 添加主机。",
+"openPortal": "登录或创建账户"
 }

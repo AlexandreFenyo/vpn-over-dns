@@ -90,6 +90,7 @@
   "cardAnonText": "Không cần tài khoản: chỉ ssh (cổng 22), phiên bị ngắt sau 2 phút.",
   "apiToken": "Mã thông báo API",
   "noTokenYet": "Chưa có mã thông báo? Hãy đăng nhập cổng thông tin https://www.vpnoverdns.com bằng Google.",
+  "openPortal": "Đăng nhập hoặc tạo tài khoản",
   "anonInfo": "Dùng thử ẩn danh mở một phiên 2 phút tới cổng 22 của máy bạn chọn. Tài khoản miễn phí sẽ bỏ các giới hạn này.",
   "pathTest": "Kiểm tra đường truyền DNS",
   "inProgress": "đang thực hiện…",

@@ -90,6 +90,7 @@
   "cardAnonText": "No account: ssh (port 22) only, session cut off after 2 minutes.",
   "apiToken": "API token",
   "noTokenYet": "No token yet? Sign in to the portal https://www.vpnoverdns.com with Google.",
+  "openPortal": "Sign in or create an account",
   "anonInfo": "The anonymous trial opens a 2-minute session to port 22 of the machine of your choice. A free account lifts these limits.",
   "pathTest": "DNS path test",
   "inProgress": "in progress…",

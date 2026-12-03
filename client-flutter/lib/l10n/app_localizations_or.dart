@@ -327,6 +327,9 @@ class AppLocalizationsOr extends AppLocalizations {
       'ଏପର୍ଯ୍ୟନ୍ତ ଟୋକେନ୍ ନାହିଁ? Google ସହ https://www.vpnoverdns.com ପୋର୍ଟାଲରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।';
 
   @override
+  String get openPortal => 'ସାଇନ୍ ଇନ୍ କରନ୍ତୁ କିମ୍ବା ଆକାଉଣ୍ଟ ତିଆରି କରନ୍ତୁ';
+
+  @override
   String get anonInfo =>
       'ଅଜ୍ଞାତ ଟ୍ରାଏଲ୍ ଆପଣ ବାଛିଥିବା ମେସିନ୍‌ର ପୋର୍ଟ 22କୁ 2 ମିନିଟ୍‌ର ଏକ ସେସନ୍ ଖୋଲେ। ଏକ ମାଗଣା ଆକାଉଣ୍ଟ ଏହି ସୀମା ହଟାଇଦିଏ।';
 

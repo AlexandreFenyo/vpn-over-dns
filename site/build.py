@@ -34,6 +34,8 @@ PAGES = [
      "How VPN-over-DNS carries TCP streams inside DNS queries and answers: protocol v3, encodings, reliability, security."),
     ("hack", None, "Blind hacker's DNS tunneling approach",
      "Bootstrap a full VPN client with nothing but dig and a core Perl installation: the client is downloaded through DNS queries."),
+    ("privacy", None, "Terms of use and privacy policy of VPN-over-DNS",
+     "Terms of use of the VPN-over-DNS service and what we record about you (GDPR)."),
     ("support", "Support", "VPN-over-DNS support", "Getting support for VPN-over-DNS."),
     ("contact", "Contact", "Contact VPN-over-DNS", "Contacting the VPN-over-DNS team."),
 ]
@@ -47,11 +49,13 @@ TOP = """<!DOCTYPE html>
 <meta name="description" content="{description}">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/assets/favicon.png">
+<script src="/assets/account.js" defer></script>
 </head>
 <body>
 <div class="page">
 <!--header start -->
 <div id="header">
+<div id="account"><a href="/account/login">Sign in</a><a href="/account/login?mode=signup" class="signup">Create account</a></div>
 <nav id="nav">
 <button class="toggle" type="button" onclick="this.parentNode.classList.toggle('open')">&#9776; Menu</button>
 <ul>
@@ -114,7 +118,7 @@ Explore the source tree on <a href="https://github.com/AlexandreFenyo/vpn-over-d
 <h2 class="bar">Your account</h2>
 <div class="form">
 <p><a href="/doc.html#anonymous">Anonymous access</a> needs no account: SSH (port 22) only, each connection lasts 2 minutes.</p>
-<p>An account gives you a token: your own ports, no time limit, a monthly quota. <a href="/contact.html">Ask for an account</a>.</p>
+<p>An account gives you tokens: no time limit, a monthly quota. <a href="/account/">Sign in with Google</a> to create one.</p>
 <p>2012-2016 accounts: <a href="/mail4hotspot/app/getuuid">get the uuid of your legacy account</a>.</p>
 </div>
 </div>
@@ -127,7 +131,8 @@ Explore the source tree on <a href="https://github.com/AlexandreFenyo/vpn-over-d
 <ul>
 {footer_menu}
 </ul>
-<p class="copyright">&copy; VPN-over-DNS. Free software, GPLv3. An Internet company by <a href="https://www.fenyo.net">Alexandre FENYO</a></p>
+<p class="copyright">&copy; VPN-over-DNS. Free software, GPLv3. An Internet company by <a href="https://www.fenyo.net">Alexandre FENYO</a>.
+<a href="/privacy.html">Terms of use and privacy</a></p>
 </div>
 <div class="side">
 <a class="old" href="/original/">VPN-over-DNS original web site (2012-2016)</a><br>
@@ -173,6 +178,10 @@ def main():
         (OUT / f"{name}.html").write_text(page, encoding="utf-8", newline="\n")
     # the old home page URL
     shutil.copy(OUT / "index.html", OUT / "home.html")
+    # layout of the portal pages, filled by the Java server (/account/): title and body markers
+    page = TOP.format(title="<!--PORTAL-TITLE-->", description="VPN-over-DNS account", menu=menu(None)) \
+        + "<!--PORTAL-BODY-->\n" + BOTTOM.format(footer_menu=footer_menu())
+    (OUT / "portal-template.html").write_text(page, encoding="utf-8", newline="\n")
     shutil.copy(ROOT / "style.css", OUT / "style.css")
     shutil.copytree(ROOT / "assets", OUT / "assets")
     print("built", len(PAGES) + 1, "pages in", OUT)

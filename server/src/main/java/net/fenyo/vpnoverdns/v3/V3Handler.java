@@ -35,16 +35,19 @@ public final class V3Handler {
     private final Database db;
     private final ExecutorService executor;
     private final Settings settings;
+    private final V3Activity activity;
     private final SecureRandom random = new SecureRandom();
     private final ConcurrentHashMap<Integer, V3Session> sessions = new ConcurrentHashMap<>();
     /** HELLO / ANON answers by client nonce, so that a query repeated by a resolver gets the same session. */
     private final ConcurrentHashMap<String, Integer> byNonce = new ConcurrentHashMap<>();
 
-    public V3Handler(final String tunnelDomain, final Database db, final ExecutorService executor, final Settings settings) {
+    public V3Handler(final String tunnelDomain, final Database db, final ExecutorService executor, final Settings settings,
+                     final V3Activity activity) {
         this.suffix = ".v3." + tunnelDomain;
         this.db = db;
         this.executor = executor;
         this.settings = settings;
+        this.activity = activity;
     }
 
     public boolean accepts(final DnsQuery q) {
@@ -153,6 +156,11 @@ public final class V3Handler {
                     token.kt(), nc, ns);
             s.initialUsed = token.usedBytes();
             s.initialLimit = token.quotaBytes();
+            final byte[] aid = new byte[10];
+            random.nextBytes(aid);
+            s.activity = activity;
+            s.activityId = V3.base32(aid);
+            activity.add(new Database.SessionStart(s.activityId, s.sid, tokenId, token.accountId(), client.getHostAddress(), software, s.created));
             sessions.put(s.sid, s);
             byNonce.put(nonceKey, s.sid);
             log.info("TRACE: v3 HELLO;" + tokenId + ";" + s.sid + ";enc=" + enc + ";max=" + max + ";" + software.replaceAll("\\p{Cntrl}", "?") + ";" + client.getHostAddress() + ";");
@@ -182,6 +190,7 @@ public final class V3Handler {
                 if (s.key == null) {
                     s.key = V3.hmac(s.kt, V3.ascii("key"), sidb, s.nc, s.ns);
                     log.info("TRACE: v3 AUTH ok;" + s.who + ";" + sid + ";");
+                    activity.add(new Database.SessionAuth(s.activityId, System.currentTimeMillis()));
                     s.quota(s.initialUsed, s.initialLimit);   // first QUOTA frame, in the first DATA answers
                     try {
                         db.v3TokenUsed(s.who);
@@ -317,6 +326,29 @@ public final class V3Handler {
         for (final V3Session s : taken.keySet()) synchronized (s) {
             final Database.V3Usage u = usage.get(s.accountId);
             if (u != null) s.quota(u.usedBytes(), u.quotaBytes());
+        }
+    }
+
+    /**
+     * Ends the sessions of tokens revoked meanwhile (portal, manage.sh) or of accounts no longer active (deleted, blocked):
+     * a BYE frame tells the client why.
+     */
+    public void closeRevoked() {
+        final Set<String> ids = new java.util.HashSet<>();
+        for (final V3Session s : sessions.values()) synchronized (s) {
+            if (!s.anonymous && s.key != null && !s.closed) ids.add(s.who);
+        }
+        if (ids.isEmpty()) return;
+        final Set<String> revoked;
+        try {
+            revoked = db.v3Unusable(ids);
+        } catch (final Exception ex) {
+            log.warning("v3 revocation check failed: " + ex);
+            return;
+        }
+        if (revoked.isEmpty()) return;
+        for (final V3Session s : sessions.values()) synchronized (s) {
+            if (!s.anonymous && !s.closed && revoked.contains(s.who)) s.revoke();
         }
     }
 

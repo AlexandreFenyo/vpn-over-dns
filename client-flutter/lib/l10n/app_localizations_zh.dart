@@ -319,6 +319,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '还没有令牌？请使用 Google 登录门户网站 https://www.vpnoverdns.com。';
 
   @override
+  String get openPortal => '登录或创建账户';
+
+  @override
   String get anonInfo => '匿名试用会打开一个 2 分钟的会话，连接到您所选机器的端口 22。免费账户可解除这些限制。';
 
   @override
@@ -1685,6 +1688,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '还没有令牌？请使用 Google 登录门户网站 https://www.vpnoverdns.com。';
 
   @override
+  String get openPortal => '登录或创建账户';
+
+  @override
   String get anonInfo => '匿名试用会打开一个 2 分钟的会话，连接到您所选机器的端口 22。免费账户可解除这些限制。';
 
   @override
@@ -3049,6 +3055,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get noTokenYet =>
       '還沒有權杖嗎？請使用 Google 登入入口網站 https://www.vpnoverdns.com。';
+
+  @override
+  String get openPortal => '登入或建立帳戶';
 
   @override
   String get anonInfo => '匿名試用會開啟一個 2 分鐘的工作階段，連線到您所選機器的連接埠 22。免費帳號可解除這些限制。';

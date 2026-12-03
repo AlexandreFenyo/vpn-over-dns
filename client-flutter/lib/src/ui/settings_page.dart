@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../desktop.dart';
+import '../portal.dart';
 import '../l10n.dart';
 import '../model.dart';
 import '../secrets.dart';
@@ -192,11 +193,11 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           if (tokenError != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(tokenError!, style: const TextStyle(color: C.redText, fontSize: 12.5))),
           const SizedBox(height: 10),
-          Row(children: [
+          Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
             PrimaryButton(tr.saveToken, onPressed: _saveToken),
-            const SizedBox(width: 10),
+            SecondaryButton(tr.openPortal, onPressed: openPortal),
             if (app.allowedPorts.isNotEmpty && !app.anonymousSession)
-              Expanded(child: Text(tr.allowedPorts(app.allowedPorts.join(', ')), style: const TextStyle(fontSize: 12, color: C.muted))),
+              Text(tr.allowedPorts(app.allowedPorts.join(', ')), style: const TextStyle(fontSize: 12, color: C.muted)),
           ]),
           const SizedBox(height: 12),
           CheckboxListTile(

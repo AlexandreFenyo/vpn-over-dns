@@ -90,6 +90,7 @@
   "cardAnonText": "계정 없이: ssh(포트 22)만 가능하며, 세션은 2분 후 끊어집니다.",
   "apiToken": "API 토큰",
   "noTokenYet": "아직 토큰이 없나요? Google 계정으로 포털 https://www.vpnoverdns.com 에 로그인하세요.",
+  "openPortal": "로그인 또는 계정 만들기",
   "anonInfo": "익명 체험은 원하는 컴퓨터의 포트 22로 2분간 세션을 엽니다. 무료 계정을 만들면 이 제한이 해제됩니다.",
   "pathTest": "DNS 경로 테스트",
   "inProgress": "진행 중…",

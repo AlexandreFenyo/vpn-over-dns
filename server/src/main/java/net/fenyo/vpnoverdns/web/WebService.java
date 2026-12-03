@@ -49,6 +49,11 @@ public final class WebService {
         server.createContext(PREFIX + "mobile-get-user", ex -> handle(ex, true));
     }
 
+    /** The user portal (/account/) is served by the same HTTP server. */
+    public void add(final Portal portal) {
+        portal.register(server);
+    }
+
     public void start() {
         server.start();
         log.info("account web service listening on port " + server.getAddress().getPort());

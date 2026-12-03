@@ -90,6 +90,7 @@
   "cardAnonText": "Fiók nélkül: csak ssh (22-es port), a munkamenet 2 perc után megszakad.",
   "apiToken": "API-token",
   "noTokenYet": "Még nincs tokenje? Jelentkezzen be a https://www.vpnoverdns.com portálra Google-fiókkal.",
+  "openPortal": "Bejelentkezés vagy fiók létrehozása",
   "anonInfo": "A névtelen kipróbálás 2 perces munkamenetet nyit a választott gép 22-es portjára. Egy ingyenes fiók megszünteti ezeket a korlátokat.",
   "pathTest": "DNS-útvonal tesztelése",
   "inProgress": "folyamatban…",

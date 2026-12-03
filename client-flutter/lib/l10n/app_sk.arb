@@ -90,6 +90,7 @@
   "cardAnonText": "Bez účtu: iba ssh (port 22), relácia sa preruší po 2 minútach.",
   "apiToken": "API token",
   "noTokenYet": "Ešte nemáte token? Prihláste sa na portál https://www.vpnoverdns.com cez Google.",
+  "openPortal": "Prihlásiť sa alebo vytvoriť účet",
   "anonInfo": "Anonymná skúška otvorí 2-minútovú reláciu na port 22 stroja podľa vášho výberu. Bezplatný účet tieto obmedzenia odstráni.",
   "pathTest": "Test cesty DNS",
   "inProgress": "prebieha…",

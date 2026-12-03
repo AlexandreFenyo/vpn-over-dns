@@ -90,6 +90,7 @@
   "cardAnonText": "无需账户：仅限 ssh（端口 22），会话 2 分钟后断开。",
   "apiToken": "API 令牌",
   "noTokenYet": "还没有令牌？请使用 Google 登录门户网站 https://www.vpnoverdns.com。",
+  "openPortal": "登录或创建账户",
   "anonInfo": "匿名试用会打开一个 2 分钟的会话，连接到您所选机器的端口 22。免费账户可解除这些限制。",
   "pathTest": "DNS 路径测试",
   "inProgress": "进行中…",

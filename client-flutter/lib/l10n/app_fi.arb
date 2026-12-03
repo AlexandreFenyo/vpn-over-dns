@@ -90,6 +90,7 @@
   "cardAnonText": "Ilman tiliä: vain ssh (portti 22), istunto katkaistaan 2 minuutin kuluttua.",
   "apiToken": "API-tunnus",
   "noTokenYet": "Eikö tunnusta vielä ole? Kirjaudu portaaliin https://www.vpnoverdns.com Googlella.",
+  "openPortal": "Kirjaudu sisään tai luo tili",
   "anonInfo": "Anonyymi kokeilu avaa 2 minuutin istunnon valitsemasi koneen porttiin 22. Ilmainen tili poistaa nämä rajoitukset.",
   "pathTest": "DNS-reitin testi",
   "inProgress": "käynnissä…",

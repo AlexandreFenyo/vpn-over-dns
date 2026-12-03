@@ -328,6 +328,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'ยังไม่มีโทเคนใช่ไหม ลงชื่อเข้าใช้พอร์ทัล https://www.vpnoverdns.com ด้วย Google';
 
   @override
+  String get openPortal => 'ลงชื่อเข้าใช้หรือสร้างบัญชี';
+
+  @override
   String get anonInfo =>
       'การทดลองใช้แบบไม่ระบุตัวตนจะเปิดเซสชัน 2 นาทีไปยังพอร์ต 22 ของเครื่องที่คุณเลือก บัญชีฟรีจะยกเลิกข้อจำกัดเหล่านี้';
 

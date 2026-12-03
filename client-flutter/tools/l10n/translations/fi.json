@@ -400,5 +400,6 @@
 "iosSuspend": "iOS keskeyttää sovelluksen pian sen poistuttua näytöltä: yhteydet katkeavat silloin. Pysyvät istunnot (tmux, screen) jatkuvat, kun palaat sovellukseen.",
 "iosFilesPath": "Tiedostot › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Suorat SSH-yhteydet ja tunnelit voivat kohdistua paikallisverkon koneisiin.",
-"emptyHostsPlus": "Lisää isäntä +-painikkeella."
+"emptyHostsPlus": "Lisää isäntä +-painikkeella.",
+"openPortal": "Kirjaudu sisään tai luo tili"
 }

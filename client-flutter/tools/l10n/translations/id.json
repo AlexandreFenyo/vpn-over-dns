@@ -400,5 +400,6 @@
 "iosSuspend": "iOS menangguhkan aplikasi tidak lama setelah keluar dari layar: koneksi lalu berhenti. Sesi persisten (tmux, screen) dilanjutkan saat Anda kembali ke aplikasi.",
 "iosFilesPath": "Berkas › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Koneksi SSH langsung dan tunnel dapat menjangkau mesin di jaringan lokal.",
-"emptyHostsPlus": "Tambahkan host dengan +."
+"emptyHostsPlus": "Tambahkan host dengan +.",
+"openPortal": "Masuk atau buat akun"
 }

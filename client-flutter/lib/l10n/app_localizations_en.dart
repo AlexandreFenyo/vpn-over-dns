@@ -326,6 +326,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No token yet? Sign in to the portal https://www.vpnoverdns.com with Google.';
 
   @override
+  String get openPortal => 'Sign in or create an account';
+
+  @override
   String get anonInfo =>
       'The anonymous trial opens a 2-minute session to port 22 of the machine of your choice. A free account lifts these limits.';
 
@@ -1723,6 +1726,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   @override
   String get noTokenYet =>
       'No token yet? Sign in to the portal https://www.vpnoverdns.com with Google.';
+
+  @override
+  String get openPortal => 'Sign in or create an account';
 
   @override
   String get anonInfo =>
@@ -3124,6 +3130,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
       'No token yet? Sign in to the portal https://www.vpnoverdns.com with Google.';
 
   @override
+  String get openPortal => 'Sign in or create an account';
+
+  @override
   String get anonInfo =>
       'The anonymous trial opens a 2-minute session to port 22 of the machine of your choice. A free account removes these limits.';
 
@@ -4521,6 +4530,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get noTokenYet =>
       'No token yet? Sign in to the portal https://www.vpnoverdns.com with Google.';
+
+  @override
+  String get openPortal => 'Sign in or create an account';
 
   @override
   String get anonInfo =>

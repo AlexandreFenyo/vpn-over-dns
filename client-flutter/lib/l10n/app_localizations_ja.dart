@@ -320,6 +320,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'トークンをお持ちでない場合は、Googleでポータル https://www.vpnoverdns.com にログインしてください。';
 
   @override
+  String get openPortal => 'ログインまたはアカウント作成';
+
+  @override
   String get anonInfo =>
       '匿名お試しでは、任意のマシンのポート22に2分間のセッションを開きます。無料アカウントを作成すると、これらの制限がなくなります。';
 

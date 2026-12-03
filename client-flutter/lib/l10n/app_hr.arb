@@ -90,6 +90,7 @@
   "cardAnonText": "Bez računa: samo ssh (port 22), sesija se prekida nakon 2 minute.",
   "apiToken": "API token",
   "noTokenYet": "Još nemate token? Prijavite se na portal https://www.vpnoverdns.com putem Googlea.",
+  "openPortal": "Prijavite se ili izradite račun",
   "anonInfo": "Anonimno isprobavanje otvara sesiju od 2 minute prema portu 22 računala po vašem izboru. Besplatan račun uklanja ta ograničenja.",
   "pathTest": "Test DNS puta",
   "inProgress": "u tijeku…",

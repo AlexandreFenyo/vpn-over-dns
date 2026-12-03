@@ -327,6 +327,9 @@ class AppLocalizationsRo extends AppLocalizations {
       'Nu aveți încă un token? Conectați-vă la portalul https://www.vpnoverdns.com cu Google.';
 
   @override
+  String get openPortal => 'Conectează-te sau creează un cont';
+
+  @override
   String get anonInfo =>
       'Încercarea anonimă deschide o sesiune de 2 minute către portul 22 al mașinii alese de dumneavoastră. Un cont gratuit ridică aceste limite.';
 

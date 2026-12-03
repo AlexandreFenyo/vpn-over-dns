@@ -400,5 +400,6 @@
 "iosSuspend": "iOS aplikacijo ustavi kmalu po tem, ko zapusti zaslon: povezave se nato prekinejo. Trajne seje (tmux, screen) se nadaljujejo ob vrnitvi v aplikacijo.",
 "iosFilesPath": "Datoteke › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Neposredne povezave SSH in tuneli lahko ciljajo na računalnike v lokalnem omrežju.",
-"emptyHostsPlus": "Dodajte gostitelja s +."
+"emptyHostsPlus": "Dodajte gostitelja s +.",
+"openPortal": "Prijava ali ustvarjanje računa"
 }

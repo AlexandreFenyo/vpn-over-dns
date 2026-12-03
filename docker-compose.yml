@@ -55,9 +55,16 @@ services:
       # the server's own addresses, never reachable through a tunnel (with private networks, loopback...)
       SELF_ADDRESSES: "${PUBLIC_IP}/32,${PUBLIC_IP6}/64"
       LOG_LEVEL: INFO
-    secrets: [db_password]
+      # user portal (/account/): sign-in with Google (OIDC); the OAuth client secret is in secrets/google_client_secret
+      # (empty: sign-in disabled); the page layout is the site's portal-template.html (site/build.py)
+      PORTAL_BASE_URL: "https://www.vpnoverdns.com"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      GOOGLE_CLIENT_SECRET_FILE: /run/secrets/google_client_secret
+      PORTAL_TEMPLATE: /www/portal-template.html
+    secrets: [db_password, google_client_secret]
     volumes:
       - ./zone:/etc/vpnoverdns:ro
+      - /root/www/vpnoverdns:/www:ro
     ports:
       - "${PUBLIC_IP}:53:53/udp"
       - "${PUBLIC_IP}:53:53/tcp"
@@ -125,3 +132,5 @@ volumes:
 secrets:
   db_password:
     file: ./secrets/db_password
+  google_client_secret:
+    file: ./secrets/google_client_secret

@@ -328,6 +328,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Ще немає токена? Увійдіть на портал https://www.vpnoverdns.com через Google.';
 
   @override
+  String get openPortal => 'Увійти або створити обліковий запис';
+
+  @override
   String get anonInfo =>
       'Анонімна проба відкриває 2-хвилинну сесію на порт 22 обраної вами машини. Безкоштовний обліковий запис знімає ці обмеження.';
 

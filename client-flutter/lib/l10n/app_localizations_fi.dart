@@ -327,6 +327,9 @@ class AppLocalizationsFi extends AppLocalizations {
       'Eikö tunnusta vielä ole? Kirjaudu portaaliin https://www.vpnoverdns.com Googlella.';
 
   @override
+  String get openPortal => 'Kirjaudu sisään tai luo tili';
+
+  @override
   String get anonInfo =>
       'Anonyymi kokeilu avaa 2 minuutin istunnon valitsemasi koneen porttiin 22. Ilmainen tili poistaa nämä rajoitukset.';
 

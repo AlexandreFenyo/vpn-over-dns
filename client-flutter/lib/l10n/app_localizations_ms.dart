@@ -326,6 +326,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Belum ada token? Log masuk ke portal https://www.vpnoverdns.com dengan Google.';
 
   @override
+  String get openPortal => 'Log masuk atau cipta akaun';
+
+  @override
   String get anonInfo =>
       'Percubaan tanpa nama membuka sesi 2 minit ke port 22 mesin pilihan anda. Akaun percuma menghapuskan had ini.';
 

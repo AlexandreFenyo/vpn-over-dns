@@ -325,6 +325,9 @@ class AppLocalizationsHe extends AppLocalizations {
       'עדיין אין אסימון? היכנסו לפורטל https://www.vpnoverdns.com עם Google.';
 
   @override
+  String get openPortal => 'התחברות או יצירת חשבון';
+
+  @override
   String get anonInfo =>
       'הניסיון האנונימי פותח הפעלה של 2 דקות ליציאה 22 של המחשב לפי בחירתכם. חשבון חינמי מסיר את ההגבלות.';
 

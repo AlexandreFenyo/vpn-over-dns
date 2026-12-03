@@ -90,6 +90,7 @@
   "cardAnonText": "Utan konto: endast ssh (port 22), sessionen avbryts efter 2 minuter.",
   "apiToken": "API-token",
   "noTokenYet": "Ingen token än? Logga in på portalen https://www.vpnoverdns.com med Google.",
+  "openPortal": "Logga in eller skapa ett konto",
   "anonInfo": "Den anonyma provperioden öppnar en session på 2 minuter till port 22 på valfri maskin. Ett gratis konto tar bort dessa begränsningar.",
   "pathTest": "Test av DNS-vägen",
   "inProgress": "pågår …",

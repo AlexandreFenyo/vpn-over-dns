@@ -328,6 +328,9 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δεν έχετε ακόμη διακριτικό; Συνδεθείτε στην πύλη https://www.vpnoverdns.com με Google.';
 
   @override
+  String get openPortal => 'Σύνδεση ή δημιουργία λογαριασμού';
+
+  @override
   String get anonInfo =>
       'Η ανώνυμη δοκιμή ανοίγει μια συνεδρία 2 λεπτών προς τη θύρα 22 του υπολογιστή της επιλογής σας. Ένας δωρεάν λογαριασμός άρει αυτούς τους περιορισμούς.';
 

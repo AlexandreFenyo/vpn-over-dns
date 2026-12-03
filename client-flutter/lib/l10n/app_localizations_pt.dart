@@ -328,6 +328,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ainda não tem um token? Entre no portal https://www.vpnoverdns.com com o Google.';
 
   @override
+  String get openPortal => 'Entrar ou criar uma conta';
+
+  @override
   String get anonInfo =>
       'O teste anônimo abre uma sessão de 2 minutos para a porta 22 da máquina que você quiser. Uma conta gratuita remove esses limites.';
 

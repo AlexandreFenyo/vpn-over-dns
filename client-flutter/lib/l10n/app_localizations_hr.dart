@@ -326,6 +326,9 @@ class AppLocalizationsHr extends AppLocalizations {
       'Još nemate token? Prijavite se na portal https://www.vpnoverdns.com putem Googlea.';
 
   @override
+  String get openPortal => 'Prijavite se ili izradite račun';
+
+  @override
   String get anonInfo =>
       'Anonimno isprobavanje otvara sesiju od 2 minute prema portu 22 računala po vašem izboru. Besplatan račun uklanja ta ograničenja.';
 

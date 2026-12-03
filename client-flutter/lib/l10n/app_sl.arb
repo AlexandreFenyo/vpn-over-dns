@@ -90,6 +90,7 @@
   "cardAnonText": "Brez računa: samo ssh (vrata 22), seja se prekine po 2 minutah.",
   "apiToken": "Žeton API",
   "noTokenYet": "Še nimate žetona? Prijavite se na portal https://www.vpnoverdns.com z Googlom.",
+  "openPortal": "Prijava ali ustvarjanje računa",
   "anonInfo": "Anonimni preizkus odpre 2-minutno sejo do vrat 22 izbranega računalnika. Brezplačen račun odpravi te omejitve.",
   "pathTest": "Preizkus poti DNS",
   "inProgress": "v teku…",

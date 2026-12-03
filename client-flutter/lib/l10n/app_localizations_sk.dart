@@ -327,6 +327,9 @@ class AppLocalizationsSk extends AppLocalizations {
       'Ešte nemáte token? Prihláste sa na portál https://www.vpnoverdns.com cez Google.';
 
   @override
+  String get openPortal => 'Prihlásiť sa alebo vytvoriť účet';
+
+  @override
   String get anonInfo =>
       'Anonymná skúška otvorí 2-minútovú reláciu na port 22 stroja podľa vášho výberu. Bezplatný účet tieto obmedzenia odstráni.';
 

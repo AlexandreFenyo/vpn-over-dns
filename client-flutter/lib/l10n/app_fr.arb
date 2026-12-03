@@ -330,6 +330,10 @@
   "@noTokenYet": {
     "description": "keep the URL unchanged"
   },
+  "openPortal": "Se connecter ou créer un compte",
+  "@openPortal": {
+    "description": "button: opens the web portal (sign-in with Google) where the user creates an account and API tokens"
+  },
   "anonInfo": "L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. Un compte gratuit lève ces limites.",
   "pathTest": "Test du chemin DNS",
   "inProgress": "en cours…",

@@ -330,6 +330,9 @@ class AppLocalizationsMl extends AppLocalizations {
       'ടോക്കൺ ഇതുവരെ ഇല്ലേ? Google ഉപയോഗിച്ച് https://www.vpnoverdns.com പോർട്ടലിൽ ലോഗിൻ ചെയ്യുക.';
 
   @override
+  String get openPortal => 'സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ അക്കൗണ്ട് സൃഷ്ടിക്കുക';
+
+  @override
   String get anonInfo =>
       'അജ്ഞാത പരീക്ഷണം നിങ്ങൾ തിരഞ്ഞെടുത്ത മെഷീന്റെ പോർട്ട് 22-ലേക്ക് 2 മിനിറ്റ് സെഷൻ തുറക്കുന്നു. സൗജന്യ അക്കൗണ്ട് ഈ പരിധികൾ ഒഴിവാക്കുന്നു.';
 

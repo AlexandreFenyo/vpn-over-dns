@@ -400,5 +400,6 @@
 "iosSuspend": "iOS onderbreekt de app kort nadat ze het scherm verlaat: de verbindingen stoppen dan. Persistente sessies (tmux, screen) worden hervat bij terugkeer in de app.",
 "iosFilesPath": "Bestanden › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Directe SSH-verbindingen en tunnels kunnen machines op het lokale netwerk benaderen.",
-"emptyHostsPlus": "Voeg een host toe met +."
+"emptyHostsPlus": "Voeg een host toe met +.",
+"openPortal": "Inloggen of een account aanmaken"
 }

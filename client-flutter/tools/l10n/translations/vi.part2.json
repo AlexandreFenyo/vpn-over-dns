@@ -212,5 +212,6 @@
 "iosSuspend": "iOS tạm dừng ứng dụng ngay sau khi ứng dụng rời màn hình: các kết nối sẽ dừng. Các phiên bền vững (tmux, screen) được tiếp tục khi bạn quay lại ứng dụng.",
 "iosFilesPath": "Tệp › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Các kết nối SSH trực tiếp và các đường hầm có thể nhắm tới các máy trong mạng cục bộ.",
-"emptyHostsPlus": "Hãy thêm một máy chủ bằng +."
+"emptyHostsPlus": "Hãy thêm một máy chủ bằng +.",
+"openPortal": "Đăng nhập hoặc tạo tài khoản"
 }

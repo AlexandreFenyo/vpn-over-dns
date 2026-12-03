@@ -35,6 +35,7 @@ struct Onboarding: View {
                             if let errorText { Text(errorText).font(.system(size: 13)).foregroundStyle(C.redText) }
                             Text("Pas encore de jeton ? Connectez-vous au portail https://www.vpnoverdns.com avec Google.")
                                 .font(.system(size: 13)).foregroundStyle(C.muted)
+                            Link(destination: portalURL) { Text("Se connecter ou créer un compte") }.buttonStyle(OutlineButtonStyle())
                         }
                         .transition(.asymmetric(insertion: .move(edge: .leading), removal: .move(edge: .trailing)).combined(with: .opacity))
                     } else {

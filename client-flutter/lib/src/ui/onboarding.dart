@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../portal.dart';
 import '../l10n.dart';
 import '../rust/api/vod.dart' as vod;
 import 'theme.dart';
@@ -117,6 +118,8 @@ class _OnboardingState extends State<Onboarding> {
             if (error != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(error!, style: const TextStyle(color: C.redText, fontSize: 13))),
             const SizedBox(height: 6),
             Text(tr.noTokenYet, style: const TextStyle(fontSize: 13, color: C.muted)),
+            const SizedBox(height: 8),
+            Align(alignment: AlignmentDirectional.centerStart, child: SecondaryButton(tr.openPortal, onPressed: openPortal)),
           ] else
             Panel(
               child: Text(tr.anonInfo, style: TextStyle(fontSize: 13, color: C.text2, height: 1.6)),

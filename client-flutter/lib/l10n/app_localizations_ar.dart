@@ -330,6 +330,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'ليس لديك رمز بعد؟ سجّل الدخول إلى البوابة https://www.vpnoverdns.com عبر Google.';
 
   @override
+  String get openPortal => 'تسجيل الدخول أو إنشاء حساب';
+
+  @override
   String get anonInfo =>
       'تفتح التجربة المجهولة جلسة مدتها دقيقتان إلى المنفذ 22 للجهاز الذي تختاره. الحساب المجاني يرفع هذه القيود.';
 

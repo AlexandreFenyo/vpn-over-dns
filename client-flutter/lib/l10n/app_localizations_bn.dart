@@ -325,6 +325,9 @@ class AppLocalizationsBn extends AppLocalizations {
       'এখনও টোকেন নেই? Google দিয়ে পোর্টাল https://www.vpnoverdns.com-এ লগ ইন করুন।';
 
   @override
+  String get openPortal => 'সাইন ইন করুন বা অ্যাকাউন্ট তৈরি করুন';
+
+  @override
   String get anonInfo =>
       'বেনামি পরীক্ষা আপনার পছন্দের মেশিনের পোর্ট ২২-এ ২ মিনিটের একটি সেশন খোলে। একটি বিনামূল্যের অ্যাকাউন্ট এই সীমা তুলে দেয়।';
 

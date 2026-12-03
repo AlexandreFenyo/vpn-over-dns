@@ -53,6 +53,9 @@ extension Font {
     }
 }
 
+/// The web portal: sign-in with Google, account creation, API tokens and their activity.
+let portalURL = URL(string: "https://www.vpnoverdns.com/account/")!
+
 /// A localized String, for text built in code (outside of `Text("literal")`, which localizes by itself): the key is the
 /// French text, translated by Localizable.xcstrings.
 func L(_ key: LocalizedStringResource) -> String { String(localized: key) }

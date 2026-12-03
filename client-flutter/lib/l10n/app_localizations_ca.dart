@@ -327,6 +327,9 @@ class AppLocalizationsCa extends AppLocalizations {
       'Encara no teniu cap token? Inicieu la sessió al portal https://www.vpnoverdns.com amb Google.';
 
   @override
+  String get openPortal => 'Inicia la sessió o crea un compte';
+
+  @override
   String get anonInfo =>
       'La prova anònima obre una sessió de 2 minuts cap al port 22 de la màquina que trieu. Un compte gratuït elimina aquests límits.';
 

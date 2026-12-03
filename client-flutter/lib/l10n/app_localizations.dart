@@ -727,6 +727,12 @@ abstract class AppLocalizations {
   /// **'Pas encore de jeton ? Connectez-vous au portail https://www.vpnoverdns.com avec Google.'**
   String get noTokenYet;
 
+  /// button: opens the web portal (sign-in with Google) where the user creates an account and API tokens
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter ou créer un compte'**
+  String get openPortal;
+
   /// No description provided for @anonInfo.
   ///
   /// In fr, this message translates to:

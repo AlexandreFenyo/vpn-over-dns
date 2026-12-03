@@ -400,5 +400,6 @@
 "iosSuspend": "iOS, uygulama ekrandan çıktıktan kısa süre sonra onu askıya alır: bağlantılar bu durumda durur. Kalıcı oturumlar (tmux, screen) uygulamaya dönünce sürdürülür.",
 "iosFilesPath": "Dosyalar › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Doğrudan SSH bağlantıları ve tüneller yerel ağdaki makinelere yönelebilir.",
-"emptyHostsPlus": "+ ile bir sunucu ekleyin."
+"emptyHostsPlus": "+ ile bir sunucu ekleyin.",
+"openPortal": "Giriş yap veya hesap oluştur"
 }

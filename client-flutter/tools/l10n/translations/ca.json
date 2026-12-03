@@ -400,5 +400,6 @@
 "iosSuspend": "iOS suspèn l’aplicació poc després que deixi la pantalla: les connexions s’aturen llavors. Les sessions persistents (tmux, screen) es reprenen en tornar a l’aplicació.",
 "iosFilesPath": "Fitxers › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Les connexions SSH directes i els túnels poden apuntar a màquines de la xarxa local.",
-"emptyHostsPlus": "Afegiu un amfitrió amb +."
+"emptyHostsPlus": "Afegiu un amfitrió amb +.",
+"openPortal": "Inicia la sessió o crea un compte"
 }

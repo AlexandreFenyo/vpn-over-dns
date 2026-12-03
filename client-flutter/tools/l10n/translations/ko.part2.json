@@ -242,5 +242,6 @@
 "iosSuspend": "iOS는 앱이 화면에서 사라진 직후 앱을 일시 중단하므로 연결이 중지됩니다. 지속 세션(tmux, screen)은 앱으로 돌아오면 다시 이어집니다.",
 "iosFilesPath": "파일 › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "직접 SSH 연결과 터널은 로컬 네트워크의 컴퓨터를 대상으로 할 수 있습니다.",
-"emptyHostsPlus": "+로 호스트를 추가하세요."
+"emptyHostsPlus": "+로 호스트를 추가하세요.",
+"openPortal": "로그인 또는 계정 만들기"
 }

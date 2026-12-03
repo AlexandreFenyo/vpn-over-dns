@@ -326,6 +326,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Henüz belirteciniz yok mu? Portala https://www.vpnoverdns.com adresinden Google ile giriş yapın.';
 
   @override
+  String get openPortal => 'Giriş yap veya hesap oluştur';
+
+  @override
   String get anonInfo =>
       'Anonim deneme, seçtiğiniz makinenin 22. portuna 2 dakikalık bir oturum açar. Ücretsiz bir hesap bu sınırları kaldırır.';
 

@@ -242,5 +242,6 @@
 "iosSuspend": "App 離開畫面後不久，iOS 就會暫停它，連線隨之中斷。持續性工作階段（tmux、screen）會在您回到 App 時恢復。",
 "iosFilesPath": "檔案 › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "直接 SSH 連線與通道可以存取區域網路中的機器。",
-"emptyHostsPlus": "點一下 + 加入主機。"
+"emptyHostsPlus": "點一下 + 加入主機。",
+"openPortal": "登入或建立帳戶"
 }

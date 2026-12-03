@@ -326,6 +326,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'अभी तक टोकन नहीं है? Google से पोर्टल https://www.vpnoverdns.com पर लॉग इन करें।';
 
   @override
+  String get openPortal => 'साइन इन करें या खाता बनाएँ';
+
+  @override
   String get anonInfo =>
       'अनाम परीक्षण आपकी चुनी हुई मशीन के पोर्ट 22 तक 2 मिनट का सेशन खोलता है। मुफ़्त खाता इन सीमाओं को हटा देता है।';
 

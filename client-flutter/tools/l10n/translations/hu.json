@@ -400,5 +400,6 @@
 "iosSuspend": "Az iOS nem sokkal azután felfüggeszti az alkalmazást, hogy elhagyja a képernyőt: a kapcsolatok ilyenkor megszakadnak. A tartós munkamenetek (tmux, screen) az alkalmazásba visszatérve folytathatók.",
 "iosFilesPath": "Fájlok › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "A közvetlen SSH-kapcsolatok és az alagutak a helyi hálózat gépeit is célozhatják.",
-"emptyHostsPlus": "Adjon hozzá gazdagépet a + gombbal."
+"emptyHostsPlus": "Adjon hozzá gazdagépet a + gombbal.",
+"openPortal": "Bejelentkezés vagy fiók létrehozása"
 }

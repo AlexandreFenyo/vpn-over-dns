@@ -338,3 +338,36 @@ figure.gauge figcaption { font: 11px/15px Arial, Helvetica, sans-serif; color: #
   #footer { flex-direction: column; }
   #footer .side { text-align: left; }
 }
+
+/* ------------------------------------------------ account (top right) and portal pages */
+#account {
+  position: absolute; top: 8px; right: 12px; z-index: 3;
+  display: flex; gap: 6px; font: bold 12px/16px Arial, Helvetica, sans-serif;
+}
+#account a {
+  color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 3px;
+  border: 1px solid rgba(255,255,255,.55); background: rgba(0,0,0,.12);
+}
+#account a.signup { background: #FF9C3A; border-color: #FF9C3A; color: #222; }
+#account a:hover { background: #fff; color: #287ea0; border-color: #fff; }
+.portal .btn {
+  display: inline-block; font: bold 13px/18px Arial, Helvetica, sans-serif; color: #fff; background: #5F860B;
+  border: 1px solid #5F860B; border-radius: 3px; padding: 6px 14px; text-decoration: none; cursor: pointer; margin: 2px 0;
+}
+.portal .btn:hover { background: #D76E08; border-color: #D76E08; color: #fff; }
+.portal .btn.secondary { background: #fff; color: #5F860B; }
+.portal .btn.secondary:hover { background: #F4F4E8; color: #D76E08; border-color: #D76E08; }
+.portal .btn.danger { background: #B3261E; border-color: #B3261E; }
+.portal .btn.small { font-size: 11.5px; line-height: 14px; padding: 3px 8px; }
+.portal form.inline { display: inline; }
+.portal input[type=text] { font: 13px Arial, Helvetica, sans-serif; padding: 5px 7px; border: 1px solid #C9C9B5; border-radius: 3px; width: 220px; max-width: 100%; }
+.portal .note { background: #FFF3E0; border-left: 4px solid #FF9C3A; padding: 8px 12px; color: #4a4a44; }
+.portal .newtoken { background: #EEF6E0; border: 1px solid #A9C46E; padding: 10px 14px; margin: 0 0 14px; }
+.portal code.token { display: block; font-size: 14px; line-height: 20px; color: #222; background: #fff; padding: 8px; border: 1px dashed #A9C46E; word-break: break-all; user-select: all; }
+.portal table.kv th { width: 160px; }
+.portal tr.revoked td { color: #A0A094; }
+.portal .scroll { overflow-x: auto; }
+.portal table.dl td { font-size: 12px; }
+@media (max-width: 640px) {
+  #account { position: static; justify-content: flex-end; padding: 6px 8px 0; background: #287ea0; }
+}

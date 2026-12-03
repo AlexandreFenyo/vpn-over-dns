@@ -327,6 +327,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas encore de jeton ? Connectez-vous au portail https://www.vpnoverdns.com avec Google.';
 
   @override
+  String get openPortal => 'Se connecter ou créer un compte';
+
+  @override
   String get anonInfo =>
       'L’essai anonyme ouvre une session de 2 minutes vers le port 22 de la machine de votre choix. Un compte gratuit lève ces limites.';
 
@@ -1725,6 +1728,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   @override
   String get noTokenYet =>
       'Pas encore de jeton? Connectez-vous au portail https://www.vpnoverdns.com avec Google.';
+
+  @override
+  String get openPortal => 'Se connecter ou créer un compte';
 
   @override
   String get anonInfo =>

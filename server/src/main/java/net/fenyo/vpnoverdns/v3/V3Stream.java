@@ -22,6 +22,8 @@ final class V3Stream {
     private boolean closed;
     long bytesIn, bytesOut;
     long opened = System.currentTimeMillis();
+    int seq;                          // number of the connection in its session (token activity)
+    Runnable onClose;                 // records the end of the connection (token activity), run once
 
     V3Stream(final int id, final InetAddress address, final int port) {
         this.id = id;
@@ -110,6 +112,7 @@ final class V3Stream {
     synchronized void close() {
         if (closed) return;
         closed = true;
+        if (onClose != null) onClose.run();
         if (channel != null) try {
             channel.close();
         } catch (final IOException ignored) {

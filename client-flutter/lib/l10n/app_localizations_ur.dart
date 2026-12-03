@@ -326,6 +326,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'ابھی ٹوکن نہیں ہے؟ Google کے ذریعے پورٹل https://www.vpnoverdns.com میں لاگ ان کریں۔';
 
   @override
+  String get openPortal => 'سائن ان کریں یا اکاؤنٹ بنائیں';
+
+  @override
   String get anonInfo =>
       'گمنام آزمائش آپ کی منتخب مشین کی پورٹ 22 تک 2 منٹ کا سیشن کھولتی ہے۔ مفت اکاؤنٹ یہ حدیں ہٹا دیتا ہے۔';
 

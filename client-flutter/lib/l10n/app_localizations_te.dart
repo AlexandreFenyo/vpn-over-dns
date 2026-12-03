@@ -327,6 +327,9 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఇంకా టోకెన్ లేదా? Googleతో https://www.vpnoverdns.com పోర్టల్‌కు సైన్ ఇన్ చేయండి.';
 
   @override
+  String get openPortal => 'సైన్ ఇన్ చేయండి లేదా ఖాతాను సృష్టించండి';
+
+  @override
   String get anonInfo =>
       'అజ్ఞాత ట్రయల్ మీరు ఎంచుకున్న మెషీన్ పోర్ట్ 22కు 2 నిమిషాల సెషన్‌ను తెరుస్తుంది. ఉచిత ఖాతా ఈ పరిమితులను తొలగిస్తుంది.';
 

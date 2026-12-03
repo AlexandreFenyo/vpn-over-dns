@@ -329,6 +329,9 @@ class AppLocalizationsTa extends AppLocalizations {
       'இன்னும் டோக்கன் இல்லையா? Google மூலம் https://www.vpnoverdns.com போர்ட்டலில் உள்நுழையவும்.';
 
   @override
+  String get openPortal => 'உள்நுழைக அல்லது கணக்கை உருவாக்குக';
+
+  @override
   String get anonInfo =>
       'அநாமதேய சோதனை, நீங்கள் தேர்ந்தெடுக்கும் கணினியின் போர்ட் 22-க்கு 2 நிமிட அமர்வைத் திறக்கிறது. இலவசக் கணக்கு இந்த வரம்புகளை நீக்குகிறது.';
 

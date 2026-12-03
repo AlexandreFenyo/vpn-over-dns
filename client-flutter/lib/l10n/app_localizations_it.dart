@@ -327,6 +327,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non hai ancora un token? Accedi al portale https://www.vpnoverdns.com con Google.';
 
   @override
+  String get openPortal => 'Accedi o crea un account';
+
+  @override
   String get anonInfo =>
       'La prova anonima apre una sessione di 2 minuti verso la porta 22 della macchina che preferisci. Un account gratuito toglie questi limiti.';
 

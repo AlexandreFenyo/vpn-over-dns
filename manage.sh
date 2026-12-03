@@ -9,10 +9,11 @@ sql() { docker compose exec -T db psql -U vpnoverdns -d vpnoverdns -v ON_ERROR_S
 usage() {
   echo "usage: $0 {adduser USERNAME [NORMAL|TRIAL] [UUID] | passwd USERNAME | users | block USERNAME | unblock USERNAME | deluser USERNAME | psql"
   echo "        | legacy [DAYS] | v3account EMAIL [PORTS] | v3token EMAIL NAME | v3tokens | v3revoke TOKEN_ID"
-  echo "        | v3quota EMAIL SIZE | v3usage | v3resetusage [EMAIL]}"
+  echo "        | v3quota EMAIL SIZE | v3usage | v3resetusage [EMAIL] | gdpr EMAIL}"
   echo "  adduser with an UUID recreates an old account (uuid seen in '$0 legacy') so that its old client works again"
   echo "  v3quota: monthly traffic quota (up + down through the DNS tunnel), SIZE in bytes or with a unit: 500M, 2G (powers of 10)"
   echo "  v3resetusage: sets the traffic used this month back to 0 (all accounts, or one); run by cron on the 1st of each month"
+  echo "  gdpr: everything recorded about the v3 accounts (deleted ones included) of an email address (GDPR request)"
   exit 1
 }
 
@@ -113,6 +114,21 @@ case "${1:-}" in
       n=$(echo "UPDATE v3_accounts SET used_bytes = 0, usage_reset_at = now() RETURNING id;" | sql -t -A | grep -c . || true)
       echo "$(date -u '+%F %T') monthly usage reset for $n v3 accounts"
     fi
+    ;;
+  gdpr)
+    [ $# -eq 2 ] || usage
+    sql -v e="$2" <<'SQL'
+\echo '== accounts'
+SELECT * FROM v3_accounts WHERE email = :'e' \gx
+\echo '== portal journal (sign-ins, tokens, deletion)'
+SELECT l.at, l.event, l.ip, l.user_agent, l.email FROM v3_logins l WHERE l.account_id IN (SELECT id FROM v3_accounts WHERE email = :'e') OR l.email = :'e' ORDER BY l.at;
+\echo '== tokens'
+SELECT id, account_id, name, created_at, created_ip, last_used, revoked_at, revoked_by FROM v3_tokens WHERE account_id IN (SELECT id FROM v3_accounts WHERE email = :'e') ORDER BY created_at;
+\echo '== sessions'
+SELECT s.started_at, s.ended_at, s.token_id, s.resolver, s.software, s.bytes_up, s.bytes_down, s.end_reason FROM v3_sessions s WHERE s.account_id IN (SELECT id FROM v3_accounts WHERE email = :'e') ORDER BY s.started_at;
+\echo '== connections'
+SELECT c.opened_at, c.closed_at, c.token_id, c.host, c.port, c.address, c.result, c.bytes_up, c.bytes_down FROM v3_connections c WHERE c.account_id IN (SELECT id FROM v3_accounts WHERE email = :'e') ORDER BY c.opened_at;
+SQL
     ;;
   v3revoke)
     [ $# -eq 2 ] || usage

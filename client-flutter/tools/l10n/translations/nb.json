@@ -400,5 +400,6 @@
 "iosSuspend": "iOS setter appen på pause kort tid etter at den forlater skjermen: tilkoblingene stopper da. Vedvarende økter (tmux, screen) gjenopptas når du kommer tilbake til appen.",
 "iosFilesPath": "Filer › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Direkte SSH-tilkoblinger og tunneler kan gå mot maskiner på det lokale nettet.",
-"emptyHostsPlus": "Legg til en vert med +."
+"emptyHostsPlus": "Legg til en vert med +.",
+"openPortal": "Logg inn eller opprett en konto"
 }

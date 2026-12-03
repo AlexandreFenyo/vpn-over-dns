@@ -400,5 +400,6 @@
 "iosSuspend": "iOS aplikaci krátce poté, co opustí obrazovku, pozastaví: spojení se pak přeruší. Trvalé relace (tmux, screen) se po návratu do aplikace obnoví.",
 "iosFilesPath": "Soubory › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Přímá spojení SSH a tunely mohou mířit na stroje v místní síti.",
-"emptyHostsPlus": "Přidejte hostitele tlačítkem +."
+"emptyHostsPlus": "Přidejte hostitele tlačítkem +.",
+"openPortal": "Přihlásit se nebo vytvořit účet"
 }

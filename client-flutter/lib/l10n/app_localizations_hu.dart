@@ -327,6 +327,9 @@ class AppLocalizationsHu extends AppLocalizations {
       'Még nincs tokenje? Jelentkezzen be a https://www.vpnoverdns.com portálra Google-fiókkal.';
 
   @override
+  String get openPortal => 'Bejelentkezés vagy fiók létrehozása';
+
+  @override
   String get anonInfo =>
       'A névtelen kipróbálás 2 perces munkamenetet nyit a választott gép 22-es portjára. Egy ingyenes fiók megszünteti ezeket a korlátokat.';
 

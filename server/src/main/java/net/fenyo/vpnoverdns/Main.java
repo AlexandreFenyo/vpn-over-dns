@@ -14,8 +14,10 @@ import net.fenyo.vpnoverdns.relay.RelayRegistry;
 import net.fenyo.vpnoverdns.tunnel.MsgStore;
 import net.fenyo.vpnoverdns.tunnel.LegacyActivity;
 import net.fenyo.vpnoverdns.tunnel.TunnelHandler;
+import net.fenyo.vpnoverdns.v3.V3Activity;
 import net.fenyo.vpnoverdns.v3.V3Handler;
 import net.fenyo.vpnoverdns.web.ConnectProxy;
+import net.fenyo.vpnoverdns.web.Portal;
 import net.fenyo.vpnoverdns.web.WebService;
 
 public final class Main {
@@ -45,23 +47,27 @@ public final class Main {
         final LegacyActivity legacyActivity = new LegacyActivity();
         final Commands commands = new Commands(config, db, relays, legacyActivity);
         final TunnelHandler tunnel = new TunnelHandler(config.tunnelDomain(), messages, commands, processing, legacyActivity);
+        final V3Activity activity = new V3Activity(db);
         final V3Handler v3 = new V3Handler(config.tunnelDomain(), db, processing, new V3Handler.Settings(
-                config.v3Anonymous(), config.v3AnonymousSeconds(), config.v3AnonymousSessionSeconds(), config.v3Ipv6(), config.v3Motd()));
+                config.v3Anonymous(), config.v3AnonymousSeconds(), config.v3AnonymousSessionSeconds(), config.v3Ipv6(), config.v3Motd()), activity);
         final DnsServer server = new DnsServer(config, zone, tunnel, v3);
 
         final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         scheduler.scheduleWithFixedDelay(() -> safe(() -> { messages.sweep(); relays.sweep(); }), 60, 60, TimeUnit.SECONDS);
         scheduler.scheduleWithFixedDelay(() -> safe(() -> { db.flushStats(); db.refreshIps(); db.flushLegacy(legacyActivity); }), 30, 30, TimeUnit.SECONDS);
-        scheduler.scheduleWithFixedDelay(() -> safe(() -> { v3.flushUsage(); v3.sweep(); }), 10, 10, TimeUnit.SECONDS);
+        scheduler.scheduleWithFixedDelay(() -> safe(() -> { v3.flushUsage(); v3.closeRevoked(); v3.sweep(); }), 10, 10, TimeUnit.SECONDS);
+        scheduler.scheduleWithFixedDelay(() -> safe(activity::flush), 5, 5, TimeUnit.SECONDS);
         scheduler.scheduleWithFixedDelay(() -> safe(() -> log.info("stats: queries=" + server.queries() + " dropped="
                 + server.dropped() + " messages=" + messages.size() + " relays=" + relays.size()
                 + " v3sessions=" + v3.sessionCount())), 600, 600, TimeUnit.SECONDS);
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> { db.flushStats(); db.flushLegacy(legacyActivity); v3.flushUsage(); }));
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> { db.flushStats(); db.flushLegacy(legacyActivity); v3.flushUsage(); activity.flush(); }));
 
         log.info("VPN-over-DNS server 2.0 starting: allowed ports " + config.allowedPorts()
                 + ", anonymous " + (config.anonymousEnabled() ? "enabled" : "disabled"));
         server.start();
-        new WebService(db, config.webPort()).start();
+        final WebService web = new WebService(db, config.webPort());
+        web.add(new Portal(db, config.portalBaseUrl(), config.googleClientId(), config.googleClientSecret(), config.portalTemplate()));
+        web.start();
         new ConnectProxy(config.connectProxyPort(), config.zoneApex(), config.webBackendHost(), config.webBackendPort()).start();
         Thread.currentThread().join();
     }

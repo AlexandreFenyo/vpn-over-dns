@@ -326,6 +326,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chưa có mã thông báo? Hãy đăng nhập cổng thông tin https://www.vpnoverdns.com bằng Google.';
 
   @override
+  String get openPortal => 'Đăng nhập hoặc tạo tài khoản';
+
+  @override
   String get anonInfo =>
       'Dùng thử ẩn danh mở một phiên 2 phút tới cổng 22 của máy bạn chọn. Tài khoản miễn phí sẽ bỏ các giới hạn này.';
 

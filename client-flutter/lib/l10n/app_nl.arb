@@ -90,6 +90,7 @@
   "cardAnonText": "Zonder account: alleen ssh (poort 22), sessie wordt na 2 minuten verbroken.",
   "apiToken": "API-token",
   "noTokenYet": "Nog geen token? Log met Google in op het portaal https://www.vpnoverdns.com.",
+  "openPortal": "Inloggen of een account aanmaken",
   "anonInfo": "De anonieme proef opent een sessie van 2 minuten naar poort 22 van een machine naar keuze. Een gratis account heft deze beperkingen op.",
   "pathTest": "Test van het DNS-pad",
   "inProgress": "bezig…",

@@ -90,6 +90,7 @@
   "cardAnonText": "不需帳號：僅限 ssh（連接埠 22），工作階段 2 分鐘後中斷。",
   "apiToken": "API 權杖",
   "noTokenYet": "還沒有權杖嗎？請使用 Google 登入入口網站 https://www.vpnoverdns.com。",
+  "openPortal": "登入或建立帳戶",
   "anonInfo": "匿名試用會開啟一個 2 分鐘的工作階段，連線到您所選機器的連接埠 22。免費帳號可解除這些限制。",
   "pathTest": "DNS 路徑測試",
   "inProgress": "進行中…",

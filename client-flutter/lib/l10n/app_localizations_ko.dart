@@ -320,6 +320,9 @@ class AppLocalizationsKo extends AppLocalizations {
       '아직 토큰이 없나요? Google 계정으로 포털 https://www.vpnoverdns.com 에 로그인하세요.';
 
   @override
+  String get openPortal => '로그인 또는 계정 만들기';
+
+  @override
   String get anonInfo =>
       '익명 체험은 원하는 컴퓨터의 포트 22로 2분간 세션을 엽니다. 무료 계정을 만들면 이 제한이 해제됩니다.';
 

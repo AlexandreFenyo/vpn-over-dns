@@ -328,6 +328,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ещё нет токена? Войдите на портал https://www.vpnoverdns.com через Google.';
 
   @override
+  String get openPortal => 'Войти или создать аккаунт';
+
+  @override
   String get anonInfo =>
       'Анонимная проба открывает 2-минутную сессию на порт 22 выбранной вами машины. Бесплатная учётная запись снимает эти ограничения.';
 

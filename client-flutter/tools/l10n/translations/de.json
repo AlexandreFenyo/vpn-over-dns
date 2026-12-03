@@ -400,5 +400,6 @@
 "iosSuspend": "iOS hält die App kurz nach dem Verlassen des Bildschirms an: Die Verbindungen enden dann. Persistente Sitzungen (tmux, screen) werden bei der Rückkehr in die App fortgesetzt.",
 "iosFilesPath": "Dateien › VPN-over-DNS › ssh › {name}",
 "localNetworkUsage": "Direkte SSH-Verbindungen und Tunnel können Rechner im lokalen Netzwerk ansteuern.",
-"emptyHostsPlus": "Fügen Sie mit + einen Host hinzu."
+"emptyHostsPlus": "Fügen Sie mit + einen Host hinzu.",
+"openPortal": "Anmelden oder Konto erstellen"
 }
