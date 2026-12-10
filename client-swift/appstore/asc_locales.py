@@ -36,7 +36,7 @@ failed = []
 for loc in locales:
     t = T[loc]
     va = {"description": unwrap(t["description"]), "keywords": t["keywords"], "promotionalText": t["promo"], **URLS}
-    ia = {"name": "VPN-over-DNS", "subtitle": t["subtitle"], "privacyPolicyUrl": PRIV}
+    ia = {"name": "SSH-over-DNS", "subtitle": t["subtitle"], "privacyPolicyUrl": PRIV}
     if loc in vlocs:
         st, js = call("PATCH", f"/v1/appStoreVersionLocalizations/{vlocs[loc]}", {"data": {"type": "appStoreVersionLocalizations", "id": vlocs[loc], "attributes": va}})
     else:

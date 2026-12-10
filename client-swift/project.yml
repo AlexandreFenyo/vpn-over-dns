@@ -35,7 +35,7 @@ targets:
     info:
       path: VPNoverDNS/Info.plist
       properties:
-        CFBundleDisplayName: VPN-over-DNS
+        CFBundleDisplayName: SSH-over-DNS
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
@@ -52,7 +52,7 @@ targets:
         NSHumanReadableCopyright: © 2012-2026 Alexandre Fenyo
     settings:
       base:
-        PRODUCT_NAME: VPN-over-DNS
+        PRODUCT_NAME: SSH-over-DNS
         PRODUCT_MODULE_NAME: VpnOverDNS
         # iPhone/iPad: the App Store Connect record (app 6842443793); the Mac app (not on the Mac App Store) keeps its own id
         PRODUCT_BUNDLE_IDENTIFIER: net.fenyo.apple.vpnoverdns

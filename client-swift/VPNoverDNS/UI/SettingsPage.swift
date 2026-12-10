@@ -72,7 +72,7 @@ struct SettingsPage: View {
 
     private var account: some View {
         @Bindable var app = app
-        return card("Compte VPN-over-DNS") {
+        return card("Compte SSH-over-DNS") {
             HStack(alignment: .bottom, spacing: 6) {
                 LabeledField(label: "Jeton d’API (créé sur le portail)", text: $token, hint: "vod3_…", mono: true, secure: true)
                 Button("Coller") { if let s = clipboardText() { token = s.trimmed } }.buttonStyle(OutlineButtonStyle(small: true))
@@ -252,7 +252,7 @@ struct SettingsPage: View {
                         }
                         Button("Générer une nouvelle clé") {
                             let p = app.settings.defaultKeyPath.trimmed
-                            let stored = p.isEmpty ? "~/.ssh/id_ed25519_vpnoverdns" : p
+                            let stored = p.isEmpty ? "~/.ssh/id_ed25519_sshoverdns" : p
                             let (_, msg) = AppState.generateKey(stored, passphrase)
                             app.showToast(msg)
                             app.settings.defaultKeyPath = stored

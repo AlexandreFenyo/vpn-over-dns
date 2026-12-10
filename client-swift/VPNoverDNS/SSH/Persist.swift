@@ -51,17 +51,17 @@ func persistCommand(_ tool: String, _ name: String, _ startup: String) -> String
     let script: String
     switch tool {
     case "tmux":
-        script = #"command -v tmux >/dev/null 2>&1 || { echo "vpnoverdns: tmux absent du serveur" >&2; exit 127; }; "# + tmux
+        script = #"command -v tmux >/dev/null 2>&1 || { echo "sshoverdns: tmux absent du serveur" >&2; exit 127; }; "# + tmux
     case "screen":
-        script = #"command -v screen >/dev/null 2>&1 || { echo "vpnoverdns: screen absent du serveur" >&2; exit 127; }; "# + screen
+        script = #"command -v screen >/dev/null 2>&1 || { echo "sshoverdns: screen absent du serveur" >&2; exit 127; }; "# + screen
     case "zellij":
-        script = #"command -v zellij >/dev/null 2>&1 || { echo "vpnoverdns: zellij absent du serveur" >&2; exit 127; }; "# + zellij + n
+        script = #"command -v zellij >/dev/null 2>&1 || { echo "sshoverdns: zellij absent du serveur" >&2; exit 127; }; "# + zellij + n
     default:
         script = "if command -v tmux >/dev/null 2>&1; then \(tmux); "
             + "elif command -v screen >/dev/null 2>&1; then \(screen); "
             + "elif command -v zellij >/dev/null 2>&1; then \(zellij)\(n); "
-            + #"else echo "vpnoverdns: ni tmux, ni screen, ni zellij sur ce serveur : session non persistante" >&2; "#
-            + (c.isEmpty ? "" : #"echo "vpnoverdns: commande au démarrage non lancée" >&2; "#)
+            + #"else echo "sshoverdns: ni tmux, ni screen, ni zellij sur ce serveur : session non persistante" >&2; "#
+            + (c.isEmpty ? "" : #"echo "sshoverdns: commande au démarrage non lancée" >&2; "#)
             + #"exec "${SHELL:-/bin/sh}" -l; fi"#
     }
     return "sh -c '\(script)'"

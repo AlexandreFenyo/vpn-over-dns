@@ -525,12 +525,12 @@ final class AppState {
             let byUser = reason == "disconnected" || reason.hasPrefix("no connection for")
             if Self.isTokenRefusal(reason) {
                 tokenRefused = true
-                log(L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."), .error)
-                notify("token", L("Jeton refusé"), L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."))
+                log(L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte SSH-over-DNS, ou passez en mode anonyme."), .error)
+                notify("token", L("Jeton refusé"), L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte SSH-over-DNS, ou passez en mode anonyme."))
             } else if !byUser && anonymousSession && reason.contains("expired") {
-                log(L("Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS pour des sessions sans limite."), .warn)
+                log(L("Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte SSH-over-DNS pour des sessions sans limite."), .warn)
                 notify("session", L("Session anonyme terminée"),
-                       L("Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite."))
+                       L("Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte SSH-over-DNS), les sessions n’ont pas de limite."))
             } else if !byUser {
                 notify("session", error ? L("Connexion DNS impossible") : L("Session DNS fermée"), reason)
                 if settings.autoReconnect && streamsBeforeClose > 0 && !reason.contains("quota") && !reason.contains("expired") {
@@ -541,7 +541,7 @@ final class AppState {
             streamsBeforeClose = 0
         case let .serverMessage(text):
             log(L("Message du serveur : \(text)"), .warn)
-            notify("msg:\(text)", L("Message du serveur VPN-over-DNS"), text)
+            notify("msg:\(text)", L("Message du serveur SSH-over-DNS"), text)
         case let .listening(label, bind, localPort, target):
             if let w = waitingForwards.removeValue(forKey: label) {
                 w.resume(returning: Int(localPort))
@@ -676,7 +676,7 @@ final class AppState {
         let path = Paths.expand(stored)
         if FileManager.default.fileExists(atPath: path) { return (true, L("\(Paths.shown(stored)) existe déjà : gardée (pas écrasée)")) }
         do {
-            let k = try generateEd25519(passphrase: passphrase, comment: "vpnoverdns-app")
+            let k = try generateEd25519(passphrase: passphrase, comment: "sshoverdns-app")
             try FileManager.default.createDirectory(atPath: (path as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
             FileManager.default.createFile(atPath: path, contents: Data(k.privateKey.utf8), attributes: [.posixPermissions: 0o600])
             try (k.publicKey + "\n").write(toFile: path + ".pub", atomically: true, encoding: .utf8)

@@ -6,7 +6,7 @@ import io
 import os
 import re
 
-from common import HERE, M, key_of
+from common import HERE, M, key_of, swift_brand
 
 SRC = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'client-swift', 'VPNoverDNS'))
 BS = '\\'
@@ -75,7 +75,7 @@ def swift_literals():
 
 
 lits = swift_literals()
-keys = {norm_key(key_of(e)): e['id'] for e in M if e['sw']}
+keys = {norm_key(swift_brand(key_of(e))): e['id'] for e in M if e['sw']}
 litsn = {k.replace('%', '%%') if '%?' not in k else k: v for k, v in lits.items()}
 missing = [(i, k) for k, i in keys.items() if k not in lits and k not in litsn and k.replace('%%', '%') not in lits]
 print('master keys not found in Swift sources:', len(missing))

@@ -1,4 +1,4 @@
-# App Store Connect: VPN-over-DNS (iPhone, iPad)
+# App Store Connect: SSH-over-DNS (iPhone, iPad)
 
 Upload: `./appstore-upload.sh` in Terminal on the Mac mini. Screenshots: `appstore/screenshots/{en,fr}/` (not in git;
 iPhone 6.9" 1320x2868, iPad 13" 2064x2752; suggested order for the iPhone: 1, 5, 2, 3, 4).
@@ -27,8 +27,8 @@ Keywords (100):
 `ssh,terminal,dns,tunnel,captive portal,port forwarding,tmux,proxyjump,network,sysadmin,remote,shell`
 
 Description:
-VPN-over-DNS carries SSH connections inside DNS queries. Almost every network lets DNS through, even when it blocks
-everything else: a WiFi whose password you no longer remember, an airport captive portal, a filtered company or school network. With VPN-over-DNS, your
+SSH-over-DNS carries SSH connections inside DNS queries. Almost every network lets DNS through, even when it blocks
+everything else: a WiFi whose password you no longer remember, an airport captive portal, a filtered company or school network. With SSH-over-DNS, your
 iPhone or iPad reaches your servers through that DNS resolver.
 
 It is a complete SSH client:
@@ -63,8 +63,8 @@ Mots-clés (100) :
 `ssh,terminal,dns,tunnel,portail captif,redirection de port,tmux,proxyjump,réseau,admin,serveur,shell`
 
 Description :
-VPN-over-DNS fait passer les connexions SSH dans des requêtes DNS. Presque tous les réseaux laissent passer le DNS, même
-quand ils bloquent tout le reste : un WiFi dont vous ne vous rappelez plus le mot de passe, le portail captif d’un aéroport, un réseau d’entreprise ou d’école filtré. Avec VPN-over-DNS, votre iPhone ou votre iPad joint vos serveurs à travers ce résolveur DNS.
+SSH-over-DNS fait passer les connexions SSH dans des requêtes DNS. Presque tous les réseaux laissent passer le DNS, même
+quand ils bloquent tout le reste : un WiFi dont vous ne vous rappelez plus le mot de passe, le portail captif d’un aéroport, un réseau d’entreprise ou d’école filtré. Avec SSH-over-DNS, votre iPhone ou votre iPad joint vos serveurs à travers ce résolveur DNS.
 
 C’est un client SSH complet :
 • Terminaux en onglets, zoom au pincement, thèmes clair et sombre
@@ -94,12 +94,12 @@ Nouveautés (3.1.0) : première version sur l’App Store.
 - (The identity given by Google is collected by the web portal, not by the app.)
 
 ## App Review notes (draft: fill the demo host)
-This app is an SSH client whose connections can go through DNS queries. It is not a system VPN: it does not use
-NEVPNManager or a Network Extension and does not route the device's traffic; only the SSH connections and port forwards
+This app is an SSH client whose connections can go through DNS queries. It does not use the NetworkExtension framework
+(no tunnel provider, no configuration profile) and does not route the device's traffic; only the SSH connections and port forwards
 opened inside the app go through the tunnel.
 
-To test without account: choose "Anonymous trial" on the welcome screen (or Settings > VPN-over-DNS account > Anonymous
+To test without account: choose "Anonymous trial" on the welcome screen (or Settings > SSH-over-DNS account > Anonymous
 mode), then SSH hosts > + > a host and user, then Open a terminal. Anonymous connections last 2 minutes (by design).
-To test with an account: paste the token below in Settings > VPN-over-DNS account > Save the token.
+To test with an account: paste the token below in Settings > SSH-over-DNS account > Save the token.
 - Token: <TOKEN FOR APP REVIEW>
 - Demo SSH server: <HOST, USER, PASSWORD>

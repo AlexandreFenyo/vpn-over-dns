@@ -145,7 +145,7 @@ struct CompactRoot: View {
             NavigationStack {
                 ScrollView { LeftPanel().padding(16) }
                     .background(C.panel)
-                    .navigationTitle("VPN-over-DNS")
+                    .navigationTitle("SSH-over-DNS")
                     #if os(iOS)
                     .navigationBarTitleDisplayMode(.inline)
                     #endif

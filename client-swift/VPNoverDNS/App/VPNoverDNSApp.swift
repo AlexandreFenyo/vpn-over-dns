@@ -128,12 +128,12 @@ struct MenuBarContent: View {
             Button("Déconnecter") { app.disconnect() }
         }
         Divider()
-        Button("Ouvrir VPN-over-DNS") {
+        Button("Ouvrir SSH-over-DNS") {
             NSApp.activate(ignoringOtherApps: true)
             if let w = NSApp.windows.first(where: { $0.canBecomeMain }) { w.makeKeyAndOrderFront(nil) }
         }
         Divider()
-        Button("Quitter VPN-over-DNS") {
+        Button("Quitter SSH-over-DNS") {
             app.saveScreens()
             NSApp.terminate(nil)
         }

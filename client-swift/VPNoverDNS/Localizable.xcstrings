@@ -4486,301 +4486,301 @@
         }
       }
     },
-    "%@. Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte VPN-over-DNS et décochez « Mode anonyme ».": {
+    "%@. Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte SSH-over-DNS et décochez « Mode anonyme ».": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. للحصول على اتصالات بلا حد، أدخل رمزك في الإعدادات › حساب VPN-over-DNS وألغِ تحديد “الوضع المجهول”."
+            "value": "%1$@. للحصول على اتصالات بلا حد، أدخل رمزك في الإعدادات › حساب SSH-over-DNS وألغِ تحديد “الوضع المجهول”."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@। সীমাহীন সংযোগের জন্য সেটিংস › VPN-over-DNS অ্যাকাউন্টে আপনার টোকেন দিন এবং “বেনামি মোড” অচিহ্নিত করুন।"
+            "value": "%1$@। সীমাহীন সংযোগের জন্য সেটিংস › SSH-over-DNS অ্যাকাউন্টে আপনার টোকেন দিন এবং “বেনামি মোড” অচিহ্নিত করুন।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Per a connexions sense límit, introduïu el vostre token a Ajustos › Compte VPN-over-DNS i desmarqueu «Mode anònim»."
+            "value": "%1$@. Per a connexions sense límit, introduïu el vostre token a Ajustos › Compte SSH-over-DNS i desmarqueu «Mode anònim»."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Pro spojení bez omezení zadejte svůj token v Nastavení › Účet VPN-over-DNS a zrušte zaškrtnutí „Anonymní režim“."
+            "value": "%1$@. Pro spojení bez omezení zadejte svůj token v Nastavení › Účet SSH-over-DNS a zrušte zaškrtnutí „Anonymní režim“."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. For forbindelser uden begrænsning skal du angive dit token under Indstillinger › VPN-over-DNS-konto og fjerne markeringen af »Anonym tilstand«."
+            "value": "%1$@. For forbindelser uden begrænsning skal du angive dit token under Indstillinger › SSH-over-DNS-konto og fjerne markeringen af »Anonym tilstand«."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Für Verbindungen ohne Begrenzung tragen Sie Ihr Token unter Einstellungen › VPN-over-DNS-Konto ein und deaktivieren „Anonymer Modus“."
+            "value": "%1$@. Für Verbindungen ohne Begrenzung tragen Sie Ihr Token unter Einstellungen › SSH-over-DNS-Konto ein und deaktivieren „Anonymer Modus“."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Για συνδέσεις χωρίς όριο, εισαγάγετε το διακριτικό σας στις Ρυθμίσεις › Λογαριασμός VPN-over-DNS και απενεργοποιήστε την «Ανώνυμη λειτουργία»."
+            "value": "%1$@. Για συνδέσεις χωρίς όριο, εισαγάγετε το διακριτικό σας στις Ρυθμίσεις › Λογαριασμός SSH-over-DNS και απενεργοποιήστε την «Ανώνυμη λειτουργία»."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. For connections with no limit, enter your token in Settings › VPN-over-DNS account and uncheck “Anonymous mode”."
+            "value": "%1$@. For connections with no limit, enter your token in Settings › SSH-over-DNS account and uncheck “Anonymous mode”."
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. For connections with no limit, enter your token in Settings › VPN-over-DNS account and untick “Anonymous mode”."
+            "value": "%1$@. For connections with no limit, enter your token in Settings › SSH-over-DNS account and untick “Anonymous mode”."
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. For connections with no limit, enter your token in Settings › VPN-over-DNS account and uncheck “Anonymous mode”."
+            "value": "%1$@. For connections with no limit, enter your token in Settings › SSH-over-DNS account and uncheck “Anonymous mode”."
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. For connections with no limit, enter your token in Settings › VPN-over-DNS account and untick “Anonymous mode”."
+            "value": "%1$@. For connections with no limit, enter your token in Settings › SSH-over-DNS account and untick “Anonymous mode”."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Para conexiones sin límite, introduce tu token en Ajustes › Cuenta VPN-over-DNS y desmarca « Modo anónimo »."
+            "value": "%1$@. Para conexiones sin límite, introduce tu token en Ajustes › Cuenta SSH-over-DNS y desmarca « Modo anónimo »."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Para conexiones sin límite, ingresa tu token en Ajustes › Cuenta VPN-over-DNS y desmarca « Modo anónimo »."
+            "value": "%1$@. Para conexiones sin límite, ingresa tu token en Ajustes › Cuenta SSH-over-DNS y desmarca « Modo anónimo »."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Rajoittamattomia yhteyksiä varten anna tunnuksesi kohdassa Asetukset › VPN-over-DNS-tili ja poista valinta «Anonyymi tila»."
+            "value": "%1$@. Rajoittamattomia yhteyksiä varten anna tunnuksesi kohdassa Asetukset › SSH-over-DNS-tili ja poista valinta «Anonyymi tila»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte VPN-over-DNS et décochez « Mode anonyme »."
+            "value": "%1$@. Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte SSH-over-DNS et décochez « Mode anonyme »."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte VPN-over-DNS et décochez « Mode anonyme »."
+            "value": "%1$@. Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte SSH-over-DNS et décochez « Mode anonyme »."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. અમર્યાદિત કનેક્શન માટે સેટિંગ્સ › VPN-over-DNS ખાતામાં તમારો ટોકન દાખલ કરો અને “અનામી મોડ” નું ચિહ્ન કાઢો."
+            "value": "%1$@. અમર્યાદિત કનેક્શન માટે સેટિંગ્સ › SSH-over-DNS ખાતામાં તમારો ટોકન દાખલ કરો અને “અનામી મોડ” નું ચિહ્ન કાઢો."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. לחיבורים ללא הגבלה, הזינו את האסימון שלכם בהגדרות › חשבון VPN-over-DNS ובטלו את הסימון של “מצב אנונימי”."
+            "value": "%1$@. לחיבורים ללא הגבלה, הזינו את האסימון שלכם בהגדרות › חשבון SSH-over-DNS ובטלו את הסימון של “מצב אנונימי”."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@। असीमित कनेक्शन के लिए सेटिंग › VPN-over-DNS खाता में अपना टोकन डालें और “अनाम मोड” का चयन हटाएँ।"
+            "value": "%1$@। असीमित कनेक्शन के लिए सेटिंग › SSH-over-DNS खाता में अपना टोकन डालें और “अनाम मोड” का चयन हटाएँ।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Za veze bez ograničenja unesite svoj token u Postavke › VPN-over-DNS račun i isključite „Anonimni način”."
+            "value": "%1$@. Za veze bez ograničenja unesite svoj token u Postavke › SSH-over-DNS račun i isključite „Anonimni način”."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. A korlátlan kapcsolatokhoz adja meg a tokenjét a Beállítások › VPN-over-DNS-fiók részben, és törölje a „Névtelen mód” jelölését."
+            "value": "%1$@. A korlátlan kapcsolatokhoz adja meg a tokenjét a Beállítások › SSH-over-DNS-fiók részben, és törölje a „Névtelen mód” jelölését."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Untuk koneksi tanpa batas, isi token Anda di Pengaturan › Akun VPN-over-DNS dan hapus centang «Mode anonim»."
+            "value": "%1$@. Untuk koneksi tanpa batas, isi token Anda di Pengaturan › Akun SSH-over-DNS dan hapus centang «Mode anonim»."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Per connessioni senza limite, inserisci il tuo token in Impostazioni › Account VPN-over-DNS e deseleziona « Modalità anonima »."
+            "value": "%1$@. Per connessioni senza limite, inserisci il tuo token in Impostazioni › Account SSH-over-DNS e deseleziona « Modalità anonima »."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@。制限なしで接続するには、設定 › VPN-over-DNSアカウントでトークンを入力し、「匿名モード」のチェックを外してください。"
+            "value": "%1$@。制限なしで接続するには、設定 › SSH-over-DNSアカウントでトークンを入力し、「匿名モード」のチェックを外してください。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. ಮಿತಿಯಿಲ್ಲದ ಸಂಪರ್ಕಗಳಿಗಾಗಿ, ಸೆಟ್ಟಿಂಗ್‌ಗಳು › VPN-over-DNS ಖಾತೆ ಯಲ್ಲಿ ನಿಮ್ಮ ಟೋಕನ್ ನಮೂದಿಸಿ ಮತ್ತು “ಅನಾಮಧೇಯ ಮೋಡ್” ಆಯ್ಕೆ ತೆಗೆಯಿರಿ."
+            "value": "%1$@. ಮಿತಿಯಿಲ್ಲದ ಸಂಪರ್ಕಗಳಿಗಾಗಿ, ಸೆಟ್ಟಿಂಗ್‌ಗಳು › SSH-over-DNS ಖಾತೆ ಯಲ್ಲಿ ನಿಮ್ಮ ಟೋಕನ್ ನಮೂದಿಸಿ ಮತ್ತು “ಅನಾಮಧೇಯ ಮೋಡ್” ಆಯ್ಕೆ ತೆಗೆಯಿರಿ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. 제한 없이 연결하려면 설정 › VPN-over-DNS 계정에 토큰을 입력하고 「익명 모드」 선택을 해제하세요."
+            "value": "%1$@. 제한 없이 연결하려면 설정 › SSH-over-DNS 계정에 토큰을 입력하고 「익명 모드」 선택을 해제하세요."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. പരിധിയില്ലാത്ത കണക്ഷനുകൾക്കായി, ക്രമീകരണങ്ങൾ › VPN-over-DNS അക്കൗണ്ട് എന്നതിൽ നിങ്ങളുടെ ടോക്കൺ നൽകുകയും “അജ്ഞാത മോഡ്” തിരഞ്ഞെടുപ്പ് മാറ്റുകയും ചെയ്യുക."
+            "value": "%1$@. പരിധിയില്ലാത്ത കണക്ഷനുകൾക്കായി, ക്രമീകരണങ്ങൾ › SSH-over-DNS അക്കൗണ്ട് എന്നതിൽ നിങ്ങളുടെ ടോക്കൺ നൽകുകയും “അജ്ഞാത മോഡ്” തിരഞ്ഞെടുപ്പ് മാറ്റുകയും ചെയ്യുക."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. मर्यादेशिवाय कनेक्शनसाठी सेटिंग्ज › VPN-over-DNS खाते मध्ये तुमचे टोकन टाका आणि “अनामिक मोड” अनचेक करा."
+            "value": "%1$@. मर्यादेशिवाय कनेक्शनसाठी सेटिंग्ज › SSH-over-DNS खाते मध्ये तुमचे टोकन टाका आणि “अनामिक मोड” अनचेक करा."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Untuk sambungan tanpa had, masukkan token anda dalam Tetapan › Akaun VPN-over-DNS dan nyahtanda “Mod tanpa nama”."
+            "value": "%1$@. Untuk sambungan tanpa had, masukkan token anda dalam Tetapan › Akaun SSH-over-DNS dan nyahtanda “Mod tanpa nama”."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. For tilkoblinger uten begrensning, angi tokenet ditt i Innstillinger › VPN-over-DNS-konto og fjern avmerkingen for «Anonym modus»."
+            "value": "%1$@. For tilkoblinger uten begrensning, angi tokenet ditt i Innstillinger › SSH-over-DNS-konto og fjern avmerkingen for «Anonym modus»."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Voor verbindingen zonder limiet vult u uw token in bij Instellingen › VPN-over-DNS-account en vinkt u “Anonieme modus” uit."
+            "value": "%1$@. Voor verbindingen zonder limiet vult u uw token in bij Instellingen › SSH-over-DNS-account en vinkt u “Anonieme modus” uit."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@। ସୀମାହୀନ ସଂଯୋଗ ପାଇଁ, ସେଟିଂସ୍ › VPN-over-DNS ଆକାଉଣ୍ଟରେ ଆପଣଙ୍କ ଟୋକେନ୍ ଦିଅନ୍ତୁ ଏବଂ “ଅଜ୍ଞାତ ମୋଡ୍” ଅଚୟନ କରନ୍ତୁ।"
+            "value": "%1$@। ସୀମାହୀନ ସଂଯୋଗ ପାଇଁ, ସେଟିଂସ୍ › SSH-over-DNS ଆକାଉଣ୍ଟରେ ଆପଣଙ୍କ ଟୋକେନ୍ ଦିଅନ୍ତୁ ଏବଂ “ଅଜ୍ଞାତ ମୋଡ୍” ଅଚୟନ କରନ୍ତୁ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@। ਬੇਅੰਤ ਕਨੈਕਸ਼ਨਾਂ ਲਈ ਸੈਟਿੰਗਾਂ › VPN-over-DNS ਖਾਤਾ ਵਿੱਚ ਆਪਣਾ ਟੋਕਨ ਭਰੋ ਅਤੇ “ਗੁਮਨਾਮ ਮੋਡ” ਦਾ ਨਿਸ਼ਾਨ ਹਟਾਓ।"
+            "value": "%1$@। ਬੇਅੰਤ ਕਨੈਕਸ਼ਨਾਂ ਲਈ ਸੈਟਿੰਗਾਂ › SSH-over-DNS ਖਾਤਾ ਵਿੱਚ ਆਪਣਾ ਟੋਕਨ ਭਰੋ ਅਤੇ “ਗੁਮਨਾਮ ਮੋਡ” ਦਾ ਨਿਸ਼ਾਨ ਹਟਾਓ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Aby mieć połączenia bez limitu, wpisz swój token w Ustawienia › Konto VPN-over-DNS i odznacz „Tryb anonimowy”."
+            "value": "%1$@. Aby mieć połączenia bez limitu, wpisz swój token w Ustawienia › Konto SSH-over-DNS i odznacz „Tryb anonimowy”."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Para conexões sem limite, informe seu token em Ajustes › Conta VPN-over-DNS e desmarque « Modo anônimo »."
+            "value": "%1$@. Para conexões sem limite, informe seu token em Ajustes › Conta SSH-over-DNS e desmarque « Modo anônimo »."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Pentru conexiuni fără limită, introduceți tokenul în Setări › Cont VPN-over-DNS și debifați „Mod anonim”."
+            "value": "%1$@. Pentru conexiuni fără limită, introduceți tokenul în Setări › Cont SSH-over-DNS și debifați „Mod anonim”."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Для соединений без ограничений укажите свой токен в разделе Настройки › Учётная запись VPN-over-DNS и снимите флажок «Анонимный режим»."
+            "value": "%1$@. Для соединений без ограничений укажите свой токен в разделе Настройки › Учётная запись SSH-over-DNS и снимите флажок «Анонимный режим»."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Pre spojenia bez obmedzenia zadajte svoj token v Nastavenia › Účet VPN-over-DNS a zrušte začiarknutie „Anonymný režim“."
+            "value": "%1$@. Pre spojenia bez obmedzenia zadajte svoj token v Nastavenia › Účet SSH-over-DNS a zrušte začiarknutie „Anonymný režim“."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Za povezave brez omejitve vnesite svoj žeton v Nastavitve › Račun VPN-over-DNS in odkljukajte »Anonimni način«."
+            "value": "%1$@. Za povezave brez omejitve vnesite svoj žeton v Nastavitve › Račun SSH-over-DNS in odkljukajte »Anonimni način«."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. För anslutningar utan begränsning, ange din token under Inställningar › VPN-over-DNS-konto och avmarkera ”Anonymt läge”."
+            "value": "%1$@. För anslutningar utan begränsning, ange din token under Inställningar › SSH-over-DNS-konto och avmarkera ”Anonymt läge”."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. வரம்பற்ற இணைப்புகளுக்கு, அமைப்புகள் › VPN-over-DNS கணக்கு இல் உங்கள் டோக்கனை உள்ளிட்டு “அநாமதேய முறை” தேர்வை நீக்கவும்."
+            "value": "%1$@. வரம்பற்ற இணைப்புகளுக்கு, அமைப்புகள் › SSH-over-DNS கணக்கு இல் உங்கள் டோக்கனை உள்ளிட்டு “அநாமதேய முறை” தேர்வை நீக்கவும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. పరిమితి లేని కనెక్షన్‌ల కోసం, సెట్టింగ్‌లు › VPN-over-DNS ఖాతాలో మీ టోకెన్‌ను నమోదు చేసి, “అజ్ఞాత మోడ్” ఎంపికను తీసివేయండి."
+            "value": "%1$@. పరిమితి లేని కనెక్షన్‌ల కోసం, సెట్టింగ్‌లు › SSH-over-DNS ఖాతాలో మీ టోకెన్‌ను నమోదు చేసి, “అజ్ఞాత మోడ్” ఎంపికను తీసివేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ หากต้องการเชื่อมต่อโดยไม่จำกัด ให้ใส่โทเคนของคุณใน การตั้งค่า › บัญชี VPN-over-DNS และยกเลิกการเลือก “โหมดไม่ระบุตัวตน”"
+            "value": "%1$@ หากต้องการเชื่อมต่อโดยไม่จำกัด ให้ใส่โทเคนของคุณใน การตั้งค่า › บัญชี SSH-over-DNS และยกเลิกการเลือก “โหมดไม่ระบุตัวตน”"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Sınırsız bağlantılar için belirtecinizi Ayarlar › VPN-over-DNS hesabı bölümüne girin ve «Anonim mod» seçimini kaldırın."
+            "value": "%1$@. Sınırsız bağlantılar için belirtecinizi Ayarlar › SSH-over-DNS hesabı bölümüne girin ve «Anonim mod» seçimini kaldırın."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Для з’єднань без обмежень вкажіть свій токен у розділі Налаштування › Обліковий запис VPN-over-DNS і зніміть позначку «Анонімний режим»."
+            "value": "%1$@. Для з’єднань без обмежень вкажіть свій токен у розділі Налаштування › Обліковий запис SSH-over-DNS і зніміть позначку «Анонімний режим»."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@۔ بغیر حد کے کنکشن کے لیے، ترتیبات › VPN-over-DNS اکاؤنٹ میں اپنا ٹوکن درج کریں اور “گمنام موڈ” کا نشان ہٹا دیں۔"
+            "value": "%1$@۔ بغیر حد کے کنکشن کے لیے، ترتیبات › SSH-over-DNS اکاؤنٹ میں اپنا ٹوکن درج کریں اور “گمنام موڈ” کا نشان ہٹا دیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. Để kết nối không giới hạn, hãy nhập mã thông báo của bạn trong Cài đặt › Tài khoản VPN-over-DNS và bỏ chọn “Chế độ ẩn danh”."
+            "value": "%1$@. Để kết nối không giới hạn, hãy nhập mã thông báo của bạn trong Cài đặt › Tài khoản SSH-over-DNS và bỏ chọn “Chế độ ẩn danh”."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@。若要不受限制地连接，请在“设置 › VPN-over-DNS 账户”中填入您的令牌，并取消勾选“匿名模式”。"
+            "value": "%1$@。若要不受限制地连接，请在“设置 › SSH-over-DNS 账户”中填入您的令牌，并取消勾选“匿名模式”。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@。若要不受限制地連線，請在「設定 › VPN-over-DNS 帳號」中填入您的權杖，並取消勾選「匿名模式」。"
+            "value": "%1$@。若要不受限制地連線，請在「設定 › SSH-over-DNS 帳號」中填入您的權杖，並取消勾選「匿名模式」。"
           }
         }
       }
@@ -18400,600 +18400,600 @@
         }
       }
     },
-    "Bienvenue dans VPN-over-DNS": {
+    "Bienvenue dans SSH-over-DNS": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مرحبًا بك في VPN-over-DNS"
+            "value": "مرحبًا بك في SSH-over-DNS"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-এ স্বাগতম"
+            "value": "SSH-over-DNS-এ স্বাগতম"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Us donem la benvinguda a VPN-over-DNS"
+            "value": "Us donem la benvinguda a SSH-over-DNS"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vítejte ve VPN-over-DNS"
+            "value": "Vítejte ve SSH-over-DNS"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Velkommen til VPN-over-DNS"
+            "value": "Velkommen til SSH-over-DNS"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Willkommen bei VPN-over-DNS"
+            "value": "Willkommen bei SSH-over-DNS"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Καλώς ήρθατε στο VPN-over-DNS"
+            "value": "Καλώς ήρθατε στο SSH-over-DNS"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to VPN-over-DNS"
+            "value": "Welcome to SSH-over-DNS"
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to VPN-over-DNS"
+            "value": "Welcome to SSH-over-DNS"
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to VPN-over-DNS"
+            "value": "Welcome to SSH-over-DNS"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to VPN-over-DNS"
+            "value": "Welcome to SSH-over-DNS"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Te damos la bienvenida a VPN-over-DNS"
+            "value": "Te damos la bienvenida a SSH-over-DNS"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Te damos la bienvenida a VPN-over-DNS"
+            "value": "Te damos la bienvenida a SSH-over-DNS"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tervetuloa VPN-over-DNS:ään"
+            "value": "Tervetuloa SSH-over-DNS:ään"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bienvenue dans VPN-over-DNS"
+            "value": "Bienvenue dans SSH-over-DNS"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bienvenue dans VPN-over-DNS"
+            "value": "Bienvenue dans SSH-over-DNS"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS માં આપનું સ્વાગત છે"
+            "value": "SSH-over-DNS માં આપનું સ્વાગત છે"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ברוכים הבאים ל-VPN-over-DNS"
+            "value": "ברוכים הבאים ל-SSH-over-DNS"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS में आपका स्वागत है"
+            "value": "SSH-over-DNS में आपका स्वागत है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dobro došli u VPN-over-DNS"
+            "value": "Dobro došli u SSH-over-DNS"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Üdvözli a VPN-over-DNS"
+            "value": "Üdvözli a SSH-over-DNS"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selamat datang di VPN-over-DNS"
+            "value": "Selamat datang di SSH-over-DNS"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Benvenuto in VPN-over-DNS"
+            "value": "Benvenuto in SSH-over-DNS"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNSへようこそ"
+            "value": "SSH-over-DNSへようこそ"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ಗೆ ಸ್ವಾಗತ"
+            "value": "SSH-over-DNS ಗೆ ಸ್ವಾಗತ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS에 오신 것을 환영합니다"
+            "value": "SSH-over-DNS에 오신 것을 환영합니다"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-ലേക്ക് സ്വാഗതം"
+            "value": "SSH-over-DNS-ലേക്ക് സ്വാഗതം"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS मध्ये स्वागत"
+            "value": "SSH-over-DNS मध्ये स्वागत"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selamat datang ke VPN-over-DNS"
+            "value": "Selamat datang ke SSH-over-DNS"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Velkommen til VPN-over-DNS"
+            "value": "Velkommen til SSH-over-DNS"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welkom bij VPN-over-DNS"
+            "value": "Welkom bij SSH-over-DNS"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS କୁ ସ୍ୱାଗତ"
+            "value": "SSH-over-DNS କୁ ସ୍ୱାଗତ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ"
+            "value": "SSH-over-DNS ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Witamy w VPN-over-DNS"
+            "value": "Witamy w SSH-over-DNS"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Boas-vindas ao VPN-over-DNS"
+            "value": "Boas-vindas ao SSH-over-DNS"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bun venit în VPN-over-DNS"
+            "value": "Bun venit în SSH-over-DNS"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Добро пожаловать в VPN-over-DNS"
+            "value": "Добро пожаловать в SSH-over-DNS"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vitajte vo VPN-over-DNS"
+            "value": "Vitajte vo SSH-over-DNS"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dobrodošli v VPN-over-DNS"
+            "value": "Dobrodošli v SSH-over-DNS"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Välkommen till VPN-over-DNS"
+            "value": "Välkommen till SSH-over-DNS"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-க்கு வரவேற்கிறோம்"
+            "value": "SSH-over-DNS-க்கு வரவேற்கிறோம்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNSకు స్వాగతం"
+            "value": "SSH-over-DNSకు స్వాగతం"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยินดีต้อนรับสู่ VPN-over-DNS"
+            "value": "ยินดีต้อนรับสู่ SSH-over-DNS"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS’e hoş geldiniz"
+            "value": "SSH-over-DNS’e hoş geldiniz"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ласкаво просимо до VPN-over-DNS"
+            "value": "Ласкаво просимо до SSH-over-DNS"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS میں خوش آمدید"
+            "value": "SSH-over-DNS میں خوش آمدید"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chào mừng đến với VPN-over-DNS"
+            "value": "Chào mừng đến với SSH-over-DNS"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "欢迎使用 VPN-over-DNS"
+            "value": "欢迎使用 SSH-over-DNS"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "歡迎使用 VPN-over-DNS"
+            "value": "歡迎使用 SSH-over-DNS"
           }
         }
       }
     },
-    "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme.": {
+    "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte SSH-over-DNS, ou passez en mode anonyme.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم يعد هذا الرمز صالحًا: فقد حُذف، أو حُذف حسابك. أنشئ رمزًا جديدًا على البوابة ثم احفظه في الإعدادات › حساب VPN-over-DNS، أو انتقل إلى الوضع المجهول."
+            "value": "لم يعد هذا الرمز صالحًا: فقد حُذف، أو حُذف حسابك. أنشئ رمزًا جديدًا على البوابة ثم احفظه في الإعدادات › حساب SSH-over-DNS، أو انتقل إلى الوضع المجهول."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "এই টোকেনটি আর বৈধ নয়: এটি মুছে ফেলা হয়েছে, অথবা আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে। পোর্টালে একটি নতুন টোকেন তৈরি করুন এবং সেটিংস › VPN-over-DNS অ্যাকাউন্ট-এ সংরক্ষণ করুন, অথবা বেনামী মোডে যান।"
+            "value": "এই টোকেনটি আর বৈধ নয়: এটি মুছে ফেলা হয়েছে, অথবা আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে। পোর্টালে একটি নতুন টোকেন তৈরি করুন এবং সেটিংস › SSH-over-DNS অ্যাকাউন্ট-এ সংরক্ষণ করুন, অথবা বেনামী মোডে যান।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aquest testimoni ja no és vàlid: s’ha suprimit, o s’ha suprimit el vostre compte. Creeu-ne un de nou al portal i deseu-lo a Ajustos › Compte de VPN-over-DNS, o passeu al mode anònim."
+            "value": "Aquest testimoni ja no és vàlid: s’ha suprimit, o s’ha suprimit el vostre compte. Creeu-ne un de nou al portal i deseu-lo a Ajustos › Compte de SSH-over-DNS, o passeu al mode anònim."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tento token již není platný: byl smazán, nebo byl smazán váš účet. Vytvořte na portálu nový token a uložte jej v Nastavení › Účet VPN-over-DNS, nebo přejděte do anonymního režimu."
+            "value": "Tento token již není platný: byl smazán, nebo byl smazán váš účet. Vytvořte na portálu nový token a uložte jej v Nastavení › Účet SSH-over-DNS, nebo přejděte do anonymního režimu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dette token er ikke længere gyldigt: det er slettet, eller din konto er slettet. Opret et nyt token på portalen, og gem det under Indstillinger › VPN-over-DNS-konto, eller skift til anonym tilstand."
+            "value": "Dette token er ikke længere gyldigt: det er slettet, eller din konto er slettet. Opret et nyt token på portalen, og gem det under Indstillinger › SSH-over-DNS-konto, eller skift til anonym tilstand."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses Token ist nicht mehr gültig: Es wurde gelöscht, oder Ihr Konto wurde gelöscht. Erstellen Sie im Portal ein neues Token und speichern Sie es unter Einstellungen › VPN-over-DNS-Konto, oder wechseln Sie in den anonymen Modus."
+            "value": "Dieses Token ist nicht mehr gültig: Es wurde gelöscht, oder Ihr Konto wurde gelöscht. Erstellen Sie im Portal ein neues Token und speichern Sie es unter Einstellungen › SSH-over-DNS-Konto, oder wechseln Sie in den anonymen Modus."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αυτό το διακριτικό δεν ισχύει πλέον: διαγράφηκε ή διαγράφηκε ο λογαριασμός σας. Δημιουργήστε νέο διακριτικό στην πύλη και αποθηκεύστε το στο Ρυθμίσεις › Λογαριασμός VPN-over-DNS, ή περάστε σε ανώνυμη λειτουργία."
+            "value": "Αυτό το διακριτικό δεν ισχύει πλέον: διαγράφηκε ή διαγράφηκε ο λογαριασμός σας. Δημιουργήστε νέο διακριτικό στην πύλη και αποθηκεύστε το στο Ρυθμίσεις › Λογαριασμός SSH-over-DNS, ή περάστε σε ανώνυμη λειτουργία."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › SSH-over-DNS account, or switch to anonymous mode."
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › SSH-over-DNS account, or switch to anonymous mode."
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › SSH-over-DNS account, or switch to anonymous mode."
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+            "value": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › SSH-over-DNS account, or switch to anonymous mode."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este token ya no es válido: se eliminó, o se eliminó tu cuenta. Crea un token nuevo en el portal y guárdalo en Ajustes › Cuenta VPN-over-DNS, o pasa al modo anónimo."
+            "value": "Este token ya no es válido: se eliminó, o se eliminó tu cuenta. Crea un token nuevo en el portal y guárdalo en Ajustes › Cuenta SSH-over-DNS, o pasa al modo anónimo."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este token ya no es válido: se eliminó, o se eliminó tu cuenta. Crea un token nuevo en el portal y guárdalo en Ajustes › Cuenta VPN-over-DNS, o pasa al modo anónimo."
+            "value": "Este token ya no es válido: se eliminó, o se eliminó tu cuenta. Crea un token nuevo en el portal y guárdalo en Ajustes › Cuenta SSH-over-DNS, o pasa al modo anónimo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tämä tunnus ei ole enää voimassa: se on poistettu, tai tilisi on poistettu. Luo portaalissa uusi tunnus ja tallenna se kohtaan Asetukset › VPN-over-DNS-tili, tai siirry anonyymiin tilaan."
+            "value": "Tämä tunnus ei ole enää voimassa: se on poistettu, tai tilisi on poistettu. Luo portaalissa uusi tunnus ja tallenna se kohtaan Asetukset › SSH-over-DNS-tili, tai siirry anonyymiin tilaan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."
+            "value": "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte SSH-over-DNS, ou passez en mode anonyme."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."
+            "value": "Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte SSH-over-DNS, ou passez en mode anonyme."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "આ ટોકન હવે માન્ય નથી: તે કાઢી નાખવામાં આવ્યું છે, અથવા તમારું ખાતું કાઢી નાખવામાં આવ્યું છે. પોર્ટલ પર નવું ટોકન બનાવો અને તેને સેટિંગ્સ › VPN-over-DNS ખાતું માં સાચવો, અથવા અનામી મોડ પર જાઓ."
+            "value": "આ ટોકન હવે માન્ય નથી: તે કાઢી નાખવામાં આવ્યું છે, અથવા તમારું ખાતું કાઢી નાખવામાં આવ્યું છે. પોર્ટલ પર નવું ટોકન બનાવો અને તેને સેટિંગ્સ › SSH-over-DNS ખાતું માં સાચવો, અથવા અનામી મોડ પર જાઓ."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "האסימון הזה אינו תקף עוד: הוא נמחק, או שהחשבון שלך נמחק. צרו אסימון חדש בפורטל ושמרו אותו בהגדרות › חשבון VPN-over-DNS, או עברו למצב אנונימי."
+            "value": "האסימון הזה אינו תקף עוד: הוא נמחק, או שהחשבון שלך נמחק. צרו אסימון חדש בפורטל ושמרו אותו בהגדרות › חשבון SSH-over-DNS, או עברו למצב אנונימי."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यह टोकन अब मान्य नहीं है: इसे हटा दिया गया है, या आपका खाता हटा दिया गया है। पोर्टल पर नया टोकन बनाएँ और उसे सेटिंग › VPN-over-DNS खाता में सहेजें, या अनाम मोड पर जाएँ।"
+            "value": "यह टोकन अब मान्य नहीं है: इसे हटा दिया गया है, या आपका खाता हटा दिया गया है। पोर्टल पर नया टोकन बनाएँ और उसे सेटिंग › SSH-over-DNS खाता में सहेजें, या अनाम मोड पर जाएँ।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ovaj token više nije valjan: izbrisan je ili je izbrisan vaš račun. Izradite novi token na portalu i spremite ga u Postavke › VPN-over-DNS račun ili prijeđite u anonimni način."
+            "value": "Ovaj token više nije valjan: izbrisan je ili je izbrisan vaš račun. Izradite novi token na portalu i spremite ga u Postavke › SSH-over-DNS račun ili prijeđite u anonimni način."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ez a token már nem érvényes: törölték, vagy törölték a fiókját. Hozzon létre új tokent a portálon, és mentse el itt: Beállítások › VPN-over-DNS-fiók, vagy váltson névtelen módra."
+            "value": "Ez a token már nem érvényes: törölték, vagy törölték a fiókját. Hozzon létre új tokent a portálon, és mentse el itt: Beállítások › SSH-over-DNS-fiók, vagy váltson névtelen módra."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Token ini sudah tidak berlaku: token telah dihapus, atau akun Anda telah dihapus. Buat token baru di portal dan simpan di Pengaturan › Akun VPN-over-DNS, atau beralih ke mode anonim."
+            "value": "Token ini sudah tidak berlaku: token telah dihapus, atau akun Anda telah dihapus. Buat token baru di portal dan simpan di Pengaturan › Akun SSH-over-DNS, atau beralih ke mode anonim."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo token non è più valido: è stato eliminato, oppure è stato eliminato il tuo account. Crea un nuovo token sul portale e salvalo in Impostazioni › Account VPN-over-DNS, oppure passa alla modalità anonima."
+            "value": "Questo token non è più valido: è stato eliminato, oppure è stato eliminato il tuo account. Crea un nuovo token sul portale e salvalo in Impostazioni › Account SSH-over-DNS, oppure passa alla modalità anonima."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このトークンは無効になりました。削除されたか、アカウントが削除されています。ポータルで新しいトークンを作成して「設定 › VPN-over-DNSアカウント」に保存するか、匿名モードに切り替えてください。"
+            "value": "このトークンは無効になりました。削除されたか、アカウントが削除されています。ポータルで新しいトークンを作成して「設定 › SSH-over-DNSアカウント」に保存するか、匿名モードに切り替えてください。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಈ ಟೋಕನ್ ಇನ್ನು ಮುಂದೆ ಮಾನ್ಯವಲ್ಲ: ಅದನ್ನು ಅಳಿಸಲಾಗಿದೆ, ಅಥವಾ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ. ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಹೊಸ ಟೋಕನ್ ರಚಿಸಿ ಮತ್ತು ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು › VPN-over-DNS ಖಾತೆ ನಲ್ಲಿ ಉಳಿಸಿ, ಅಥವಾ ಅನಾಮಧೇಯ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ."
+            "value": "ಈ ಟೋಕನ್ ಇನ್ನು ಮುಂದೆ ಮಾನ್ಯವಲ್ಲ: ಅದನ್ನು ಅಳಿಸಲಾಗಿದೆ, ಅಥವಾ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ. ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಹೊಸ ಟೋಕನ್ ರಚಿಸಿ ಮತ್ತು ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು › SSH-over-DNS ಖಾತೆ ನಲ್ಲಿ ಉಳಿಸಿ, ಅಥವಾ ಅನಾಮಧೇಯ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 토큰은 더 이상 유효하지 않습니다. 토큰이 삭제되었거나 계정이 삭제되었습니다. 포털에서 새 토큰을 만들어 설정 › VPN-over-DNS 계정에 저장하거나 익명 모드로 전환하세요."
+            "value": "이 토큰은 더 이상 유효하지 않습니다. 토큰이 삭제되었거나 계정이 삭제되었습니다. 포털에서 새 토큰을 만들어 설정 › SSH-over-DNS 계정에 저장하거나 익명 모드로 전환하세요."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഈ ടോക്കൺ ഇനി സാധുവല്ല: അത് ഇല്ലാതാക്കി, അല്ലെങ്കിൽ നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കി. പോർട്ടലിൽ പുതിയ ടോക്കൺ സൃഷ്ടിച്ച് ക്രമീകരണങ്ങൾ › VPN-over-DNS അക്കൗണ്ട്-ൽ സംരക്ഷിക്കുക, അല്ലെങ്കിൽ അജ്ഞാത മോഡിലേക്ക് മാറുക."
+            "value": "ഈ ടോക്കൺ ഇനി സാധുവല്ല: അത് ഇല്ലാതാക്കി, അല്ലെങ്കിൽ നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കി. പോർട്ടലിൽ പുതിയ ടോക്കൺ സൃഷ്ടിച്ച് ക്രമീകരണങ്ങൾ › SSH-over-DNS അക്കൗണ്ട്-ൽ സംരക്ഷിക്കുക, അല്ലെങ്കിൽ അജ്ഞാത മോഡിലേക്ക് മാറുക."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "हे टोकन आता वैध नाही: ते हटवले गेले आहे, किंवा तुमचे खाते हटवले गेले आहे. पोर्टलवर नवीन टोकन तयार करा आणि ते सेटिंग्ज › VPN-over-DNS खाते मध्ये जतन करा, किंवा अनामिक मोडवर जा."
+            "value": "हे टोकन आता वैध नाही: ते हटवले गेले आहे, किंवा तुमचे खाते हटवले गेले आहे. पोर्टलवर नवीन टोकन तयार करा आणि ते सेटिंग्ज › SSH-over-DNS खाते मध्ये जतन करा, किंवा अनामिक मोडवर जा."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Token ini tidak sah lagi: ia telah dipadam, atau akaun anda telah dipadam. Cipta token baharu di portal dan simpan dalam Tetapan › Akaun VPN-over-DNS, atau tukar ke mod tanpa nama."
+            "value": "Token ini tidak sah lagi: ia telah dipadam, atau akaun anda telah dipadam. Cipta token baharu di portal dan simpan dalam Tetapan › Akaun SSH-over-DNS, atau tukar ke mod tanpa nama."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dette tokenet er ikke lenger gyldig: det er slettet, eller kontoen din er slettet. Opprett et nytt token på portalen og lagre det under Innstillinger › VPN-over-DNS-konto, eller bytt til anonym modus."
+            "value": "Dette tokenet er ikke lenger gyldig: det er slettet, eller kontoen din er slettet. Opprett et nytt token på portalen og lagre det under Innstillinger › SSH-over-DNS-konto, eller bytt til anonym modus."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dit token is niet meer geldig: het is verwijderd, of je account is verwijderd. Maak een nieuw token aan op het portaal en sla het op in Instellingen › VPN-over-DNS-account, of schakel over naar de anonieme modus."
+            "value": "Dit token is niet meer geldig: het is verwijderd, of je account is verwijderd. Maak een nieuw token aan op het portaal en sla het op in Instellingen › SSH-over-DNS-account, of schakel over naar de anonieme modus."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଏହି ଟୋକେନ୍ ଆଉ ବୈଧ ନୁହେଁ: ଏହାକୁ ବିଲୋପ କରାଯାଇଛି, କିମ୍ବା ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବିଲୋପ କରାଯାଇଛି। ପୋର୍ଟାଲରେ ଏକ ନୂଆ ଟୋକେନ୍ ତିଆରି କରି ସେଟିଂସ୍ › VPN-over-DNS ଆକାଉଣ୍ଟ ରେ ସେଭ୍ କରନ୍ତୁ, କିମ୍ବା ଅଜ୍ଞାତ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ।"
+            "value": "ଏହି ଟୋକେନ୍ ଆଉ ବୈଧ ନୁହେଁ: ଏହାକୁ ବିଲୋପ କରାଯାଇଛି, କିମ୍ବା ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବିଲୋପ କରାଯାଇଛି। ପୋର୍ଟାଲରେ ଏକ ନୂଆ ଟୋକେନ୍ ତିଆରି କରି ସେଟିଂସ୍ › SSH-over-DNS ଆକାଉଣ୍ଟ ରେ ସେଭ୍ କରନ୍ତୁ, କିମ୍ବା ଅଜ୍ଞାତ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਇਹ ਟੋਕਨ ਹੁਣ ਵੈਧ ਨਹੀਂ ਹੈ: ਇਸਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ, ਜਾਂ ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਪੋਰਟਲ ’ਤੇ ਨਵਾਂ ਟੋਕਨ ਬਣਾਓ ਅਤੇ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ › VPN-over-DNS ਖਾਤਾ ਵਿੱਚ ਸੰਭਾਲੋ, ਜਾਂ ਗੁਮਨਾਮ ਮੋਡ ’ਤੇ ਜਾਓ।"
+            "value": "ਇਹ ਟੋਕਨ ਹੁਣ ਵੈਧ ਨਹੀਂ ਹੈ: ਇਸਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ, ਜਾਂ ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਪੋਰਟਲ ’ਤੇ ਨਵਾਂ ਟੋਕਨ ਬਣਾਓ ਅਤੇ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ › SSH-over-DNS ਖਾਤਾ ਵਿੱਚ ਸੰਭਾਲੋ, ਜਾਂ ਗੁਮਨਾਮ ਮੋਡ ’ਤੇ ਜਾਓ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ten token nie jest już ważny: został usunięty lub usunięto Twoje konto. Utwórz nowy token w portalu i zapisz go w Ustawienia › Konto VPN-over-DNS albo przejdź do trybu anonimowego."
+            "value": "Ten token nie jest już ważny: został usunięty lub usunięto Twoje konto. Utwórz nowy token w portalu i zapisz go w Ustawienia › Konto SSH-over-DNS albo przejdź do trybu anonimowego."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este token não é mais válido: ele foi excluído, ou sua conta foi excluída. Crie um novo token no portal e salve-o em Ajustes › Conta VPN-over-DNS, ou passe para o modo anônimo."
+            "value": "Este token não é mais válido: ele foi excluído, ou sua conta foi excluída. Crie um novo token no portal e salve-o em Ajustes › Conta SSH-over-DNS, ou passe para o modo anônimo."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acest token nu mai este valabil: a fost șters sau contul dvs. a fost șters. Creați un token nou pe portal și salvați-l în Setări › Cont VPN-over-DNS sau treceți în modul anonim."
+            "value": "Acest token nu mai este valabil: a fost șters sau contul dvs. a fost șters. Creați un token nou pe portal și salvați-l în Setări › Cont SSH-over-DNS sau treceți în modul anonim."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот токен больше не действует: он удалён, или удалена ваша учётная запись. Создайте новый токен на портале и сохраните его в разделе Настройки › Учётная запись VPN-over-DNS или перейдите в анонимный режим."
+            "value": "Этот токен больше не действует: он удалён, или удалена ваша учётная запись. Создайте новый токен на портале и сохраните его в разделе Настройки › Учётная запись SSH-over-DNS или перейдите в анонимный режим."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tento token už nie je platný: bol odstránený, alebo bol odstránený váš účet. Vytvorte na portáli nový token a uložte ho v Nastavenia › Účet VPN-over-DNS, alebo prejdite do anonymného režimu."
+            "value": "Tento token už nie je platný: bol odstránený, alebo bol odstránený váš účet. Vytvorte na portáli nový token a uložte ho v Nastavenia › Účet SSH-over-DNS, alebo prejdite do anonymného režimu."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta žeton ni več veljaven: izbrisan je bil ali pa je bil izbrisan vaš račun. Na portalu ustvarite nov žeton in ga shranite v Nastavitve › Račun VPN-over-DNS ali preklopite v anonimni način."
+            "value": "Ta žeton ni več veljaven: izbrisan je bil ali pa je bil izbrisan vaš račun. Na portalu ustvarite nov žeton in ga shranite v Nastavitve › Račun SSH-over-DNS ali preklopite v anonimni način."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den här token är inte längre giltig: den har tagits bort, eller så har ditt konto tagits bort. Skapa en ny token på portalen och spara den under Inställningar › VPN-over-DNS-konto, eller byt till anonymt läge."
+            "value": "Den här token är inte längre giltig: den har tagits bort, eller så har ditt konto tagits bort. Skapa en ny token på portalen och spara den under Inställningar › SSH-over-DNS-konto, eller byt till anonymt läge."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இந்த டோக்கன் இனி செல்லாது: அது நீக்கப்பட்டது, அல்லது உங்கள் கணக்கு நீக்கப்பட்டது. போர்ட்டலில் புதிய டோக்கனை உருவாக்கி அமைப்புகள் › VPN-over-DNS கணக்கு இல் சேமிக்கவும், அல்லது அநாமதேய பயன்முறைக்கு மாறவும்."
+            "value": "இந்த டோக்கன் இனி செல்லாது: அது நீக்கப்பட்டது, அல்லது உங்கள் கணக்கு நீக்கப்பட்டது. போர்ட்டலில் புதிய டோக்கனை உருவாக்கி அமைப்புகள் › SSH-over-DNS கணக்கு இல் சேமிக்கவும், அல்லது அநாமதேய பயன்முறைக்கு மாறவும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ టోకెన్ ఇకపై చెల్లదు: అది తొలగించబడింది, లేదా మీ ఖాతా తొలగించబడింది. పోర్టల్‌లో కొత్త టోకెన్‌ను సృష్టించి సెట్టింగ్‌లు › VPN-over-DNS ఖాతాలో సేవ్ చేయండి, లేదా అనామక మోడ్‌కు మారండి."
+            "value": "ఈ టోకెన్ ఇకపై చెల్లదు: అది తొలగించబడింది, లేదా మీ ఖాతా తొలగించబడింది. పోర్టల్‌లో కొత్త టోకెన్‌ను సృష్టించి సెట్టింగ్‌లు › SSH-over-DNS ఖాతాలో సేవ్ చేయండి, లేదా అనామక మోడ్‌కు మారండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "โทเค็นนี้ใช้ไม่ได้แล้ว: ถูกลบไปแล้ว หรือบัญชีของคุณถูกลบ สร้างโทเค็นใหม่ในพอร์ทัลแล้วบันทึกไว้ใน การตั้งค่า › บัญชี VPN-over-DNS หรือเปลี่ยนเป็นโหมดไม่ระบุตัวตน"
+            "value": "โทเค็นนี้ใช้ไม่ได้แล้ว: ถูกลบไปแล้ว หรือบัญชีของคุณถูกลบ สร้างโทเค็นใหม่ในพอร์ทัลแล้วบันทึกไว้ใน การตั้งค่า › บัญชี SSH-over-DNS หรือเปลี่ยนเป็นโหมดไม่ระบุตัวตน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu belirteç artık geçerli değil: silinmiş veya hesabınız silinmiş. Portalda yeni bir belirteç oluşturup Ayarlar › VPN-over-DNS hesabı bölümüne kaydedin ya da anonim moda geçin."
+            "value": "Bu belirteç artık geçerli değil: silinmiş veya hesabınız silinmiş. Portalda yeni bir belirteç oluşturup Ayarlar › SSH-over-DNS hesabı bölümüne kaydedin ya da anonim moda geçin."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Цей токен більше не дійсний: його видалено, або видалено ваш обліковий запис. Створіть новий токен на порталі та збережіть його в розділі Налаштування › Обліковий запис VPN-over-DNS або перейдіть в анонімний режим."
+            "value": "Цей токен більше не дійсний: його видалено, або видалено ваш обліковий запис. Створіть новий токен на порталі та збережіть його в розділі Налаштування › Обліковий запис SSH-over-DNS або перейдіть в анонімний режим."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "یہ ٹوکن اب درست نہیں: اسے حذف کر دیا گیا ہے، یا آپ کا اکاؤنٹ حذف کر دیا گیا ہے۔ پورٹل پر نیا ٹوکن بنائیں اور اسے ترتیبات › VPN-over-DNS اکاؤنٹ میں محفوظ کریں، یا گمنام موڈ پر جائیں۔"
+            "value": "یہ ٹوکن اب درست نہیں: اسے حذف کر دیا گیا ہے، یا آپ کا اکاؤنٹ حذف کر دیا گیا ہے۔ پورٹل پر نیا ٹوکن بنائیں اور اسے ترتیبات › SSH-over-DNS اکاؤنٹ میں محفوظ کریں، یا گمنام موڈ پر جائیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mã thông báo này không còn hợp lệ: nó đã bị xóa, hoặc tài khoản của bạn đã bị xóa. Hãy tạo mã thông báo mới trên cổng thông tin và lưu vào Cài đặt › Tài khoản VPN-over-DNS, hoặc chuyển sang chế độ ẩn danh."
+            "value": "Mã thông báo này không còn hợp lệ: nó đã bị xóa, hoặc tài khoản của bạn đã bị xóa. Hãy tạo mã thông báo mới trên cổng thông tin và lưu vào Cài đặt › Tài khoản SSH-over-DNS, hoặc chuyển sang chế độ ẩn danh."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此令牌已失效：它已被删除，或您的账户已被删除。请在门户网站上创建新令牌并保存到“设置 › VPN-over-DNS 账户”，或切换到匿名模式。"
+            "value": "此令牌已失效：它已被删除，或您的账户已被删除。请在门户网站上创建新令牌并保存到“设置 › SSH-over-DNS 账户”，或切换到匿名模式。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此權杖已失效：它已被刪除，或您的帳號已被刪除。請在入口網站建立新權杖並儲存到「設定 › VPN-over-DNS 帳號」，或切換到匿名模式。"
+            "value": "此權杖已失效：它已被刪除，或您的帳號已被刪除。請在入口網站建立新權杖並儲存到「設定 › SSH-over-DNS 帳號」，或切換到匿名模式。"
           }
         }
       }
@@ -23184,301 +23184,301 @@
         }
       }
     },
-    "Compte VPN-over-DNS": {
+    "Compte SSH-over-DNS": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حساب VPN-over-DNS"
+            "value": "حساب SSH-over-DNS"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS অ্যাকাউন্ট"
+            "value": "SSH-over-DNS অ্যাকাউন্ট"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compte de VPN-over-DNS"
+            "value": "Compte de SSH-over-DNS"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Účet VPN-over-DNS"
+            "value": "Účet SSH-over-DNS"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-konto"
+            "value": "SSH-over-DNS-konto"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-Konto"
+            "value": "SSH-over-DNS-Konto"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Λογαριασμός VPN-over-DNS"
+            "value": "Λογαριασμός SSH-over-DNS"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS account"
+            "value": "SSH-over-DNS account"
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS account"
+            "value": "SSH-over-DNS account"
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS account"
+            "value": "SSH-over-DNS account"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS account"
+            "value": "SSH-over-DNS account"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuenta VPN-over-DNS"
+            "value": "Cuenta SSH-over-DNS"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuenta VPN-over-DNS"
+            "value": "Cuenta SSH-over-DNS"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-tili"
+            "value": "SSH-over-DNS-tili"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compte VPN-over-DNS"
+            "value": "Compte SSH-over-DNS"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compte VPN-over-DNS"
+            "value": "Compte SSH-over-DNS"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ખાતું"
+            "value": "SSH-over-DNS ખાતું"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "חשבון VPN-over-DNS"
+            "value": "חשבון SSH-over-DNS"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS खाता"
+            "value": "SSH-over-DNS खाता"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS račun"
+            "value": "SSH-over-DNS račun"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-fiók"
+            "value": "SSH-over-DNS-fiók"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akun VPN-over-DNS"
+            "value": "Akun SSH-over-DNS"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Account VPN-over-DNS"
+            "value": "Account SSH-over-DNS"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNSアカウント"
+            "value": "SSH-over-DNSアカウント"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ಖಾತೆ"
+            "value": "SSH-over-DNS ಖಾತೆ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS 계정"
+            "value": "SSH-over-DNS 계정"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS അക്കൗണ്ട്"
+            "value": "SSH-over-DNS അക്കൗണ്ട്"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS खाते"
+            "value": "SSH-over-DNS खाते"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akaun VPN-over-DNS"
+            "value": "Akaun SSH-over-DNS"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-konto"
+            "value": "SSH-over-DNS-konto"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-account"
+            "value": "SSH-over-DNS-account"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ଆକାଉଣ୍ଟ"
+            "value": "SSH-over-DNS ଆକାଉଣ୍ଟ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ਖਾਤਾ"
+            "value": "SSH-over-DNS ਖਾਤਾ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konto VPN-over-DNS"
+            "value": "Konto SSH-over-DNS"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conta VPN-over-DNS"
+            "value": "Conta SSH-over-DNS"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cont VPN-over-DNS"
+            "value": "Cont SSH-over-DNS"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Учётная запись VPN-over-DNS"
+            "value": "Учётная запись SSH-over-DNS"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Účet VPN-over-DNS"
+            "value": "Účet SSH-over-DNS"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Račun VPN-over-DNS"
+            "value": "Račun SSH-over-DNS"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-konto"
+            "value": "SSH-over-DNS-konto"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS கணக்கு"
+            "value": "SSH-over-DNS கணக்கு"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ఖాతా"
+            "value": "SSH-over-DNS ఖాతా"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "บัญชี VPN-over-DNS"
+            "value": "บัญชี SSH-over-DNS"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS hesabı"
+            "value": "SSH-over-DNS hesabı"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обліковий запис VPN-over-DNS"
+            "value": "Обліковий запис SSH-over-DNS"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS اکاؤنٹ"
+            "value": "SSH-over-DNS اکاؤنٹ"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tài khoản VPN-over-DNS"
+            "value": "Tài khoản SSH-over-DNS"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS 账户"
+            "value": "SSH-over-DNS 账户"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS 帳號"
+            "value": "SSH-over-DNS 帳號"
           }
         }
       }
@@ -29762,301 +29762,301 @@
         }
       }
     },
-    "Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite.": {
+    "Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte SSH-over-DNS), les sessions n’ont pas de limite.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "بلغت الجلسة المجهولة مدتها القصوى. مع رمزك (الإعدادات › حساب VPN-over-DNS) لا حد للجلسات."
+            "value": "بلغت الجلسة المجهولة مدتها القصوى. مع رمزك (الإعدادات › حساب SSH-over-DNS) لا حد للجلسات."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "বেনামি সেশনের সর্বোচ্চ সময় পূর্ণ হয়েছে। আপনার টোকেন (সেটিংস › VPN-over-DNS অ্যাকাউন্ট) থাকলে সেশনের কোনো সীমা নেই।"
+            "value": "বেনামি সেশনের সর্বোচ্চ সময় পূর্ণ হয়েছে। আপনার টোকেন (সেটিংস › SSH-over-DNS অ্যাকাউন্ট) থাকলে সেশনের কোনো সীমা নেই।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "S’ha assolit la durada màxima de la sessió anònima. Amb el vostre token (Ajustos › Compte VPN-over-DNS), les sessions no tenen límit."
+            "value": "S’ha assolit la durada màxima de la sessió anònima. Amb el vostre token (Ajustos › Compte SSH-over-DNS), les sessions no tenen límit."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosažena maximální doba anonymní relace. S vaším tokenem (Nastavení › Účet VPN-over-DNS) relace omezeny nejsou."
+            "value": "Dosažena maximální doba anonymní relace. S vaším tokenem (Nastavení › Účet SSH-over-DNS) relace omezeny nejsou."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den anonyme sessions maksimale varighed er nået. Med dit token (Indstillinger › VPN-over-DNS-konto) har sessioner ingen begrænsning."
+            "value": "Den anonyme sessions maksimale varighed er nået. Med dit token (Indstillinger › SSH-over-DNS-konto) har sessioner ingen begrænsning."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Höchstdauer der anonymen Sitzung erreicht. Mit Ihrem Token (Einstellungen › VPN-over-DNS-Konto) sind Sitzungen unbegrenzt."
+            "value": "Höchstdauer der anonymen Sitzung erreicht. Mit Ihrem Token (Einstellungen › SSH-over-DNS-Konto) sind Sitzungen unbegrenzt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Συμπληρώθηκε η μέγιστη διάρκεια της ανώνυμης συνεδρίας. Με το διακριτικό σας (Ρυθμίσεις › Λογαριασμός VPN-over-DNS), οι συνεδρίες δεν έχουν όριο."
+            "value": "Συμπληρώθηκε η μέγιστη διάρκεια της ανώνυμης συνεδρίας. Με το διακριτικό σας (Ρυθμίσεις › Λογαριασμός SSH-over-DNS), οι συνεδρίες δεν έχουν όριο."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximum duration of the anonymous session reached. With your token (Settings › VPN-over-DNS account), sessions have no limit."
+            "value": "Maximum duration of the anonymous session reached. With your token (Settings › SSH-over-DNS account), sessions have no limit."
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximum duration of the anonymous session reached. With your token (Settings › VPN-over-DNS account), sessions have no limit."
+            "value": "Maximum duration of the anonymous session reached. With your token (Settings › SSH-over-DNS account), sessions have no limit."
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximum duration of the anonymous session reached. With your token (Settings › VPN-over-DNS account), sessions have no limit."
+            "value": "Maximum duration of the anonymous session reached. With your token (Settings › SSH-over-DNS account), sessions have no limit."
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximum duration of the anonymous session reached. With your token (Settings › VPN-over-DNS account), sessions have no limit."
+            "value": "Maximum duration of the anonymous session reached. With your token (Settings › SSH-over-DNS account), sessions have no limit."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se ha alcanzado la duración máxima de la sesión anónima. Con tu token (Ajustes › Cuenta VPN-over-DNS), las sesiones no tienen límite."
+            "value": "Se ha alcanzado la duración máxima de la sesión anónima. Con tu token (Ajustes › Cuenta SSH-over-DNS), las sesiones no tienen límite."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se ha alcanzado la duración máxima de la sesión anónima. Con tu token (Ajustes › Cuenta VPN-over-DNS), las sesiones no tienen límite."
+            "value": "Se ha alcanzado la duración máxima de la sesión anónima. Con tu token (Ajustes › Cuenta SSH-over-DNS), las sesiones no tienen límite."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonyymin istunnon enimmäiskesto saavutettu. Tunnuksellasi (Asetukset › VPN-over-DNS-tili) istunnoilla ei ole rajaa."
+            "value": "Anonyymin istunnon enimmäiskesto saavutettu. Tunnuksellasi (Asetukset › SSH-over-DNS-tili) istunnoilla ei ole rajaa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite."
+            "value": "Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte SSH-over-DNS), les sessions n’ont pas de limite."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte VPN-over-DNS), les sessions n’ont pas de limite."
+            "value": "Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte SSH-over-DNS), les sessions n’ont pas de limite."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "અનામી સેશનનો મહત્તમ સમય પહોંચાયો. તમારા ટોકન (સેટિંગ્સ › VPN-over-DNS ખાતું) સાથે સેશનની કોઈ મર્યાદા નથી."
+            "value": "અનામી સેશનનો મહત્તમ સમય પહોંચાયો. તમારા ટોકન (સેટિંગ્સ › SSH-over-DNS ખાતું) સાથે સેશનની કોઈ મર્યાદા નથી."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ההפעלה האנונימית הגיעה למשך המרבי. עם האסימון שלכם (הגדרות › חשבון VPN-over-DNS) אין הגבלה על ההפעלות."
+            "value": "ההפעלה האנונימית הגיעה למשך המרבי. עם האסימון שלכם (הגדרות › חשבון SSH-over-DNS) אין הגבלה על ההפעלות."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अनाम सेशन की अधिकतम अवधि पूरी हुई। आपके टोकन (सेटिंग › VPN-over-DNS खाता) के साथ सेशन की कोई सीमा नहीं।"
+            "value": "अनाम सेशन की अधिकतम अवधि पूरी हुई। आपके टोकन (सेटिंग › SSH-over-DNS खाता) के साथ सेशन की कोई सीमा नहीं।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosegnuto je najdulje trajanje anonimne sesije. S vašim tokenom (Postavke › VPN-over-DNS račun) sesije nemaju ograničenja."
+            "value": "Dosegnuto je najdulje trajanje anonimne sesije. S vašim tokenom (Postavke › SSH-over-DNS račun) sesije nemaju ograničenja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A névtelen munkamenet elérte a maximális időtartamot. A tokenjével (Beállítások › VPN-over-DNS-fiók) a munkameneteknek nincs korlátja."
+            "value": "A névtelen munkamenet elérte a maximális időtartamot. A tokenjével (Beállítások › SSH-over-DNS-fiók) a munkameneteknek nincs korlátja."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durasi maksimum sesi anonim tercapai. Dengan token Anda (Pengaturan › Akun VPN-over-DNS), sesi tidak memiliki batas."
+            "value": "Durasi maksimum sesi anonim tercapai. Dengan token Anda (Pengaturan › Akun SSH-over-DNS), sesi tidak memiliki batas."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durata massima della sessione anonima raggiunta. Con il tuo token (Impostazioni › Account VPN-over-DNS), le sessioni non hanno limiti."
+            "value": "Durata massima della sessione anonima raggiunta. Con il tuo token (Impostazioni › Account SSH-over-DNS), le sessioni non hanno limiti."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "匿名セッションの最大時間に達しました。トークン（設定 › VPN-over-DNSアカウント）を使うと、セッションに制限はありません。"
+            "value": "匿名セッションの最大時間に達しました。トークン（設定 › SSH-over-DNSアカウント）を使うと、セッションに制限はありません。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಅನಾಮಧೇಯ ಸೆಷನ್‌ನ ಗರಿಷ್ಠ ಅವಧಿ ತಲುಪಲಾಗಿದೆ. ನಿಮ್ಮ ಟೋಕನ್‌ನೊಂದಿಗೆ (ಸೆಟ್ಟಿಂಗ್‌ಗಳು › VPN-over-DNS ಖಾತೆ), ಸೆಷನ್‌ಗಳಿಗೆ ಮಿತಿ ಇರುವುದಿಲ್ಲ."
+            "value": "ಅನಾಮಧೇಯ ಸೆಷನ್‌ನ ಗರಿಷ್ಠ ಅವಧಿ ತಲುಪಲಾಗಿದೆ. ನಿಮ್ಮ ಟೋಕನ್‌ನೊಂದಿಗೆ (ಸೆಟ್ಟಿಂಗ್‌ಗಳು › SSH-over-DNS ಖಾತೆ), ಸೆಷನ್‌ಗಳಿಗೆ ಮಿತಿ ಇರುವುದಿಲ್ಲ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "익명 세션의 최대 시간에 도달했습니다. 토큰(설정 › VPN-over-DNS 계정)을 사용하면 세션에 제한이 없습니다."
+            "value": "익명 세션의 최대 시간에 도달했습니다. 토큰(설정 › SSH-over-DNS 계정)을 사용하면 세션에 제한이 없습니다."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "അജ്ഞാത സെഷന്റെ പരമാവധി ദൈർഘ്യം എത്തി. നിങ്ങളുടെ ടോക്കൺ ഉപയോഗിച്ചാൽ (ക്രമീകരണങ്ങൾ › VPN-over-DNS അക്കൗണ്ട്), സെഷനുകൾക്ക് പരിധിയില്ല."
+            "value": "അജ്ഞാത സെഷന്റെ പരമാവധി ദൈർഘ്യം എത്തി. നിങ്ങളുടെ ടോക്കൺ ഉപയോഗിച്ചാൽ (ക്രമീകരണങ്ങൾ › SSH-over-DNS അക്കൗണ്ട്), സെഷനുകൾക്ക് പരിധിയില്ല."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "अनामिक सत्राचा कमाल कालावधी गाठला. तुमच्या टोकनसह (सेटिंग्ज › VPN-over-DNS खाते) सत्रांना मर्यादा नसते."
+            "value": "अनामिक सत्राचा कमाल कालावधी गाठला. तुमच्या टोकनसह (सेटिंग्ज › SSH-over-DNS खाते) सत्रांना मर्यादा नसते."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tempoh maksimum sesi tanpa nama dicapai. Dengan token anda (Tetapan › Akaun VPN-over-DNS), sesi tiada had."
+            "value": "Tempoh maksimum sesi tanpa nama dicapai. Dengan token anda (Tetapan › Akaun SSH-over-DNS), sesi tiada had."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maksimal varighet for den anonyme økten er nådd. Med tokenet ditt (Innstillinger › VPN-over-DNS-konto) har øktene ingen begrensning."
+            "value": "Maksimal varighet for den anonyme økten er nådd. Med tokenet ditt (Innstillinger › SSH-over-DNS-konto) har øktene ingen begrensning."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximale duur van de anonieme sessie bereikt. Met uw token (Instellingen › VPN-over-DNS-account) hebben sessies geen limiet."
+            "value": "Maximale duur van de anonieme sessie bereikt. Met uw token (Instellingen › SSH-over-DNS-account) hebben sessies geen limiet."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଅଜ୍ଞାତ ସେସନ୍‌ର ସର୍ବାଧିକ ଅବଧି ପହଞ୍ଚିଲା। ଆପଣଙ୍କ ଟୋକେନ୍ ସହ (ସେଟିଂସ୍ › VPN-over-DNS ଆକାଉଣ୍ଟ), ସେସନ୍‌ର କୌଣସି ସୀମା ନାହିଁ।"
+            "value": "ଅଜ୍ଞାତ ସେସନ୍‌ର ସର୍ବାଧିକ ଅବଧି ପହଞ୍ଚିଲା। ଆପଣଙ୍କ ଟୋକେନ୍ ସହ (ସେଟିଂସ୍ › SSH-over-DNS ଆକାଉଣ୍ଟ), ସେସନ୍‌ର କୌଣସି ସୀମା ନାହିଁ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਗੁਮਨਾਮ ਸੈਸ਼ਨ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਮਿਆਦ ਪੂਰੀ ਹੋਈ। ਤੁਹਾਡੇ ਟੋਕਨ (ਸੈਟਿੰਗਾਂ › VPN-over-DNS ਖਾਤਾ) ਨਾਲ ਸੈਸ਼ਨਾਂ ਦੀ ਕੋਈ ਸੀਮਾ ਨਹੀਂ।"
+            "value": "ਗੁਮਨਾਮ ਸੈਸ਼ਨ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਮਿਆਦ ਪੂਰੀ ਹੋਈ। ਤੁਹਾਡੇ ਟੋਕਨ (ਸੈਟਿੰਗਾਂ › SSH-over-DNS ਖਾਤਾ) ਨਾਲ ਸੈਸ਼ਨਾਂ ਦੀ ਕੋਈ ਸੀਮਾ ਨਹੀਂ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Osiągnięto maksymalny czas sesji anonimowej. Z Twoim tokenem (Ustawienia › Konto VPN-over-DNS) sesje nie mają limitu."
+            "value": "Osiągnięto maksymalny czas sesji anonimowej. Z Twoim tokenem (Ustawienia › Konto SSH-over-DNS) sesje nie mają limitu."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duração máxima da sessão anônima atingida. Com seu token (Ajustes › Conta VPN-over-DNS), as sessões não têm limite."
+            "value": "Duração máxima da sessão anônima atingida. Com seu token (Ajustes › Conta SSH-over-DNS), as sessões não têm limite."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durata maximă a sesiunii anonime a fost atinsă. Cu tokenul dumneavoastră (Setări › Cont VPN-over-DNS), sesiunile nu au limită."
+            "value": "Durata maximă a sesiunii anonime a fost atinsă. Cu tokenul dumneavoastră (Setări › Cont SSH-over-DNS), sesiunile nu au limită."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Достигнута максимальная длительность анонимной сессии. С вашим токеном (Настройки › Учётная запись VPN-over-DNS) сессии не ограничены."
+            "value": "Достигнута максимальная длительность анонимной сессии. С вашим токеном (Настройки › Учётная запись SSH-over-DNS) сессии не ограничены."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosiahnutá maximálna doba anonymnej relácie. S vaším tokenom (Nastavenia › Účet VPN-over-DNS) relácie obmedzené nie sú."
+            "value": "Dosiahnutá maximálna doba anonymnej relácie. S vaším tokenom (Nastavenia › Účet SSH-over-DNS) relácie obmedzené nie sú."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosežen je najdaljši čas anonimne seje. Z vašim žetonom (Nastavitve › Račun VPN-over-DNS) seje nimajo omejitve."
+            "value": "Dosežen je najdaljši čas anonimne seje. Z vašim žetonom (Nastavitve › Račun SSH-over-DNS) seje nimajo omejitve."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den anonyma sessionens maximala längd nådd. Med din token (Inställningar › VPN-over-DNS-konto) har sessioner ingen begränsning."
+            "value": "Den anonyma sessionens maximala längd nådd. Med din token (Inställningar › SSH-over-DNS-konto) har sessioner ingen begränsning."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "அநாமதேய அமர்வின் அதிகபட்ச கால அளவு எட்டப்பட்டது. உங்கள் டோக்கனுடன் (அமைப்புகள் › VPN-over-DNS கணக்கு) அமர்வுகளுக்கு வரம்பு இல்லை."
+            "value": "அநாமதேய அமர்வின் அதிகபட்ச கால அளவு எட்டப்பட்டது. உங்கள் டோக்கனுடன் (அமைப்புகள் › SSH-over-DNS கணக்கு) அமர்வுகளுக்கு வரம்பு இல்லை."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "అజ్ఞాత సెషన్ గరిష్ఠ వ్యవధి చేరుకుంది. మీ టోకెన్‌తో (సెట్టింగ్‌లు › VPN-over-DNS ఖాతా), సెషన్‌లకు పరిమితి ఉండదు."
+            "value": "అజ్ఞాత సెషన్ గరిష్ఠ వ్యవధి చేరుకుంది. మీ టోకెన్‌తో (సెట్టింగ్‌లు › SSH-over-DNS ఖాతా), సెషన్‌లకు పరిమితి ఉండదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถึงระยะเวลาสูงสุดของเซสชันไม่ระบุตัวตนแล้ว เมื่อใช้โทเคนของคุณ (การตั้งค่า › บัญชี VPN-over-DNS) เซสชันจะไม่มีข้อจำกัด"
+            "value": "ถึงระยะเวลาสูงสุดของเซสชันไม่ระบุตัวตนแล้ว เมื่อใช้โทเคนของคุณ (การตั้งค่า › บัญชี SSH-over-DNS) เซสชันจะไม่มีข้อจำกัด"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonim oturumun azami süresine ulaşıldı. Belirtecinizle (Ayarlar › VPN-over-DNS hesabı) oturumların sınırı yoktur."
+            "value": "Anonim oturumun azami süresine ulaşıldı. Belirtecinizle (Ayarlar › SSH-over-DNS hesabı) oturumların sınırı yoktur."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Досягнуто максимальної тривалості анонімної сесії. З вашим токеном (Налаштування › Обліковий запис VPN-over-DNS) сесії не обмежені."
+            "value": "Досягнуто максимальної тривалості анонімної сесії. З вашим токеном (Налаштування › Обліковий запис SSH-over-DNS) сесії не обмежені."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "گمنام سیشن کی زیادہ سے زیادہ مدت پوری ہو گئی۔ آپ کے ٹوکن (ترتیبات › VPN-over-DNS اکاؤنٹ) کے ساتھ سیشن کی کوئی حد نہیں۔"
+            "value": "گمنام سیشن کی زیادہ سے زیادہ مدت پوری ہو گئی۔ آپ کے ٹوکن (ترتیبات › SSH-over-DNS اکاؤنٹ) کے ساتھ سیشن کی کوئی حد نہیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã đạt thời lượng tối đa của phiên ẩn danh. Với mã thông báo của bạn (Cài đặt › Tài khoản VPN-over-DNS), các phiên không bị giới hạn."
+            "value": "Đã đạt thời lượng tối đa của phiên ẩn danh. Với mã thông báo của bạn (Cài đặt › Tài khoản SSH-over-DNS), các phiên không bị giới hạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已达到匿名会话的最长时间。使用您的令牌（设置 › VPN-over-DNS 账户），会话不受限制。"
+            "value": "已达到匿名会话的最长时间。使用您的令牌（设置 › SSH-over-DNS 账户），会话不受限制。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "已達到匿名工作階段的最長時間。使用您的權杖（設定 › VPN-over-DNS 帳號），工作階段不受限制。"
+            "value": "已達到匿名工作階段的最長時間。使用您的權杖（設定 › SSH-over-DNS 帳號），工作階段不受限制。"
           }
         }
       }
@@ -36639,301 +36639,301 @@
         }
       }
     },
-    "Fichiers › VPN-over-DNS › ssh › %@": {
+    "Fichiers › SSH-over-DNS › ssh › %@": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الملفات › VPN-over-DNS › ssh › %1$@"
+            "value": "الملفات › SSH-over-DNS › ssh › %1$@"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ফাইলস › VPN-over-DNS › ssh › %1$@"
+            "value": "ফাইলস › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fitxers › VPN-over-DNS › ssh › %1$@"
+            "value": "Fitxers › SSH-over-DNS › ssh › %1$@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soubory › VPN-over-DNS › ssh › %1$@"
+            "value": "Soubory › SSH-over-DNS › ssh › %1$@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filer › VPN-over-DNS › ssh › %1$@"
+            "value": "Filer › SSH-over-DNS › ssh › %1$@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dateien › VPN-over-DNS › ssh › %1$@"
+            "value": "Dateien › SSH-over-DNS › ssh › %1$@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αρχεία › VPN-over-DNS › ssh › %1$@"
+            "value": "Αρχεία › SSH-over-DNS › ssh › %1$@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files › VPN-over-DNS › ssh › %1$@"
+            "value": "Files › SSH-over-DNS › ssh › %1$@"
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files › VPN-over-DNS › ssh › %1$@"
+            "value": "Files › SSH-over-DNS › ssh › %1$@"
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files › VPN-over-DNS › ssh › %1$@"
+            "value": "Files › SSH-over-DNS › ssh › %1$@"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files › VPN-over-DNS › ssh › %1$@"
+            "value": "Files › SSH-over-DNS › ssh › %1$@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archivos › VPN-over-DNS › ssh › %1$@"
+            "value": "Archivos › SSH-over-DNS › ssh › %1$@"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archivos › VPN-over-DNS › ssh › %1$@"
+            "value": "Archivos › SSH-over-DNS › ssh › %1$@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiedostot › VPN-over-DNS › ssh › %1$@"
+            "value": "Tiedostot › SSH-over-DNS › ssh › %1$@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichiers › VPN-over-DNS › ssh › %1$@"
+            "value": "Fichiers › SSH-over-DNS › ssh › %1$@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichiers › VPN-over-DNS › ssh › %1$@"
+            "value": "Fichiers › SSH-over-DNS › ssh › %1$@"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "ફાઇલ્સ › VPN-over-DNS › ssh › %1$@"
+            "value": "ફાઇલ્સ › SSH-over-DNS › ssh › %1$@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "קבצים › VPN-over-DNS › ssh › %1$@"
+            "value": "קבצים › SSH-over-DNS › ssh › %1$@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फ़ाइलें › VPN-over-DNS › ssh › %1$@"
+            "value": "फ़ाइलें › SSH-over-DNS › ssh › %1$@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Datoteke › VPN-over-DNS › ssh › %1$@"
+            "value": "Datoteke › SSH-over-DNS › ssh › %1$@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fájlok › VPN-over-DNS › ssh › %1$@"
+            "value": "Fájlok › SSH-over-DNS › ssh › %1$@"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berkas › VPN-over-DNS › ssh › %1$@"
+            "value": "Berkas › SSH-over-DNS › ssh › %1$@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "File › VPN-over-DNS › ssh › %1$@"
+            "value": "File › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ファイル › VPN-over-DNS › ssh › %1$@"
+            "value": "ファイル › SSH-over-DNS › ssh › %1$@"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಫೈಲ್‌ಗಳು › VPN-over-DNS › ssh › %1$@"
+            "value": "ಫೈಲ್‌ಗಳು › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "파일 › VPN-over-DNS › ssh › %1$@"
+            "value": "파일 › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഫയലുകൾ › VPN-over-DNS › ssh › %1$@"
+            "value": "ഫയലുകൾ › SSH-over-DNS › ssh › %1$@"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "फाइल्स › VPN-over-DNS › ssh › %1$@"
+            "value": "फाइल्स › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fail › VPN-over-DNS › ssh › %1$@"
+            "value": "Fail › SSH-over-DNS › ssh › %1$@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filer › VPN-over-DNS › ssh › %1$@"
+            "value": "Filer › SSH-over-DNS › ssh › %1$@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bestanden › VPN-over-DNS › ssh › %1$@"
+            "value": "Bestanden › SSH-over-DNS › ssh › %1$@"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଫାଇଲ୍ › VPN-over-DNS › ssh › %1$@"
+            "value": "ଫାଇଲ୍ › SSH-over-DNS › ssh › %1$@"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਫ਼ਾਈਲਾਂ › VPN-over-DNS › ssh › %1$@"
+            "value": "ਫ਼ਾਈਲਾਂ › SSH-over-DNS › ssh › %1$@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pliki › VPN-over-DNS › ssh › %1$@"
+            "value": "Pliki › SSH-over-DNS › ssh › %1$@"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arquivos › VPN-over-DNS › ssh › %1$@"
+            "value": "Arquivos › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fișiere › VPN-over-DNS › ssh › %1$@"
+            "value": "Fișiere › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файлы › VPN-over-DNS › ssh › %1$@"
+            "value": "Файлы › SSH-over-DNS › ssh › %1$@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Súbory › VPN-over-DNS › ssh › %1$@"
+            "value": "Súbory › SSH-over-DNS › ssh › %1$@"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Datoteke › VPN-over-DNS › ssh › %1$@"
+            "value": "Datoteke › SSH-over-DNS › ssh › %1$@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filer › VPN-over-DNS › ssh › %1$@"
+            "value": "Filer › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "கோப்புகள் › VPN-over-DNS › ssh › %1$@"
+            "value": "கோப்புகள் › SSH-over-DNS › ssh › %1$@"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఫైల్స్ › VPN-over-DNS › ssh › %1$@"
+            "value": "ఫైల్స్ › SSH-over-DNS › ssh › %1$@"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไฟล์ › VPN-over-DNS › ssh › %1$@"
+            "value": "ไฟล์ › SSH-over-DNS › ssh › %1$@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosyalar › VPN-over-DNS › ssh › %1$@"
+            "value": "Dosyalar › SSH-over-DNS › ssh › %1$@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файли › VPN-over-DNS › ssh › %1$@"
+            "value": "Файли › SSH-over-DNS › ssh › %1$@"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "فائلیں › VPN-over-DNS › ssh › %1$@"
+            "value": "فائلیں › SSH-over-DNS › ssh › %1$@"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tệp › VPN-over-DNS › ssh › %1$@"
+            "value": "Tệp › SSH-over-DNS › ssh › %1$@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "文件 › VPN-over-DNS › ssh › %1$@"
+            "value": "文件 › SSH-over-DNS › ssh › %1$@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "檔案 › VPN-over-DNS › ssh › %1$@"
+            "value": "檔案 › SSH-over-DNS › ssh › %1$@"
           }
         }
       }
@@ -49795,301 +49795,301 @@
         }
       }
     },
-    "Message du serveur VPN-over-DNS": {
+    "Message du serveur SSH-over-DNS": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "رسالة من خادم VPN-over-DNS"
+            "value": "رسالة من خادم SSH-over-DNS"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS সার্ভারের বার্তা"
+            "value": "SSH-over-DNS সার্ভারের বার্তা"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Missatge del servidor VPN-over-DNS"
+            "value": "Missatge del servidor SSH-over-DNS"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zpráva ze serveru VPN-over-DNS"
+            "value": "Zpráva ze serveru SSH-over-DNS"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Besked fra VPN-over-DNS-serveren"
+            "value": "Besked fra SSH-over-DNS-serveren"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nachricht des VPN-over-DNS-Servers"
+            "value": "Nachricht des SSH-over-DNS-Servers"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Μήνυμα του διακομιστή VPN-over-DNS"
+            "value": "Μήνυμα του διακομιστή SSH-over-DNS"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Message from the VPN-over-DNS server"
+            "value": "Message from the SSH-over-DNS server"
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "Message from the VPN-over-DNS server"
+            "value": "Message from the SSH-over-DNS server"
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Message from the VPN-over-DNS server"
+            "value": "Message from the SSH-over-DNS server"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Message from the VPN-over-DNS server"
+            "value": "Message from the SSH-over-DNS server"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mensaje del servidor VPN-over-DNS"
+            "value": "Mensaje del servidor SSH-over-DNS"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mensaje del servidor VPN-over-DNS"
+            "value": "Mensaje del servidor SSH-over-DNS"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-palvelimen viesti"
+            "value": "SSH-over-DNS-palvelimen viesti"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Message du serveur VPN-over-DNS"
+            "value": "Message du serveur SSH-over-DNS"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Message du serveur VPN-over-DNS"
+            "value": "Message du serveur SSH-over-DNS"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS સર્વરનો સંદેશ"
+            "value": "SSH-over-DNS સર્વરનો સંદેશ"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הודעה משרת VPN-over-DNS"
+            "value": "הודעה משרת SSH-over-DNS"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS सर्वर का संदेश"
+            "value": "SSH-over-DNS सर्वर का संदेश"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poruka poslužitelja VPN-over-DNS"
+            "value": "Poruka poslužitelja SSH-over-DNS"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A VPN-over-DNS szerver üzenete"
+            "value": "A SSH-over-DNS szerver üzenete"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesan dari server VPN-over-DNS"
+            "value": "Pesan dari server SSH-over-DNS"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Messaggio del server VPN-over-DNS"
+            "value": "Messaggio del server SSH-over-DNS"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNSサーバからのメッセージ"
+            "value": "SSH-over-DNSサーバからのメッセージ"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ಸರ್ವರ್‌ನ ಸಂದೇಶ"
+            "value": "SSH-over-DNS ಸರ್ವರ್‌ನ ಸಂದೇಶ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS 서버 메시지"
+            "value": "SSH-over-DNS 서버 메시지"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS സെർവറിൽ നിന്നുള്ള സന്ദേശം"
+            "value": "SSH-over-DNS സെർവറിൽ നിന്നുള്ള സന്ദേശം"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS सर्व्हरचा संदेश"
+            "value": "SSH-over-DNS सर्व्हरचा संदेश"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mesej daripada pelayan VPN-over-DNS"
+            "value": "Mesej daripada pelayan SSH-over-DNS"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Melding fra VPN-over-DNS-serveren"
+            "value": "Melding fra SSH-over-DNS-serveren"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bericht van de VPN-over-DNS-server"
+            "value": "Bericht van de SSH-over-DNS-server"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ସର୍ଭରର ବାର୍ତ୍ତା"
+            "value": "SSH-over-DNS ସର୍ଭରର ବାର୍ତ୍ତା"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ਸਰਵਰ ਦਾ ਸੁਨੇਹਾ"
+            "value": "SSH-over-DNS ਸਰਵਰ ਦਾ ਸੁਨੇਹਾ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Komunikat serwera VPN-over-DNS"
+            "value": "Komunikat serwera SSH-over-DNS"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mensagem do servidor VPN-over-DNS"
+            "value": "Mensagem do servidor SSH-over-DNS"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mesaj de la serverul VPN-over-DNS"
+            "value": "Mesaj de la serverul SSH-over-DNS"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сообщение сервера VPN-over-DNS"
+            "value": "Сообщение сервера SSH-over-DNS"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Správa zo servera VPN-over-DNS"
+            "value": "Správa zo servera SSH-over-DNS"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sporočilo strežnika VPN-over-DNS"
+            "value": "Sporočilo strežnika SSH-over-DNS"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meddelande från VPN-over-DNS-servern"
+            "value": "Meddelande från SSH-over-DNS-servern"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS சர்வரின் செய்தி"
+            "value": "SSH-over-DNS சர்வரின் செய்தி"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS సర్వర్ సందేశం"
+            "value": "SSH-over-DNS సర్వర్ సందేశం"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ข้อความจากเซิร์ฟเวอร์ VPN-over-DNS"
+            "value": "ข้อความจากเซิร์ฟเวอร์ SSH-over-DNS"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS sunucusundan ileti"
+            "value": "SSH-over-DNS sunucusundan ileti"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Повідомлення сервера VPN-over-DNS"
+            "value": "Повідомлення сервера SSH-over-DNS"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS سرور کا پیغام"
+            "value": "SSH-over-DNS سرور کا پیغام"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tin nhắn từ máy chủ VPN-over-DNS"
+            "value": "Tin nhắn từ máy chủ SSH-over-DNS"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "来自 VPN-over-DNS 服务器的消息"
+            "value": "来自 SSH-over-DNS 服务器的消息"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "來自 VPN-over-DNS 伺服器的訊息"
+            "value": "來自 SSH-over-DNS 伺服器的訊息"
           }
         }
       }
@@ -57270,301 +57270,301 @@
         }
       }
     },
-    "Ouvrir VPN-over-DNS": {
+    "Ouvrir SSH-over-DNS": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "فتح VPN-over-DNS"
+            "value": "فتح SSH-over-DNS"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS খুলুন"
+            "value": "SSH-over-DNS খুলুন"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obre VPN-over-DNS"
+            "value": "Obre SSH-over-DNS"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otevřít VPN-over-DNS"
+            "value": "Otevřít SSH-over-DNS"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Åbn VPN-over-DNS"
+            "value": "Åbn SSH-over-DNS"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS öffnen"
+            "value": "SSH-over-DNS öffnen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Άνοιγμα του VPN-over-DNS"
+            "value": "Άνοιγμα του SSH-over-DNS"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open VPN-over-DNS"
+            "value": "Open SSH-over-DNS"
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open VPN-over-DNS"
+            "value": "Open SSH-over-DNS"
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open VPN-over-DNS"
+            "value": "Open SSH-over-DNS"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open VPN-over-DNS"
+            "value": "Open SSH-over-DNS"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir VPN-over-DNS"
+            "value": "Abrir SSH-over-DNS"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir VPN-over-DNS"
+            "value": "Abrir SSH-over-DNS"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avaa VPN-over-DNS"
+            "value": "Avaa SSH-over-DNS"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir VPN-over-DNS"
+            "value": "Ouvrir SSH-over-DNS"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir VPN-over-DNS"
+            "value": "Ouvrir SSH-over-DNS"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ખોલો"
+            "value": "SSH-over-DNS ખોલો"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פתיחת VPN-over-DNS"
+            "value": "פתיחת SSH-over-DNS"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS खोलें"
+            "value": "SSH-over-DNS खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otvori VPN-over-DNS"
+            "value": "Otvori SSH-over-DNS"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS megnyitása"
+            "value": "SSH-over-DNS megnyitása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka VPN-over-DNS"
+            "value": "Buka SSH-over-DNS"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri VPN-over-DNS"
+            "value": "Apri SSH-over-DNS"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNSを開く"
+            "value": "SSH-over-DNSを開く"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ತೆರೆಯಿರಿ"
+            "value": "SSH-over-DNS ತೆರೆಯಿರಿ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS 열기"
+            "value": "SSH-over-DNS 열기"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS തുറക്കുക"
+            "value": "SSH-over-DNS തുറക്കുക"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS उघडा"
+            "value": "SSH-over-DNS उघडा"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka VPN-over-DNS"
+            "value": "Buka SSH-over-DNS"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Åpne VPN-over-DNS"
+            "value": "Åpne SSH-over-DNS"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open VPN-over-DNS"
+            "value": "Open SSH-over-DNS"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ଖୋଲନ୍ତୁ"
+            "value": "SSH-over-DNS ଖୋଲନ୍ତୁ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ਖੋਲ੍ਹੋ"
+            "value": "SSH-over-DNS ਖੋਲ੍ਹੋ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz VPN-over-DNS"
+            "value": "Otwórz SSH-over-DNS"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir o VPN-over-DNS"
+            "value": "Abrir o SSH-over-DNS"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deschide VPN-over-DNS"
+            "value": "Deschide SSH-over-DNS"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть VPN-over-DNS"
+            "value": "Открыть SSH-over-DNS"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otvoriť VPN-over-DNS"
+            "value": "Otvoriť SSH-over-DNS"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odpri VPN-over-DNS"
+            "value": "Odpri SSH-over-DNS"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öppna VPN-over-DNS"
+            "value": "Öppna SSH-over-DNS"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ஐத் திற"
+            "value": "SSH-over-DNS ஐத் திற"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNSను తెరువు"
+            "value": "SSH-over-DNSను తెరువు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด VPN-over-DNS"
+            "value": "เปิด SSH-over-DNS"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS’i aç"
+            "value": "SSH-over-DNS’i aç"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відкрити VPN-over-DNS"
+            "value": "Відкрити SSH-over-DNS"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS کھولیں"
+            "value": "SSH-over-DNS کھولیں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mở VPN-over-DNS"
+            "value": "Mở SSH-over-DNS"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 VPN-over-DNS"
+            "value": "打开 SSH-over-DNS"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "開啟 VPN-over-DNS"
+            "value": "開啟 SSH-over-DNS"
           }
         }
       }
@@ -62652,600 +62652,600 @@
         }
       }
     },
-    "Quelques requêtes vers le serveur VPN-over-DNS à travers votre résolveur…": {
+    "Quelques requêtes vers le serveur SSH-over-DNS à travers votre résolveur…": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "بضعة طلبات إلى خادم VPN-over-DNS عبر المحلّل لديك…"
+            "value": "بضعة طلبات إلى خادم SSH-over-DNS عبر المحلّل لديك…"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আপনার রিজলভারের মাধ্যমে VPN-over-DNS সার্ভারে কয়েকটি অনুরোধ…"
+            "value": "আপনার রিজলভারের মাধ্যমে SSH-over-DNS সার্ভারে কয়েকটি অনুরোধ…"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unes quantes sol·licituds al servidor VPN-over-DNS a través del vostre resolutor…"
+            "value": "Unes quantes sol·licituds al servidor SSH-over-DNS a través del vostre resolutor…"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Několik dotazů na server VPN-over-DNS přes váš resolver…"
+            "value": "Několik dotazů na server SSH-over-DNS přes váš resolver…"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nogle forespørgsler til VPN-over-DNS-serveren via din resolver …"
+            "value": "Nogle forespørgsler til SSH-over-DNS-serveren via din resolver …"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einige Anfragen an den VPN-over-DNS-Server über den Resolver …"
+            "value": "Einige Anfragen an den SSH-over-DNS-Server über den Resolver …"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Μερικά αιτήματα προς τον διακομιστή VPN-over-DNS μέσω του επιλυτή σας…"
+            "value": "Μερικά αιτήματα προς τον διακομιστή SSH-over-DNS μέσω του επιλυτή σας…"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A few queries to the VPN-over-DNS server through your resolver…"
+            "value": "A few queries to the SSH-over-DNS server through your resolver…"
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "A few queries to the VPN-over-DNS server through your resolver…"
+            "value": "A few queries to the SSH-over-DNS server through your resolver…"
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "A few queries to the VPN-over-DNS server through your resolver…"
+            "value": "A few queries to the SSH-over-DNS server through your resolver…"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "A few queries to the VPN-over-DNS server through your resolver…"
+            "value": "A few queries to the SSH-over-DNS server through your resolver…"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algunas peticiones al servidor VPN-over-DNS a través de tu resolver…"
+            "value": "Algunas peticiones al servidor SSH-over-DNS a través de tu resolver…"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algunas solicitudes al servidor VPN-over-DNS a través de tu resolver…"
+            "value": "Algunas solicitudes al servidor SSH-over-DNS a través de tu resolver…"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muutama kysely VPN-over-DNS-palvelimelle resolverisi kautta…"
+            "value": "Muutama kysely SSH-over-DNS-palvelimelle resolverisi kautta…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quelques requêtes vers le serveur VPN-over-DNS à travers votre résolveur…"
+            "value": "Quelques requêtes vers le serveur SSH-over-DNS à travers votre résolveur…"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quelques requêtes vers le serveur VPN-over-DNS à travers votre résolveur…"
+            "value": "Quelques requêtes vers le serveur SSH-over-DNS à travers votre résolveur…"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "તમારા રિઝોલ્વર દ્વારા VPN-over-DNS સર્વર પર થોડી વિનંતીઓ…"
+            "value": "તમારા રિઝોલ્વર દ્વારા SSH-over-DNS સર્વર પર થોડી વિનંતીઓ…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "כמה בקשות לשרת VPN-over-DNS דרך הפותר שלכם…"
+            "value": "כמה בקשות לשרת SSH-over-DNS דרך הפותר שלכם…"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके रिज़ॉल्वर के ज़रिए VPN-over-DNS सर्वर को कुछ अनुरोध…"
+            "value": "आपके रिज़ॉल्वर के ज़रिए SSH-over-DNS सर्वर को कुछ अनुरोध…"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nekoliko upita prema poslužitelju VPN-over-DNS preko vašeg resolvera…"
+            "value": "Nekoliko upita prema poslužitelju SSH-over-DNS preko vašeg resolvera…"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Néhány kérés a VPN-over-DNS szerverhez a feloldóján keresztül…"
+            "value": "Néhány kérés a SSH-over-DNS szerverhez a feloldóján keresztül…"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beberapa permintaan ke server VPN-over-DNS melalui resolver Anda…"
+            "value": "Beberapa permintaan ke server SSH-over-DNS melalui resolver Anda…"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alcune richieste al server VPN-over-DNS attraverso il tuo resolver…"
+            "value": "Alcune richieste al server SSH-over-DNS attraverso il tuo resolver…"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "お使いのリゾルバ経由で、VPN-over-DNSサーバにいくつかリクエストを送信しています…"
+            "value": "お使いのリゾルバ経由で、SSH-over-DNSサーバにいくつかリクエストを送信しています…"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ನಿಮ್ಮ ರೆಸಲ್ವರ್ ಮೂಲಕ VPN-over-DNS ಸರ್ವರ್‌ಗೆ ಕೆಲವು ವಿನಂತಿಗಳು…"
+            "value": "ನಿಮ್ಮ ರೆಸಲ್ವರ್ ಮೂಲಕ SSH-over-DNS ಸರ್ವರ್‌ಗೆ ಕೆಲವು ವಿನಂತಿಗಳು…"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "리졸버를 거쳐 VPN-over-DNS 서버에 몇 개의 요청을 보내는 중…"
+            "value": "리졸버를 거쳐 SSH-over-DNS 서버에 몇 개의 요청을 보내는 중…"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "നിങ്ങളുടെ റിസോൾവർ വഴി VPN-over-DNS സെർവറിലേക്ക് കുറച്ച് അഭ്യർത്ഥനകൾ…"
+            "value": "നിങ്ങളുടെ റിസോൾവർ വഴി SSH-over-DNS സെർവറിലേക്ക് കുറച്ച് അഭ്യർത്ഥനകൾ…"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुमच्या रिझॉल्व्हरमार्फत VPN-over-DNS सर्व्हरला काही विनंत्या…"
+            "value": "तुमच्या रिझॉल्व्हरमार्फत SSH-over-DNS सर्व्हरला काही विनंत्या…"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beberapa permintaan ke pelayan VPN-over-DNS melalui penyelesai anda…"
+            "value": "Beberapa permintaan ke pelayan SSH-over-DNS melalui penyelesai anda…"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noen spørringer til VPN-over-DNS-serveren via resolveren din …"
+            "value": "Noen spørringer til SSH-over-DNS-serveren via resolveren din …"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enkele verzoeken naar de VPN-over-DNS-server via uw resolver…"
+            "value": "Enkele verzoeken naar de SSH-over-DNS-server via uw resolver…"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଆପଣଙ୍କ ରିଜଲଭର୍ ଦେଇ VPN-over-DNS ସର୍ଭରକୁ କିଛି ଅନୁରୋଧ…"
+            "value": "ଆପଣଙ୍କ ରିଜଲଭର୍ ଦେଇ SSH-over-DNS ସର୍ଭରକୁ କିଛି ଅନୁରୋଧ…"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਤੁਹਾਡੇ ਰਿਜ਼ੌਲਵਰ ਰਾਹੀਂ VPN-over-DNS ਸਰਵਰ ਨੂੰ ਕੁਝ ਬੇਨਤੀਆਂ…"
+            "value": "ਤੁਹਾਡੇ ਰਿਜ਼ੌਲਵਰ ਰਾਹੀਂ SSH-over-DNS ਸਰਵਰ ਨੂੰ ਕੁਝ ਬੇਨਤੀਆਂ…"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kilka zapytań do serwera VPN-over-DNS przez Twój resolver…"
+            "value": "Kilka zapytań do serwera SSH-over-DNS przez Twój resolver…"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algumas requisições ao servidor VPN-over-DNS através do seu resolvedor…"
+            "value": "Algumas requisições ao servidor SSH-over-DNS através do seu resolvedor…"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Câteva cereri către serverul VPN-over-DNS prin resolverul dumneavoastră…"
+            "value": "Câteva cereri către serverul SSH-over-DNS prin resolverul dumneavoastră…"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Несколько запросов к серверу VPN-over-DNS через ваш резолвер…"
+            "value": "Несколько запросов к серверу SSH-over-DNS через ваш резолвер…"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niekoľko dopytov na server VPN-over-DNS cez váš resolver…"
+            "value": "Niekoľko dopytov na server SSH-over-DNS cez váš resolver…"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nekaj poizvedb do strežnika VPN-over-DNS prek vašega razreševalnika…"
+            "value": "Nekaj poizvedb do strežnika SSH-over-DNS prek vašega razreševalnika…"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Några frågor till VPN-over-DNS-servern via din resolver …"
+            "value": "Några frågor till SSH-over-DNS-servern via din resolver …"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "உங்கள் ரிசால்வர் வழியாக VPN-over-DNS சர்வருக்குச் சில கோரிக்கைகள்…"
+            "value": "உங்கள் ரிசால்வர் வழியாக SSH-over-DNS சர்வருக்குச் சில கோரிக்கைகள்…"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ రిజాల్వర్ ద్వారా VPN-over-DNS సర్వర్‌కు కొన్ని అభ్యర్థనలు…"
+            "value": "మీ రిజాల్వర్ ద్వారా SSH-over-DNS సర్వర్‌కు కొన్ని అభ్యర్థనలు…"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ส่งคำขอไม่กี่ครั้งไปยังเซิร์ฟเวอร์ VPN-over-DNS ผ่านรีโซลเวอร์ของคุณ…"
+            "value": "ส่งคำขอไม่กี่ครั้งไปยังเซิร์ฟเวอร์ SSH-over-DNS ผ่านรีโซลเวอร์ของคุณ…"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çözümleyiciniz üzerinden VPN-over-DNS sunucusuna birkaç istek…"
+            "value": "Çözümleyiciniz üzerinden SSH-over-DNS sunucusuna birkaç istek…"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кілька запитів до сервера VPN-over-DNS через ваш резолвер…"
+            "value": "Кілька запитів до сервера SSH-over-DNS через ваш резолвер…"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آپ کے ریزالور کے ذریعے VPN-over-DNS سرور کو چند درخواستیں…"
+            "value": "آپ کے ریزالور کے ذریعے SSH-over-DNS سرور کو چند درخواستیں…"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gửi vài yêu cầu tới máy chủ VPN-over-DNS qua trình phân giải của bạn…"
+            "value": "Gửi vài yêu cầu tới máy chủ SSH-over-DNS qua trình phân giải của bạn…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在通过您的解析器向 VPN-over-DNS 服务器发送几个请求…"
+            "value": "正在通过您的解析器向 SSH-over-DNS 服务器发送几个请求…"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在透過您的解析器向 VPN-over-DNS 伺服器傳送幾個要求…"
+            "value": "正在透過您的解析器向 SSH-over-DNS 伺服器傳送幾個要求…"
           }
         }
       }
     },
-    "Quitter VPN-over-DNS": {
+    "Quitter SSH-over-DNS": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إنهاء VPN-over-DNS"
+            "value": "إنهاء SSH-over-DNS"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS বন্ধ করুন"
+            "value": "SSH-over-DNS বন্ধ করুন"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Surt de VPN-over-DNS"
+            "value": "Surt de SSH-over-DNS"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ukončit VPN-over-DNS"
+            "value": "Ukončit SSH-over-DNS"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afslut VPN-over-DNS"
+            "value": "Afslut SSH-over-DNS"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS beenden"
+            "value": "SSH-over-DNS beenden"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Έξοδος από το VPN-over-DNS"
+            "value": "Έξοδος από το SSH-over-DNS"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit VPN-over-DNS"
+            "value": "Quit SSH-over-DNS"
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit VPN-over-DNS"
+            "value": "Quit SSH-over-DNS"
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit VPN-over-DNS"
+            "value": "Quit SSH-over-DNS"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit VPN-over-DNS"
+            "value": "Quit SSH-over-DNS"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salir de VPN-over-DNS"
+            "value": "Salir de SSH-over-DNS"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salir de VPN-over-DNS"
+            "value": "Salir de SSH-over-DNS"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lopeta VPN-over-DNS"
+            "value": "Lopeta SSH-over-DNS"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quitter VPN-over-DNS"
+            "value": "Quitter SSH-over-DNS"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quitter VPN-over-DNS"
+            "value": "Quitter SSH-over-DNS"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS બંધ કરો"
+            "value": "SSH-over-DNS બંધ કરો"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יציאה מ-VPN-over-DNS"
+            "value": "יציאה מ-SSH-over-DNS"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS बंद करें"
+            "value": "SSH-over-DNS बंद करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatvori VPN-over-DNS"
+            "value": "Zatvori SSH-over-DNS"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS bezárása"
+            "value": "SSH-over-DNS bezárása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keluar dari VPN-over-DNS"
+            "value": "Keluar dari SSH-over-DNS"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esci da VPN-over-DNS"
+            "value": "Esci da SSH-over-DNS"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNSを終了"
+            "value": "SSH-over-DNSを終了"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ನಿಂದ ನಿರ್ಗಮಿಸಿ"
+            "value": "SSH-over-DNS ನಿಂದ ನಿರ್ಗಮಿಸಿ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS 종료"
+            "value": "SSH-over-DNS 종료"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS-ൽ നിന്ന് പുറത്തുകടക്കുക"
+            "value": "SSH-over-DNS-ൽ നിന്ന് പുറത്തുകടക്കുക"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS मधून बाहेर पडा"
+            "value": "SSH-over-DNS मधून बाहेर पडा"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keluar VPN-over-DNS"
+            "value": "Keluar SSH-over-DNS"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avslutt VPN-over-DNS"
+            "value": "Avslutt SSH-over-DNS"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop VPN-over-DNS"
+            "value": "Stop SSH-over-DNS"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ରୁ ବାହାରନ୍ତୁ"
+            "value": "SSH-over-DNS ରୁ ବାହାରନ୍ତୁ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS ਬੰਦ ਕਰੋ"
+            "value": "SSH-over-DNS ਬੰਦ ਕਰੋ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zakończ VPN-over-DNS"
+            "value": "Zakończ SSH-over-DNS"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sair do VPN-over-DNS"
+            "value": "Sair do SSH-over-DNS"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ieși din VPN-over-DNS"
+            "value": "Ieși din SSH-over-DNS"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выйти из VPN-over-DNS"
+            "value": "Выйти из SSH-over-DNS"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ukončiť VPN-over-DNS"
+            "value": "Ukončiť SSH-over-DNS"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Končaj VPN-over-DNS"
+            "value": "Končaj SSH-over-DNS"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avsluta VPN-over-DNS"
+            "value": "Avsluta SSH-over-DNS"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS இலிருந்து வெளியேறு"
+            "value": "SSH-over-DNS இலிருந்து வெளியேறு"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS నుండి నిష్క్రమించు"
+            "value": "SSH-over-DNS నుండి నిష్క్రమించు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ออกจาก VPN-over-DNS"
+            "value": "ออกจาก SSH-over-DNS"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS’ten çık"
+            "value": "SSH-over-DNS’ten çık"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вийти з VPN-over-DNS"
+            "value": "Вийти з SSH-over-DNS"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN-over-DNS بند کریں"
+            "value": "SSH-over-DNS بند کریں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thoát VPN-over-DNS"
+            "value": "Thoát SSH-over-DNS"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "退出 VPN-over-DNS"
+            "value": "退出 SSH-over-DNS"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "結束 VPN-over-DNS"
+            "value": "結束 SSH-over-DNS"
           }
         }
       }
@@ -76705,301 +76705,301 @@
         }
       }
     },
-    "Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS pour des sessions sans limite.": {
+    "Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte SSH-over-DNS pour des sessions sans limite.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "انتهت الجلسة المجهولة: بلغت المدة القصوى. أدخل رمزك في الإعدادات › حساب VPN-over-DNS للحصول على جلسات بلا حد."
+            "value": "انتهت الجلسة المجهولة: بلغت المدة القصوى. أدخل رمزك في الإعدادات › حساب SSH-over-DNS للحصول على جلسات بلا حد."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "বেনামি সেশন শেষ: সর্বোচ্চ সময় পূর্ণ হয়েছে। সীমাহীন সেশনের জন্য সেটিংস › VPN-over-DNS অ্যাকাউন্টে আপনার টোকেন দিন।"
+            "value": "বেনামি সেশন শেষ: সর্বোচ্চ সময় পূর্ণ হয়েছে। সীমাহীন সেশনের জন্য সেটিংস › SSH-over-DNS অ্যাকাউন্টে আপনার টোকেন দিন।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sessió anònima acabada: s’ha assolit la durada màxima. Introduïu el vostre token a Ajustos › Compte VPN-over-DNS per tenir sessions sense límit."
+            "value": "Sessió anònima acabada: s’ha assolit la durada màxima. Introduïu el vostre token a Ajustos › Compte SSH-over-DNS per tenir sessions sense límit."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonymní relace skončila: dosažena maximální doba. Zadejte svůj token v Nastavení › Účet VPN-over-DNS pro relace bez omezení."
+            "value": "Anonymní relace skončila: dosažena maximální doba. Zadejte svůj token v Nastavení › Účet SSH-over-DNS pro relace bez omezení."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonym session afsluttet: maksimal varighed nået. Angiv dit token under Indstillinger › VPN-over-DNS-konto for sessioner uden begrænsning."
+            "value": "Anonym session afsluttet: maksimal varighed nået. Angiv dit token under Indstillinger › SSH-over-DNS-konto for sessioner uden begrænsning."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonyme Sitzung beendet: Höchstdauer erreicht. Tragen Sie Ihr Token unter Einstellungen › VPN-over-DNS-Konto ein, um Sitzungen ohne Begrenzung zu erhalten."
+            "value": "Anonyme Sitzung beendet: Höchstdauer erreicht. Tragen Sie Ihr Token unter Einstellungen › SSH-over-DNS-Konto ein, um Sitzungen ohne Begrenzung zu erhalten."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Η ανώνυμη συνεδρία τερματίστηκε: συμπληρώθηκε η μέγιστη διάρκεια. Εισαγάγετε το διακριτικό σας στις Ρυθμίσεις › Λογαριασμός VPN-over-DNS για συνεδρίες χωρίς όριο."
+            "value": "Η ανώνυμη συνεδρία τερματίστηκε: συμπληρώθηκε η μέγιστη διάρκεια. Εισαγάγετε το διακριτικό σας στις Ρυθμίσεις › Λογαριασμός SSH-over-DNS για συνεδρίες χωρίς όριο."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonymous session ended: maximum duration reached. Enter your token in Settings › VPN-over-DNS account for sessions with no limit."
+            "value": "Anonymous session ended: maximum duration reached. Enter your token in Settings › SSH-over-DNS account for sessions with no limit."
           }
         },
         "en-AU": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonymous session ended: maximum duration reached. Enter your token in Settings › VPN-over-DNS account for sessions with no limit."
+            "value": "Anonymous session ended: maximum duration reached. Enter your token in Settings › SSH-over-DNS account for sessions with no limit."
           }
         },
         "en-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonymous session ended: maximum duration reached. Enter your token in Settings › VPN-over-DNS account for sessions with no limit."
+            "value": "Anonymous session ended: maximum duration reached. Enter your token in Settings › SSH-over-DNS account for sessions with no limit."
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonymous session ended: maximum duration reached. Enter your token in Settings › VPN-over-DNS account for sessions with no limit."
+            "value": "Anonymous session ended: maximum duration reached. Enter your token in Settings › SSH-over-DNS account for sessions with no limit."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesión anónima terminada: duración máxima alcanzada. Introduce tu token en Ajustes › Cuenta VPN-over-DNS para sesiones sin límite."
+            "value": "Sesión anónima terminada: duración máxima alcanzada. Introduce tu token en Ajustes › Cuenta SSH-over-DNS para sesiones sin límite."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesión anónima terminada: duración máxima alcanzada. Ingresa tu token en Ajustes › Cuenta VPN-over-DNS para sesiones sin límite."
+            "value": "Sesión anónima terminada: duración máxima alcanzada. Ingresa tu token en Ajustes › Cuenta SSH-over-DNS para sesiones sin límite."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonyymi istunto päättyi: enimmäiskesto saavutettu. Anna tunnuksesi kohdassa Asetukset › VPN-over-DNS-tili rajoittamattomia istuntoja varten."
+            "value": "Anonyymi istunto päättyi: enimmäiskesto saavutettu. Anna tunnuksesi kohdassa Asetukset › SSH-over-DNS-tili rajoittamattomia istuntoja varten."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS pour des sessions sans limite."
+            "value": "Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte SSH-over-DNS pour des sessions sans limite."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte VPN-over-DNS pour des sessions sans limite."
+            "value": "Session anonyme terminée : durée maximale atteinte. Renseignez votre jeton dans Réglages › Compte SSH-over-DNS pour des sessions sans limite."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "અનામી સેશન પૂરું: મહત્તમ સમય પહોંચાયો. અમર્યાદિત સેશન માટે સેટિંગ્સ › VPN-over-DNS ખાતામાં તમારો ટોકન દાખલ કરો."
+            "value": "અનામી સેશન પૂરું: મહત્તમ સમય પહોંચાયો. અમર્યાદિત સેશન માટે સેટિંગ્સ › SSH-over-DNS ખાતામાં તમારો ટોકન દાખલ કરો."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ההפעלה האנונימית הסתיימה: הגעה למשך המרבי. הזינו את האסימון שלכם בהגדרות › חשבון VPN-over-DNS להפעלות ללא הגבלה."
+            "value": "ההפעלה האנונימית הסתיימה: הגעה למשך המרבי. הזינו את האסימון שלכם בהגדרות › חשבון SSH-over-DNS להפעלות ללא הגבלה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अनाम सेशन समाप्त: अधिकतम अवधि पूरी हुई। असीमित सेशन के लिए सेटिंग › VPN-over-DNS खाता में अपना टोकन डालें।"
+            "value": "अनाम सेशन समाप्त: अधिकतम अवधि पूरी हुई। असीमित सेशन के लिए सेटिंग › SSH-over-DNS खाता में अपना टोकन डालें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonimna sesija završena: dosegnuto je najdulje trajanje. Unesite svoj token u Postavke › VPN-over-DNS račun za sesije bez ograničenja."
+            "value": "Anonimna sesija završena: dosegnuto je najdulje trajanje. Unesite svoj token u Postavke › SSH-over-DNS račun za sesije bez ograničenja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A névtelen munkamenet véget ért: elérte a maximális időtartamot. Adja meg a tokenjét a Beállítások › VPN-over-DNS-fiók részben a korlátlan munkamenetekhez."
+            "value": "A névtelen munkamenet véget ért: elérte a maximális időtartamot. Adja meg a tokenjét a Beállítások › SSH-over-DNS-fiók részben a korlátlan munkamenetekhez."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesi anonim berakhir: durasi maksimum tercapai. Isi token Anda di Pengaturan › Akun VPN-over-DNS untuk sesi tanpa batas."
+            "value": "Sesi anonim berakhir: durasi maksimum tercapai. Isi token Anda di Pengaturan › Akun SSH-over-DNS untuk sesi tanpa batas."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sessione anonima terminata: durata massima raggiunta. Inserisci il tuo token in Impostazioni › Account VPN-over-DNS per sessioni senza limite."
+            "value": "Sessione anonima terminata: durata massima raggiunta. Inserisci il tuo token in Impostazioni › Account SSH-over-DNS per sessioni senza limite."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "匿名セッションが終了しました：最大時間に達しました。制限のないセッションには、設定 › VPN-over-DNSアカウントでトークンを入力してください。"
+            "value": "匿名セッションが終了しました：最大時間に達しました。制限のないセッションには、設定 › SSH-over-DNSアカウントでトークンを入力してください。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಅನಾಮಧೇಯ ಸೆಷನ್ ಮುಗಿದಿದೆ: ಗರಿಷ್ಠ ಅವಧಿ ತಲುಪಲಾಗಿದೆ. ಮಿತಿಯಿಲ್ಲದ ಸೆಷನ್‌ಗಳಿಗಾಗಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು › VPN-over-DNS ಖಾತೆ ಯಲ್ಲಿ ನಿಮ್ಮ ಟೋಕನ್ ನಮೂದಿಸಿ."
+            "value": "ಅನಾಮಧೇಯ ಸೆಷನ್ ಮುಗಿದಿದೆ: ಗರಿಷ್ಠ ಅವಧಿ ತಲುಪಲಾಗಿದೆ. ಮಿತಿಯಿಲ್ಲದ ಸೆಷನ್‌ಗಳಿಗಾಗಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು › SSH-over-DNS ಖಾತೆ ಯಲ್ಲಿ ನಿಮ್ಮ ಟೋಕನ್ ನಮೂದಿಸಿ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "익명 세션 종료: 최대 시간에 도달했습니다. 제한 없는 세션을 사용하려면 설정 › VPN-over-DNS 계정에 토큰을 입력하세요."
+            "value": "익명 세션 종료: 최대 시간에 도달했습니다. 제한 없는 세션을 사용하려면 설정 › SSH-over-DNS 계정에 토큰을 입력하세요."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "അജ്ഞാത സെഷൻ അവസാനിച്ചു: പരമാവധി ദൈർഘ്യം എത്തി. പരിധിയില്ലാത്ത സെഷനുകൾക്കായി ക്രമീകരണങ്ങൾ › VPN-over-DNS അക്കൗണ്ട് എന്നതിൽ നിങ്ങളുടെ ടോക്കൺ നൽകുക."
+            "value": "അജ്ഞാത സെഷൻ അവസാനിച്ചു: പരമാവധി ദൈർഘ്യം എത്തി. പരിധിയില്ലാത്ത സെഷനുകൾക്കായി ക്രമീകരണങ്ങൾ › SSH-over-DNS അക്കൗണ്ട് എന്നതിൽ നിങ്ങളുടെ ടോക്കൺ നൽകുക."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "अनामिक सत्र संपले: कमाल कालावधी गाठला. मर्यादेशिवाय सत्रांसाठी सेटिंग्ज › VPN-over-DNS खाते मध्ये तुमचे टोकन टाका."
+            "value": "अनामिक सत्र संपले: कमाल कालावधी गाठला. मर्यादेशिवाय सत्रांसाठी सेटिंग्ज › SSH-over-DNS खाते मध्ये तुमचे टोकन टाका."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesi tanpa nama tamat: tempoh maksimum dicapai. Masukkan token anda dalam Tetapan › Akaun VPN-over-DNS untuk sesi tanpa had."
+            "value": "Sesi tanpa nama tamat: tempoh maksimum dicapai. Masukkan token anda dalam Tetapan › Akaun SSH-over-DNS untuk sesi tanpa had."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonym økt avsluttet: maksimal varighet nådd. Angi tokenet ditt i Innstillinger › VPN-over-DNS-konto for økter uten begrensning."
+            "value": "Anonym økt avsluttet: maksimal varighet nådd. Angi tokenet ditt i Innstillinger › SSH-over-DNS-konto for økter uten begrensning."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonieme sessie beëindigd: maximale duur bereikt. Vul uw token in bij Instellingen › VPN-over-DNS-account voor sessies zonder limiet."
+            "value": "Anonieme sessie beëindigd: maximale duur bereikt. Vul uw token in bij Instellingen › SSH-over-DNS-account voor sessies zonder limiet."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଅଜ୍ଞାତ ସେସନ୍ ସମାପ୍ତ: ସର୍ବାଧିକ ଅବଧି ପହଞ୍ଚିଲା। ସୀମାହୀନ ସେସନ୍ ପାଇଁ ସେଟିଂସ୍ › VPN-over-DNS ଆକାଉଣ୍ଟରେ ଆପଣଙ୍କ ଟୋକେନ୍ ଦିଅନ୍ତୁ।"
+            "value": "ଅଜ୍ଞାତ ସେସନ୍ ସମାପ୍ତ: ସର୍ବାଧିକ ଅବଧି ପହଞ୍ଚିଲା। ସୀମାହୀନ ସେସନ୍ ପାଇଁ ସେଟିଂସ୍ › SSH-over-DNS ଆକାଉଣ୍ଟରେ ଆପଣଙ୍କ ଟୋକେନ୍ ଦିଅନ୍ତୁ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਗੁਮਨਾਮ ਸੈਸ਼ਨ ਖ਼ਤਮ: ਵੱਧ ਤੋਂ ਵੱਧ ਮਿਆਦ ਪੂਰੀ ਹੋਈ। ਬੇਅੰਤ ਸੈਸ਼ਨਾਂ ਲਈ ਸੈਟਿੰਗਾਂ › VPN-over-DNS ਖਾਤਾ ਵਿੱਚ ਆਪਣਾ ਟੋਕਨ ਭਰੋ।"
+            "value": "ਗੁਮਨਾਮ ਸੈਸ਼ਨ ਖ਼ਤਮ: ਵੱਧ ਤੋਂ ਵੱਧ ਮਿਆਦ ਪੂਰੀ ਹੋਈ। ਬੇਅੰਤ ਸੈਸ਼ਨਾਂ ਲਈ ਸੈਟਿੰਗਾਂ › SSH-over-DNS ਖਾਤਾ ਵਿੱਚ ਆਪਣਾ ਟੋਕਨ ਭਰੋ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesja anonimowa zakończona: osiągnięto maksymalny czas. Wpisz swój token w Ustawienia › Konto VPN-over-DNS, aby mieć sesje bez limitu."
+            "value": "Sesja anonimowa zakończona: osiągnięto maksymalny czas. Wpisz swój token w Ustawienia › Konto SSH-over-DNS, aby mieć sesje bez limitu."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sessão anônima encerrada: duração máxima atingida. Informe seu token em Ajustes › Conta VPN-over-DNS para sessões sem limite."
+            "value": "Sessão anônima encerrada: duração máxima atingida. Informe seu token em Ajustes › Conta SSH-over-DNS para sessões sem limite."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesiune anonimă încheiată: durata maximă a fost atinsă. Introduceți tokenul în Setări › Cont VPN-over-DNS pentru sesiuni fără limită."
+            "value": "Sesiune anonimă încheiată: durata maximă a fost atinsă. Introduceți tokenul în Setări › Cont SSH-over-DNS pentru sesiuni fără limită."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Анонимная сессия завершена: достигнута максимальная длительность. Укажите свой токен в разделе Настройки › Учётная запись VPN-over-DNS, чтобы сессии были без ограничений."
+            "value": "Анонимная сессия завершена: достигнута максимальная длительность. Укажите свой токен в разделе Настройки › Учётная запись SSH-over-DNS, чтобы сессии были без ограничений."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonymná relácia skončila: dosiahnutá maximálna doba. Zadajte svoj token v Nastavenia › Účet VPN-over-DNS pre relácie bez obmedzenia."
+            "value": "Anonymná relácia skončila: dosiahnutá maximálna doba. Zadajte svoj token v Nastavenia › Účet SSH-over-DNS pre relácie bez obmedzenia."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonimna seja končana: dosežen je najdaljši čas. Vnesite svoj žeton v Nastavitve › Račun VPN-over-DNS za seje brez omejitve."
+            "value": "Anonimna seja končana: dosežen je najdaljši čas. Vnesite svoj žeton v Nastavitve › Račun SSH-over-DNS za seje brez omejitve."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonym session avslutad: maximal längd nådd. Ange din token under Inställningar › VPN-over-DNS-konto för sessioner utan begränsning."
+            "value": "Anonym session avslutad: maximal längd nådd. Ange din token under Inställningar › SSH-over-DNS-konto för sessioner utan begränsning."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "அநாமதேய அமர்வு முடிந்தது: அதிகபட்ச கால அளவு எட்டப்பட்டது. வரம்பற்ற அமர்வுகளுக்கு அமைப்புகள் › VPN-over-DNS கணக்கு இல் உங்கள் டோக்கனை உள்ளிடவும்."
+            "value": "அநாமதேய அமர்வு முடிந்தது: அதிகபட்ச கால அளவு எட்டப்பட்டது. வரம்பற்ற அமர்வுகளுக்கு அமைப்புகள் › SSH-over-DNS கணக்கு இல் உங்கள் டோக்கனை உள்ளிடவும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "అజ్ఞాత సెషన్ ముగిసింది: గరిష్ఠ వ్యవధి చేరుకుంది. పరిమితి లేని సెషన్‌ల కోసం సెట్టింగ్‌లు › VPN-over-DNS ఖాతాలో మీ టోకెన్‌ను నమోదు చేయండి."
+            "value": "అజ్ఞాత సెషన్ ముగిసింది: గరిష్ఠ వ్యవధి చేరుకుంది. పరిమితి లేని సెషన్‌ల కోసం సెట్టింగ్‌లు › SSH-over-DNS ఖాతాలో మీ టోకెన్‌ను నమోదు చేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เซสชันไม่ระบุตัวตนสิ้นสุดแล้ว: ถึงระยะเวลาสูงสุด ใส่โทเคนของคุณใน การตั้งค่า › บัญชี VPN-over-DNS เพื่อใช้เซสชันแบบไม่จำกัด"
+            "value": "เซสชันไม่ระบุตัวตนสิ้นสุดแล้ว: ถึงระยะเวลาสูงสุด ใส่โทเคนของคุณใน การตั้งค่า › บัญชี SSH-over-DNS เพื่อใช้เซสชันแบบไม่จำกัด"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anonim oturum sona erdi: azami süreye ulaşıldı. Sınırsız oturumlar için belirtecinizi Ayarlar › VPN-over-DNS hesabı bölümüne girin."
+            "value": "Anonim oturum sona erdi: azami süreye ulaşıldı. Sınırsız oturumlar için belirtecinizi Ayarlar › SSH-over-DNS hesabı bölümüne girin."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Анонімну сесію завершено: досягнуто максимальної тривалості. Вкажіть свій токен у розділі Налаштування › Обліковий запис VPN-over-DNS, щоб сесії були без обмежень."
+            "value": "Анонімну сесію завершено: досягнуто максимальної тривалості. Вкажіть свій токен у розділі Налаштування › Обліковий запис SSH-over-DNS, щоб сесії були без обмежень."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "گمنام سیشن ختم: زیادہ سے زیادہ مدت پوری ہو گئی۔ بغیر حد کے سیشن کے لیے ترتیبات › VPN-over-DNS اکاؤنٹ میں اپنا ٹوکن درج کریں۔"
+            "value": "گمنام سیشن ختم: زیادہ سے زیادہ مدت پوری ہو گئی۔ بغیر حد کے سیشن کے لیے ترتیبات › SSH-over-DNS اکاؤنٹ میں اپنا ٹوکن درج کریں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phiên ẩn danh đã kết thúc: đạt thời lượng tối đa. Hãy nhập mã thông báo của bạn trong Cài đặt › Tài khoản VPN-over-DNS để dùng phiên không giới hạn."
+            "value": "Phiên ẩn danh đã kết thúc: đạt thời lượng tối đa. Hãy nhập mã thông báo của bạn trong Cài đặt › Tài khoản SSH-over-DNS để dùng phiên không giới hạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "匿名会话已结束：已达到最长时间。请在“设置 › VPN-over-DNS 账户”中填入令牌，以获得不受限制的会话。"
+            "value": "匿名会话已结束：已达到最长时间。请在“设置 › SSH-over-DNS 账户”中填入令牌，以获得不受限制的会话。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "匿名工作階段已結束：已達到最長時間。請在「設定 › VPN-over-DNS 帳號」中填入權杖，以取得不受限制的工作階段。"
+            "value": "匿名工作階段已結束：已達到最長時間。請在「設定 › SSH-over-DNS 帳號」中填入權杖，以取得不受限制的工作階段。"
           }
         }
       }

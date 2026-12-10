@@ -123,3 +123,8 @@ def key_of(e):
     return ''.join(out)
 
 
+
+
+def swift_brand(s):
+    """The iOS/macOS SwiftUI app is named SSH-over-DNS (App Store guideline 5.4: no \"VPN\"); the Flutter app keeps VPN-over-DNS."""
+    return s.replace('VPN-over-DNS', 'SSH-over-DNS')

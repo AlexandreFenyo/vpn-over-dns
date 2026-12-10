@@ -6,7 +6,7 @@ st,l=call("GET",f"/v1/appInfos/{INFO}/appInfoLocalizations")
 for x in l["data"]:
     if x["attributes"]["locale"]=="fr-FR":
         st,js=call("PATCH",f"/v1/appInfoLocalizations/{x['id']}",{"data":{"type":"appInfoLocalizations","id":x["id"],"attributes":{
-            "name":"VPN-over-DNS","subtitle":T["fr"]["subtitle"],"privacyPolicyUrl":"https://www.vpnoverdns.com/privacy.html"}}})
+            "name":"SSH-over-DNS","subtitle":T["fr"]["subtitle"],"privacyPolicyUrl":"https://www.vpnoverdns.com/privacy.html"}}})
         print("info fr", st, "" if st<300 else js)
 st,ar=call("GET",f"/v1/appInfos/{INFO}/ageRatingDeclaration")
 rid=ar["data"]["id"]

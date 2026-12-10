@@ -220,7 +220,7 @@ final class SshTerminal: Identifiable {
             // the local connection drops before the core reports why the session failed: wait for its event
             if !app.tokenRefused { try? await Task.sleep(for: .milliseconds(500)) }
             if app.tokenRefused {
-                say(L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte VPN-over-DNS, ou passez en mode anonyme."), error: true)
+                say(L("Ce jeton n’est plus valable : il a été supprimé, ou votre compte a été supprimé. Créez un nouveau jeton sur le portail, puis enregistrez-le dans Réglages › Compte SSH-over-DNS, ou passez en mode anonyme."), error: true)
                 set(.failed, L("Jeton refusé"))
                 cleanup()
                 return
@@ -259,7 +259,7 @@ final class SshTerminal: Identifiable {
             }
             say(L("Session terminée."))
             if app.anonymousReached(connectedAt) {
-                say(L("\(app.anonymousLimitText). Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte VPN-over-DNS et décochez « Mode anonyme »."), warn: true)
+                say(L("\(app.anonymousLimitText). Pour des connexions sans limite, renseignez votre jeton dans Réglages › Compte SSH-over-DNS et décochez « Mode anonyme »."), warn: true)
             }
             set(.closed)
             cleanup()

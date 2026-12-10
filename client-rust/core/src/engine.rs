@@ -322,7 +322,7 @@ async fn probe(link: &mut Link, cfg: &Config, events: &Events) -> Result<(Encodi
         .filter(|c| c.ok == Some(true))
         .max_by_key(|c| (capacity(c.enc, pollq, c.size as usize), std::cmp::Reverse(c.enc as u8)))
         .map(|c| (c.enc, c.size))
-        .ok_or_else(|| "no answer from the VPN-over-DNS server through the DNS resolver".to_string())
+        .ok_or_else(|| "no answer from the server through the DNS resolver".to_string())
 }
 
 struct Session {

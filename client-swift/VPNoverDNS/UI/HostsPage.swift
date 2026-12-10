@@ -452,7 +452,7 @@ struct HostForm: View {
                     .buttonStyle(OutlineButtonStyle(small: true))
             }
             Button("Générer une nouvelle clé") {
-                let stored = h.keyPath.trimmed.isEmpty ? "~/.ssh/id_ed25519_vpnoverdns" : h.keyPath.trimmed
+                let stored = h.keyPath.trimmed.isEmpty ? "~/.ssh/id_ed25519_sshoverdns" : h.keyPath.trimmed
                 let (usable, msg) = AppState.generateKey(stored, secret)
                 app.showToast(msg)
                 if usable {

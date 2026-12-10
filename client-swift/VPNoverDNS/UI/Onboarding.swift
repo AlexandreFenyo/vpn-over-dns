@@ -17,7 +17,7 @@ struct Onboarding: View {
                     Image(systemName: "gauge.with.dots.needle.67percent").font(.system(size: 34)).foregroundStyle(C.accent)
                         .symbolEffect(.bounce, value: testing)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Bienvenue dans VPN-over-DNS").font(.system(size: 24, weight: .bold))
+                        Text("Bienvenue dans SSH-over-DNS").font(.system(size: 24, weight: .bold))
                         Text("Vos connexions TCP passent par le DNS, là où le reste est bloqué.").font(.system(size: 14)).foregroundStyle(C.muted)
                     }
                 }
@@ -108,7 +108,7 @@ struct Onboarding: View {
                 } else {
                     ProgressView(value: 1).tint(ok ? C.green : C.red)
                 }
-                Text(testing ? "Quelques requêtes vers le serveur VPN-over-DNS à travers votre résolveur…"
+                Text(testing ? "Quelques requêtes vers le serveur SSH-over-DNS à travers votre résolveur…"
                      : ok ? "Le serveur répond à travers votre résolveur."
                      : "Votre résolveur ne relaie pas les requêtes du tunnel : choisissez-en un autre dans les réglages.")
                     .font(.system(size: 12)).foregroundStyle(C.muted)

@@ -20,7 +20,7 @@ xcodebuild -project VPNoverDNS.xcodeproj -scheme VPNoverDNS -configuration Relea
   -destination "id=$UDID" -derivedDataPath build-device \
   -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
   -skipPackagePluginValidation -skipMacroValidation build 2>&1 | grep -E ' error: |^error: |BUILD (SUCCEEDED|FAILED)' | cut -c1-400 || true
-APP=build-device/Build/Products/Release-iphoneos/VPN-over-DNS.app
+APP=build-device/Build/Products/Release-iphoneos/SSH-over-DNS.app
 [ -d "$APP" ] || { echo "build failed (see xcodebuild output)"; exit 1; }
 xcrun devicectl device install app --device "$UDID" "$APP"
 xcrun devicectl device process launch --device "$UDID" net.fenyo.apple.vpnoverdns || \

@@ -9,11 +9,11 @@ import re
 from common import LANGS, M, HERE, load_translations, parse_plural
 
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'client-swift', 'VPNoverDNS'))
-from common import SPEC, TOK, key_args, render, key_of  # noqa: E402
+from common import SPEC, TOK, key_args, render, key_of, swift_brand  # noqa: E402
 
 
 def unit(v):
-    return {'stringUnit': {'state': 'translated', 'value': v}}
+    return {'stringUnit': {'state': 'translated', 'value': swift_brand(v)}}
 
 
 def loc_entry(e, text):
@@ -30,7 +30,7 @@ def build(sel):
     for e in M:
         if not sel(e):
             continue
-        key = key_of(e)
+        key = swift_brand(key_of(e))
         locs = {'fr': loc_entry(e, e['fr'])}
         for lang in LANGS:
             locs[lang] = loc_entry(e, TR[lang][e['id']])

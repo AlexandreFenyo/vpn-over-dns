@@ -23,7 +23,7 @@ ok("loc fr", call("POST","/v1/appStoreVersionLocalizations",{"data":{"type":"app
    "relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":IOSV}}}}}))
 PRIV="https://www.vpnoverdns.com/privacy.html"
 ok("info en", call("PATCH",f"/v1/appInfoLocalizations/{INFOEN}",{"data":{"type":"appInfoLocalizations","id":INFOEN,"attributes":{"subtitle":T["en"]["subtitle"],"privacyPolicyUrl":PRIV}}}))
-ok("info fr", call("POST","/v1/appInfoLocalizations",{"data":{"type":"appInfoLocalizations","attributes":{"locale":"fr-FR","name":"VPN-over-DNS","subtitle":T["fr"]["subtitle"],"privacyPolicyUrl":PRIV},
+ok("info fr", call("POST","/v1/appInfoLocalizations",{"data":{"type":"appInfoLocalizations","attributes":{"locale":"fr-FR","name":"SSH-over-DNS","subtitle":T["fr"]["subtitle"],"privacyPolicyUrl":PRIV},
    "relationships":{"appInfo":{"data":{"type":"appInfos","id":INFO}}}}}))
 ok("categories", call("PATCH",f"/v1/appInfos/{INFO}",{"data":{"type":"appInfos","id":INFO,"relationships":{
    "primaryCategory":{"data":{"type":"appCategories","id":"UTILITIES"}},"secondaryCategory":{"data":{"type":"appCategories","id":"DEVELOPER_TOOLS"}}}}}))

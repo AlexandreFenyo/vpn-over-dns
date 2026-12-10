@@ -104,7 +104,7 @@ struct HostDef: Codable, Identifiable, Equatable {
     var startupCommand = ""
     /// Persistent session on the server: "off", "auto", "tmux", "screen" or "zellij".
     var persist = "off"
-    var sessionName = "vpnoverdns"
+    var sessionName = "sshoverdns"
     var keepAlive = 30
     var theme = "night"
     var fontSize: Double = 13
@@ -388,7 +388,7 @@ enum Paths {
     /// A path as shown to the user.
     static func shown(_ path: String) -> String {
         #if os(iOS)
-        if path.hasPrefix("~/.ssh/") { return L("Fichiers › VPN-over-DNS › ssh › \(String(path.dropFirst(7)))") }
+        if path.hasPrefix("~/.ssh/") { return L("Fichiers › SSH-over-DNS › ssh › \(String(path.dropFirst(7)))") }
         #endif
         return path
     }
