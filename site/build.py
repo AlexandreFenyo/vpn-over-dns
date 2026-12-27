@@ -23,8 +23,8 @@ PAGES = [
      "VPN-over-DNS desktop application and command line client for Windows: SSH terminals and TCP tunnels over DNS."),
     ("mac", "macOS", "VPN-over-DNS for macOS",
      "VPN-over-DNS for macOS: native SwiftUI application, desktop application and command line client."),
-    ("ios", "iPhone &amp; iPad", "VPN-over-DNS for iPhone and iPad",
-     "VPN-over-DNS native application for iPhone and iPad: SSH terminals and tunnels over DNS."),
+    ("ios", "iPhone &amp; iPad", "SSH-over-DNS for iPhone and iPad",
+     "SSH-over-DNS, the free application of VPN-over-DNS for iPhone and iPad, on the App Store: SSH terminals and tunnels over DNS."),
     ("perl", "Unix/Linux", "VPN-over-DNS for Unix and Linux",
      "VPN-over-DNS command line clients for Unix and Linux: Perl client with core modules only, bootstrappable through the DNS."),
     ("doc", "Manual", "VPN-over-DNS user's manual",
@@ -88,6 +88,9 @@ BOTTOM = """</div>
 <div id="bodyBottom">
 <div class="news">
 <h2>Latest News</h2>
+<h3>On 27th December 2026</h3>
+<p><b>SSH-over-DNS is on the App Store</b>
+The application for iPhone and iPad is available, free: <a href="https://apps.apple.com/app/ssh-over-dns/id6842443793">SSH-over-DNS on the App Store</a>. See <a href="/ios.html">iPhone &amp; iPad</a>.</p>
 <h3>On 2nd December 2026</h3>
 <p><b>Version 3.1: native apps for iPhone, iPad and Mac</b>
 A new native application (SwiftUI) joins the desktop application, and the direct SSH mode skips the DNS when the network is routed.

@@ -376,3 +376,8 @@ html.acct-pending #account { visibility: hidden; }   /* until account.js knows w
   #account a { padding: 2px 8px; border-color: #7d9e3e; color: #344A04; background: rgba(255,255,255,.35); }
   #nav.open ~ #account, #header:has(#nav.open) #account { display: none; }
 }
+
+/* screenshots of the iPhone and iPad application */
+.panel .shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 14px 0; }
+.panel .shots img { width: auto; height: 380px; border-radius: 14px; }
+.panel .shots img.wide { width: 100%; max-width: 640px; height: auto; }
