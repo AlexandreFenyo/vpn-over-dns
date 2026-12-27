@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Tambah hos dengan +.",
 "openPortal": "Log masuk atau cipta akaun",
 "tokenRefusedTitle": "Token ditolak",
-"tokenRefused": "Token ini tidak sah lagi: ia telah dipadam, atau akaun anda telah dipadam. Cipta token baharu di portal dan simpan dalam Tetapan › Akaun VPN-over-DNS, atau tukar ke mod tanpa nama."
+"tokenRefused": "Token ini tidak sah lagi: ia telah dipadam, atau akaun anda telah dipadam. Cipta token baharu di portal dan simpan dalam Tetapan › Akaun VPN-over-DNS, atau tukar ke mod tanpa nama.",
+"resolverSilent": "{name} tidak menjawab. Pilih penyelesai DNS lain: sambungan akan dimulakan semula dengan segera.",
+  "keysSearched": "App mencari kunci SSH bernama id_ed25519, id_ecdsa atau id_rsa dalam {dir}.",
+  "keyReplaceText": "{path} sudah wujud. Menggantikannya akan memadamkan kunci lama secara kekal: kemudian tambahkan kunci awam baharu pada pelayan anda."
 }

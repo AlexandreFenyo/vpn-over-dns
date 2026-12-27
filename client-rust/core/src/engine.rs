@@ -218,7 +218,7 @@ impl Link {
 
     /// One query, `tries` attempts: returns (rcode, body).
     async fn exchange(&mut self, name: &str, enc: Encoding, tries: u32, timeout: Duration) -> Option<(u8, Vec<u8>)> {
-        for _ in 0..tries {
+        for attempt in 0..tries {
             let id: u16 = rand::random();
             self.send(id, name, enc.qtype()).await;
             let deadline = Instant::now() + timeout;
@@ -233,6 +233,10 @@ impl Link {
                             if a.id == id {
                                 if let Some(p) = payload(enc, &a.records) {
                                     return Some(p);
+                                }
+                                // the resolver answered an error (SERVFAIL...): often short-lived, ask again a little later
+                                if attempt + 1 < tries {
+                                    tokio::time::sleep(Duration::from_millis(300 << attempt)).await;
                                 }
                                 break;
                             }
@@ -260,6 +264,8 @@ async fn probe(link: &mut Link, cfg: &Config, events: &Events) -> Result<(Encodi
         size: u16,
         qlen: usize,
         ok: Option<bool>,
+        /// The resolver answered without the server's data in this round (error or empty answer): not final.
+        refused: bool,
     }
     let sizes: Vec<u16> = match cfg.size {
         Some(s) => vec![s],
@@ -268,15 +274,30 @@ async fn probe(link: &mut Link, cfg: &Config, events: &Events) -> Result<(Encodi
     let mut cands: Vec<Cand> = sizes
         .iter()
         .flat_map(|&size| {
-            Encoding::ALL.into_iter().filter(|e| cfg.encoding.map_or(true, |c| c == *e)).map(move |enc| Cand { enc, size, qlen: 0, ok: None })
+            Encoding::ALL.into_iter().filter(|e| cfg.encoding.map_or(true, |c| c == *e)).map(move |enc| Cand { enc, size, qlen: 0, ok: None, refused: false })
         })
         .collect();
     let mut pending: HashMap<u16, usize> = HashMap::new();
-    for _ in 0..2 {
+    let mut resolver_error: Option<u8> = None;
+    for round in 0..4u32 {
+        if round > 0 {
+            if cands.iter().any(|c| c.ok == Some(true)) {
+                // something works: one more chance for the lost queries only
+                if round > 1 || !cands.iter().any(|c| c.ok.is_none() && !c.refused) {
+                    break;
+                }
+            } else if cands.iter().any(|c| c.refused) {
+                // only errors from the resolver, possibly within milliseconds: they are often short-lived
+                tokio::time::sleep(Duration::from_millis(400 << round)).await;
+            } else if round > 1 {
+                break; // nothing answers
+            }
+        }
         for (i, c) in cands.iter_mut().enumerate() {
             if c.ok.is_some() {
                 continue;
             }
+            c.refused = false;
             let mut data = vec![c.enc as u8];
             data.extend_from_slice(&c.size.to_be_bytes());
             let qid = link.next_qid();
@@ -287,7 +308,7 @@ async fn probe(link: &mut Link, cfg: &Config, events: &Events) -> Result<(Encodi
             link.send(id, &name, c.enc.qtype()).await;
         }
         let deadline = Instant::now() + Duration::from_millis(2500);
-        while cands.iter().any(|c| c.ok.is_none()) {
+        while cands.iter().any(|c| c.ok.is_none() && !c.refused) {
             let left = deadline.saturating_duration_since(Instant::now());
             if left.is_zero() {
                 break;
@@ -304,7 +325,16 @@ async fn probe(link: &mut Link, cfg: &Config, events: &Events) -> Result<(Encodi
             let Some(i) = pending.remove(&a.id) else { continue };
             let c = &mut cands[i];
             let mut ok = false;
-            if let Some((RC_OK, body)) = payload(c.enc, &a.records) {
+            let answer = payload(c.enc, &a.records);
+            if answer.is_none() && a.records.is_empty() {
+                log(events, cfg, LogLevel::Debug, format!("probe {} {}: the resolver answered {}", c.enc.name(), c.size, dns_error_name(a.rcode)));
+                resolver_error = Some(a.rcode);
+                if c.ok.is_none() {
+                    c.refused = true;
+                }
+                continue;
+            }
+            if let Some((RC_OK, body)) = answer {
                 if body.len() >= 2 {
                     let count = u16::from_be_bytes([body[0], body[1]]) as usize;
                     let pattern = &body[2..];
@@ -322,7 +352,10 @@ async fn probe(link: &mut Link, cfg: &Config, events: &Events) -> Result<(Encodi
         .filter(|c| c.ok == Some(true))
         .max_by_key(|c| (capacity(c.enc, pollq, c.size as usize), std::cmp::Reverse(c.enc as u8)))
         .map(|c| (c.enc, c.size))
-        .ok_or_else(|| "no answer from the server through the DNS resolver".to_string())
+        .ok_or_else(|| match resolver_error {
+            Some(rc) => format!("the DNS resolver answers {} instead of the server's data: try again or choose another resolver", dns_error_name(rc)),
+            None => "no answer from the server through the DNS resolver".to_string(),
+        })
 }
 
 struct Session {
@@ -430,8 +463,11 @@ pub async fn rtt_check(config: &Config, count: u32) -> io::Result<RttResult> {
         if let Ok(Ok(n)) = tokio::time::timeout(Duration::from_millis(50), link.sock.recv(&mut link.buf)).await {
             if n >= 2 {
                 if let Some(t) = pending.remove(&u16::from_be_bytes([link.buf[0], link.buf[1]])) {
-                    total += t.elapsed();
-                    ok += 1;
+                    // only the server's data counts: a resolver that refuses at once (REFUSED, SERVFAIL) is not a fast one
+                    if dns_parse(&link.buf[..n]).is_some_and(|a| payload(enc, &a.records).is_some()) {
+                        total += t.elapsed();
+                        ok += 1;
+                    }
                 }
             }
         }

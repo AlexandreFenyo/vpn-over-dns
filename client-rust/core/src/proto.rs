@@ -220,6 +220,8 @@ fn skip_name(buf: &[u8], mut off: usize) -> Option<usize> {
 
 pub struct DnsAnswer<'a> {
     pub id: u16,
+    /// DNS response code given by the resolver (0: NOERROR).
+    pub rcode: u8,
     pub records: Vec<(u16, &'a [u8])>,
 }
 
@@ -248,7 +250,20 @@ pub fn dns_parse(buf: &[u8]) -> Option<DnsAnswer<'_>> {
         records.push((rtype, &buf[off..off + rdlen]));
         off += rdlen;
     }
-    Some(DnsAnswer { id, records })
+    Some(DnsAnswer { id, rcode: buf[3] & 15, records })
+}
+
+/// What a resolver answered instead of the tunnel's data.
+pub fn dns_error_name(rcode: u8) -> String {
+    match rcode {
+        0 => "an empty answer".into(),
+        1 => "FORMERR".into(),
+        2 => "SERVFAIL".into(),
+        3 => "NXDOMAIN".into(),
+        4 => "NOTIMP".into(),
+        5 => "REFUSED".into(),
+        c => format!("DNS error {c}"),
+    }
 }
 
 /// Rebuilds the response string `[len 2][rcode 1][body]` from the answer records; returns (rcode, body).

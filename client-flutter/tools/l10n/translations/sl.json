@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Dodajte gostitelja s +.",
 "openPortal": "Prijava ali ustvarjanje računa",
 "tokenRefusedTitle": "Žeton zavrnjen",
-"tokenRefused": "Ta žeton ni več veljaven: izbrisan je bil ali pa je bil izbrisan vaš račun. Na portalu ustvarite nov žeton in ga shranite v Nastavitve › Račun VPN-over-DNS ali preklopite v anonimni način."
+"tokenRefused": "Ta žeton ni več veljaven: izbrisan je bil ali pa je bil izbrisan vaš račun. Na portalu ustvarite nov žeton in ga shranite v Nastavitve › Račun VPN-over-DNS ali preklopite v anonimni način.",
+"resolverSilent": "{name} se ne odziva. Izberite drug razreševalnik DNS: povezava se bo takoj znova vzpostavila.",
+  "keysSearched": "Aplikacija išče ključ SSH z imenom id_ed25519, id_ecdsa ali id_rsa v {dir}.",
+  "keyReplaceText": "{path} že obstaja. Z zamenjavo se stari ključ trajno izbriše: nato dodajte novi javni ključ v svoje strežnike."
 }

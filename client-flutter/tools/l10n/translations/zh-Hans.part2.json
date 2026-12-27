@@ -245,5 +245,8 @@
 "emptyHostsPlus": "点按 + 添加主机。",
 "openPortal": "登录或创建账户",
 "tokenRefusedTitle": "令牌被拒绝",
-"tokenRefused": "此令牌已失效：它已被删除，或您的账户已被删除。请在门户网站上创建新令牌并保存到“设置 › VPN-over-DNS 账户”，或切换到匿名模式。"
+"tokenRefused": "此令牌已失效：它已被删除，或您的账户已被删除。请在门户网站上创建新令牌并保存到“设置 › VPN-over-DNS 账户”，或切换到匿名模式。",
+"resolverSilent": "{name} 没有响应。请选择其他 DNS 解析器，连接将立即重新开始。",
+  "keysSearched": "App 会在 {dir} 中查找名为 id_ed25519、id_ecdsa 或 id_rsa 的 SSH 密钥。",
+  "keyReplaceText": "{path} 已存在。替换会永久删除旧密钥：之后请将新的公钥添加到您的服务器。"
 }

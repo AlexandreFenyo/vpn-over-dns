@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Adicione um host com +.",
 "openPortal": "Entrar ou criar uma conta",
 "tokenRefusedTitle": "Token recusado",
-"tokenRefused": "Este token não é mais válido: ele foi excluído, ou sua conta foi excluída. Crie um novo token no portal e salve-o em Ajustes › Conta VPN-over-DNS, ou passe para o modo anônimo."
+"tokenRefused": "Este token não é mais válido: ele foi excluído, ou sua conta foi excluída. Crie um novo token no portal e salve-o em Ajustes › Conta VPN-over-DNS, ou passe para o modo anônimo.",
+"resolverSilent": "{name} não responde. Escolha outro resolvedor DNS: a conexão será reiniciada imediatamente.",
+  "keysSearched": "O app procura uma chave SSH chamada id_ed25519, id_ecdsa ou id_rsa em {dir}.",
+  "keyReplaceText": "{path} já existe. Ao substituí-la, a chave antiga é apagada definitivamente: depois, adicione a nova chave pública aos seus servidores."
 }

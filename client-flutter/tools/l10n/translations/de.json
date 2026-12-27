@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Fügen Sie mit + einen Host hinzu.",
 "openPortal": "Anmelden oder Konto erstellen",
 "tokenRefusedTitle": "Token abgelehnt",
-"tokenRefused": "Dieses Token ist nicht mehr gültig: Es wurde gelöscht, oder Ihr Konto wurde gelöscht. Erstellen Sie im Portal ein neues Token und speichern Sie es unter Einstellungen › VPN-over-DNS-Konto, oder wechseln Sie in den anonymen Modus."
+"tokenRefused": "Dieses Token ist nicht mehr gültig: Es wurde gelöscht, oder Ihr Konto wurde gelöscht. Erstellen Sie im Portal ein neues Token und speichern Sie es unter Einstellungen › VPN-over-DNS-Konto, oder wechseln Sie in den anonymen Modus.",
+"resolverSilent": "{name} antwortet nicht. Einen anderen DNS-Resolver wählen: Die Verbindung wird sofort neu gestartet.",
+  "keysSearched": "Die App sucht einen SSH-Schlüssel namens id_ed25519, id_ecdsa oder id_rsa in {dir}.",
+  "keyReplaceText": "{path} ist bereits vorhanden. Beim Ersetzen wird der alte Schlüssel endgültig gelöscht: Danach den neuen öffentlichen Schlüssel auf den Servern hinzufügen."
 }

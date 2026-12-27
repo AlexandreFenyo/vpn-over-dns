@@ -231,9 +231,9 @@ struct TerminalPage: View {
         let hosts = app.store.hosts
         if hosts.count == 1, let h = hosts.first {
             Button { app.openTerminal(h) } label: { box }
-                .buttonStyle(.plain)
+                .buttonStyle(AsIsButtonStyle())
                 .disabled(!h.missing.isEmpty)
-                .opacity(h.missing.isEmpty ? 1 : 0.4)
+                .opacity(h.missing.isEmpty ? 1 : C.disabledOpacity)
                 .help(h.missing.isEmpty ? "Nouveau terminal vers \(h.title)" : "À remplir dans Hôtes SSH : \(h.missing.joined(separator: ", "))")
         } else {
             Menu {

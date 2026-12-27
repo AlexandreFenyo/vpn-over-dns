@@ -269,7 +269,7 @@ E('inheritText', 'Authentification par défaut, réglée dans Réglages : {value
 E('defaultAuthKey', 'clé {path}', {'path': 's'}, sw=True, note='lowercase; {path} is a file path')
 E('defaultAuthStdDir', 'clés standard de {dir} (id_ed25519, id_ecdsa, id_rsa)', {'dir': 's'}, note='lowercase')
 E('defaultAuthStd', 'clés standard (id_ed25519, id_ecdsa, id_rsa)', sw=True, flutter=False, note='lowercase')
-E('triesKeys', 'Essaie {path}, id_ecdsa puis id_rsa.', {'path': 's'}, sw=True, note='{path} is a file path')
+E('triesKeys', 'Essaie {path}, id_ecdsa puis id_rsa.', {'path': 's'}, note='{path} is a file path')
 E('fingerprintLabel', 'Empreinte du serveur :', sw=True, note='host key fingerprint')
 E('fingerprintNone', 'enregistrée à la première connexion', sw=True)
 E('fingerprintSeen', '· vue le {date}', {'date': 's'}, sw=True, note='{date} is a dd/mm/yyyy date')
@@ -548,3 +548,8 @@ E('iosFilesPath', 'Fichiers › VPN-over-DNS › ssh › {name}', {'name': 's'},
 E('localNetworkUsage', 'Les connexions SSH directes et les tunnels peuvent viser des machines du réseau local.', sw=True, flutter=False,
   note='iOS permission prompt text (NSLocalNetworkUsageDescription); goes to InfoPlist.strings')
 E('emptyHostsPlus', 'Ajoutez un hôte avec +.', sw=True, flutter=False, note='hint of the empty hosts list on iPhone: + is the add button')
+E('resolverSilent', '{name} ne répond pas. Choisissez un autre résolveur DNS : la connexion sera relancée aussitôt.', {'name': 's'}, sw=True, flutter=False,
+  note='popup when no DNS answer comes after 5 seconds; name: e.g. Quad9 (9.9.9.9)')
+E('keysSearched', 'L’app cherche une clé SSH nommée id_ed25519, id_ecdsa ou id_rsa dans {dir}.', {'dir': 's'}, sw=True, flutter=False, note='{dir}: folder of the SSH keys')
+E('keyReplaceText', '{path} existe déjà. La remplacer supprime définitivement l’ancienne clé : ajoutez ensuite la nouvelle clé publique sur vos serveurs.', {'path': 's'}, sw=True, flutter=False,
+  note='confirmation before replacing an SSH key file')

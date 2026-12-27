@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Tilføj en vært med +.",
 "openPortal": "Log ind eller opret en konto",
 "tokenRefusedTitle": "Token afvist",
-"tokenRefused": "Dette token er ikke længere gyldigt: det er slettet, eller din konto er slettet. Opret et nyt token på portalen, og gem det under Indstillinger › VPN-over-DNS-konto, eller skift til anonym tilstand."
+"tokenRefused": "Dette token er ikke længere gyldigt: det er slettet, eller din konto er slettet. Opret et nyt token på portalen, og gem det under Indstillinger › VPN-over-DNS-konto, eller skift til anonym tilstand.",
+"resolverSilent": "{name} svarer ikke. Vælg en anden DNS-resolver: Forbindelsen startes igen med det samme.",
+  "keysSearched": "Appen søger efter en SSH-nøgle med navnet id_ed25519, id_ecdsa eller id_rsa i {dir}.",
+  "keyReplaceText": "{path} findes allerede. Hvis den erstattes, slettes den gamle nøgle permanent: Tilføj derefter den nye offentlige nøgle på dine servere."
 }

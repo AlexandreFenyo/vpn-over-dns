@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Tambahkan host dengan +.",
 "openPortal": "Masuk atau buat akun",
 "tokenRefusedTitle": "Token ditolak",
-"tokenRefused": "Token ini sudah tidak berlaku: token telah dihapus, atau akun Anda telah dihapus. Buat token baru di portal dan simpan di Pengaturan › Akun VPN-over-DNS, atau beralih ke mode anonim."
+"tokenRefused": "Token ini sudah tidak berlaku: token telah dihapus, atau akun Anda telah dihapus. Buat token baru di portal dan simpan di Pengaturan › Akun VPN-over-DNS, atau beralih ke mode anonim.",
+"resolverSilent": "{name} tidak merespons. Pilih resolver DNS lain: koneksi akan segera dimulai ulang.",
+  "keysSearched": "App mencari kunci SSH bernama id_ed25519, id_ecdsa, atau id_rsa di {dir}.",
+  "keyReplaceText": "{path} sudah ada. Menggantinya akan menghapus kunci lama secara permanen: setelah itu, tambahkan kunci publik baru ke server Anda."
 }

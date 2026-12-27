@@ -393,6 +393,15 @@ enum Paths {
         return path
     }
 
+    /// The SSH keys folder as shown to the user.
+    static var sshDirShown: String {
+        #if os(iOS)
+        shown("~/.ssh/").trimmingCharacters(in: CharacterSet(charactersIn: " ›"))
+        #else
+        "~/.ssh"
+        #endif
+    }
+
     /// Where the saved screens of persistent sessions go.
     static func screens(_ store: Store) -> URL {
         let u = store.dir.appendingPathComponent("screens", isDirectory: true)

@@ -132,6 +132,12 @@ final class AppState {
     var tokenRefused = false
     /// Wording of the core (HELLO refused) and of the server (BYE after a revocation).
     static func isTokenRefusal(_ reason: String) -> Bool { reason.contains("token revoked") || reason.contains("token unknown") }
+    /// The popup that offers another resolver: nothing answers through the current one.
+    var resolverOffer = false
+    /// "Rester" pressed: not offered again by automatic retries, until a session opens, Connecter is pressed or the resolver changes.
+    private var resolverOfferMuted = false
+    private var attempt = 0
+    static let resolverOfferSeconds = 5.0
     private var reopenAfterClose = false
     private var streamsBeforeClose = 0
     private var waitingForwards: [String: CheckedContinuation<Int, Error>] = [:]
@@ -239,6 +245,7 @@ final class AppState {
         if let resolver { settings.resolver = resolver }
         if let encoding { settings.encoding = encoding }
         applySettings()
+        if changed { resolverOfferMuted = false }
         if changed && session != .idle {
             log(L("Résolveur ou encodage changé : la session est rouverte avec le nouveau réglage"))
             reopenAfterClose = true
@@ -256,11 +263,31 @@ final class AppState {
 
     func connectNow() {
         disconnectedByUser = false
+        resolverOfferMuted = false
         VpnOverDNS.connect()
+    }
+
+    /// Offers to change the resolver, unless a session is open, the user gave up or said no.
+    private func offerResolver() {
+        guard session != .open, !resolverOfferMuted, !disconnectedByUser, !settings.direct, settings.onboarded else { return }
+        resolverOffer = true
+    }
+
+    /// Answer of the popup: a resolver ("" is the system one; the connection starts again at once), or nil to keep the current one.
+    func answerResolverOffer(_ resolver: String?) {
+        resolverOffer = false
+        guard let resolver else {
+            resolverOfferMuted = true
+            return
+        }
+        let wasIdle = session == .idle
+        setTransport(resolver: resolver) // a session being opened is closed and reopened with it
+        if wasIdle { connectNow() }
     }
 
     func disconnect() {
         disconnectedByUser = true
+        resolverOffer = false
         for t in terminals { t.cancelRetry() }
         disconnect_core()
     }
@@ -498,10 +525,20 @@ final class AppState {
             log(L("Sondage : \(String(describing: enc)) \(String(describing: size)) retenu"))
         case .sessionConnecting:
             withAnimation(.smooth) { session = .connecting }
+            attempt += 1
+            let this = attempt
+            DispatchQueue.main.asyncAfter(deadline: .now() + Self.resolverOfferSeconds) { [weak self] in
+                MainActor.assumeIsolated {
+                    guard let self, self.attempt == this, self.session == .connecting else { return }
+                    self.offerResolver()
+                }
+            }
             resolverInUse = settings.resolver.isEmpty ? (systemResolver() ?? L("système")) : settings.resolver
             log(L("Ouverture de la session DNS (résolveur \(resolverInUse))…"))
         case let .sessionOpened(sid, anonymous, lifetime, ports):
             withAnimation(.smooth) { session = .open }
+            resolverOffer = false
+            resolverOfferMuted = false
             disconnectedByUser = false
             tokenRefused = false
             sessionId = sid
@@ -533,6 +570,10 @@ final class AppState {
                        L("Durée maximale de la session anonyme atteinte. Avec votre jeton (Réglages › Compte SSH-over-DNS), les sessions n’ont pas de limite."))
             } else if !byUser {
                 notify("session", error ? L("Connexion DNS impossible") : L("Session DNS fermée"), reason)
+                // also on the screen: otherwise the button just goes back to Connecter without any explanation
+                if error && (reason.contains("no answer") || reason.contains("DNS resolver")) {
+                    offerResolver()
+                } else if error { showToast("\(L("Connexion DNS impossible")) (\(resolverInUse)) : \(reason)") }
                 if settings.autoReconnect && streamsBeforeClose > 0 && !reason.contains("quota") && !reason.contains("expired") {
                     log(L("Reconnexion automatique…"))
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in MainActor.assumeIsolated { self?.connectNow() } }
@@ -670,15 +711,24 @@ final class AppState {
         return nil
     }
 
-    /// A new ed25519 key at `stored` (a config path, ~/... allowed) with `passphrase`; an existing file is never
-    /// overwritten. Returns whether a key was made, and the message to show.
-    static func generateKey(_ stored: String, _ passphrase: String) -> (Bool, String) {
+    /// A new ed25519 key at `stored` (a config path, ~/... allowed) with `passphrase`; an existing file is only
+    /// overwritten with `replace` (asked to the user first). Returns whether a key was made, and the message to show.
+    static func generateKey(_ stored: String, _ passphrase: String, replace: Bool = false) -> (Bool, String) {
         let path = Paths.expand(stored)
-        if FileManager.default.fileExists(atPath: path) { return (true, L("\(Paths.shown(stored)) existe déjà : gardée (pas écrasée)")) }
+        if !replace && FileManager.default.fileExists(atPath: path) { return (true, L("\(Paths.shown(stored)) existe déjà : gardée (pas écrasée)")) }
         do {
             let k = try generateEd25519(passphrase: passphrase, comment: "sshoverdns-app")
             try FileManager.default.createDirectory(atPath: (path as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
-            FileManager.default.createFile(atPath: path, contents: Data(k.privateKey.utf8), attributes: [.posixPermissions: 0o600])
+            // written aside, then moved over the old key: a failure keeps the old one
+            let tmp = path + ".new"
+            try? FileManager.default.removeItem(atPath: tmp)
+            guard FileManager.default.createFile(atPath: tmp, contents: Data(k.privateKey.utf8), attributes: [.posixPermissions: 0o600]) else {
+                throw CocoaError(.fileWriteUnknown)
+            }
+            guard rename(tmp, path) == 0 else {
+                try? FileManager.default.removeItem(atPath: tmp)
+                throw CocoaError(.fileWriteUnknown)
+            }
             try (k.publicKey + "\n").write(toFile: path + ".pub", atomically: true, encoding: .utf8)
             return (true, L("Clé créée : \(Paths.shown(stored))"))
         } catch {

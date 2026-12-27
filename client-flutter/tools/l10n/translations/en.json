@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Add a host with +.",
 "openPortal": "Sign in or create an account",
 "tokenRefusedTitle": "Token refused",
-"tokenRefused": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode."
+"tokenRefused": "This token is no longer valid: it was deleted, or your account was deleted. Create a new token on the portal and save it in Settings › VPN-over-DNS account, or switch to anonymous mode.",
+"resolverSilent": "{name} is not answering. Choose another DNS resolver: the connection will start again at once.",
+  "keysSearched": "The app looks for an SSH key named id_ed25519, id_ecdsa or id_rsa in {dir}.",
+  "keyReplaceText": "{path} already exists. Replacing it permanently deletes the old key: then add the new public key to your servers."
 }

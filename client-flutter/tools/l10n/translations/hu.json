@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Adjon hozzá gazdagépet a + gombbal.",
 "openPortal": "Bejelentkezés vagy fiók létrehozása",
 "tokenRefusedTitle": "Token elutasítva",
-"tokenRefused": "Ez a token már nem érvényes: törölték, vagy törölték a fiókját. Hozzon létre új tokent a portálon, és mentse el itt: Beállítások › VPN-over-DNS-fiók, vagy váltson névtelen módra."
+"tokenRefused": "Ez a token már nem érvényes: törölték, vagy törölték a fiókját. Hozzon létre új tokent a portálon, és mentse el itt: Beállítások › VPN-over-DNS-fiók, vagy váltson névtelen módra.",
+"resolverSilent": "{name} nem válaszol. Válasszon másik DNS-feloldót: a kapcsolat azonnal újraindul.",
+  "keysSearched": "Az app id_ed25519, id_ecdsa vagy id_rsa nevű SSH-kulcsot keres itt: {dir}.",
+  "keyReplaceText": "{path} már létezik. A csere véglegesen törli a régi kulcsot: ezután adja hozzá az új nyilvános kulcsot a szervereihez."
 }

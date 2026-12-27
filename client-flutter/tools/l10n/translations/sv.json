@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Lägg till en värd med +.",
 "openPortal": "Logga in eller skapa ett konto",
 "tokenRefusedTitle": "Token nekad",
-"tokenRefused": "Den här token är inte längre giltig: den har tagits bort, eller så har ditt konto tagits bort. Skapa en ny token på portalen och spara den under Inställningar › VPN-over-DNS-konto, eller byt till anonymt läge."
+"tokenRefused": "Den här token är inte längre giltig: den har tagits bort, eller så har ditt konto tagits bort. Skapa en ny token på portalen och spara den under Inställningar › VPN-over-DNS-konto, eller byt till anonymt läge.",
+"resolverSilent": "{name} svarar inte. Välj en annan DNS-resolver: anslutningen startas om direkt.",
+  "keysSearched": "Appen letar efter en SSH-nyckel med namnet id_ed25519, id_ecdsa eller id_rsa i {dir}.",
+  "keyReplaceText": "{path} finns redan. Om den ersätts raderas den gamla nyckeln permanent: lägg sedan till den nya offentliga nyckeln på dina servrar."
 }

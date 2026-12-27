@@ -403,5 +403,8 @@
 "emptyHostsPlus": "+ ile bir sunucu ekleyin.",
 "openPortal": "Giriş yap veya hesap oluştur",
 "tokenRefusedTitle": "Belirteç reddedildi",
-"tokenRefused": "Bu belirteç artık geçerli değil: silinmiş veya hesabınız silinmiş. Portalda yeni bir belirteç oluşturup Ayarlar › VPN-over-DNS hesabı bölümüne kaydedin ya da anonim moda geçin."
+"tokenRefused": "Bu belirteç artık geçerli değil: silinmiş veya hesabınız silinmiş. Portalda yeni bir belirteç oluşturup Ayarlar › VPN-over-DNS hesabı bölümüne kaydedin ya da anonim moda geçin.",
+"resolverSilent": "{name} yanıt vermiyor. Başka bir DNS çözümleyici seçin: bağlantı hemen yeniden başlatılır.",
+  "keysSearched": "Uygulama, {dir} konumunda id_ed25519, id_ecdsa veya id_rsa adlı bir SSH anahtarı arar.",
+  "keyReplaceText": "{path} zaten var. Değiştirirseniz eski anahtar kalıcı olarak silinir: ardından yeni açık anahtarı sunucularınıza ekleyin."
 }

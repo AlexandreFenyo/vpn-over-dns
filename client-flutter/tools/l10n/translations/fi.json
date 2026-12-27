@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Lisää isäntä +-painikkeella.",
 "openPortal": "Kirjaudu sisään tai luo tili",
 "tokenRefusedTitle": "Tunnus hylätty",
-"tokenRefused": "Tämä tunnus ei ole enää voimassa: se on poistettu, tai tilisi on poistettu. Luo portaalissa uusi tunnus ja tallenna se kohtaan Asetukset › VPN-over-DNS-tili, tai siirry anonyymiin tilaan."
+"tokenRefused": "Tämä tunnus ei ole enää voimassa: se on poistettu, tai tilisi on poistettu. Luo portaalissa uusi tunnus ja tallenna se kohtaan Asetukset › VPN-over-DNS-tili, tai siirry anonyymiin tilaan.",
+"resolverSilent": "{name} ei vastaa. Valitse toinen DNS-selvitin: yhteys käynnistetään heti uudelleen.",
+  "keysSearched": "Appi etsii SSH-avainta nimeltä id_ed25519, id_ecdsa tai id_rsa sijainnista {dir}.",
+  "keyReplaceText": "{path} on jo olemassa. Korvaaminen poistaa vanhan avaimen pysyvästi: lisää sitten uusi julkinen avain palvelimillesi."
 }

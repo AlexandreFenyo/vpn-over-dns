@@ -320,13 +320,14 @@ pub fn system_resolver() -> Option<String> {
     vpnoverdns_core::system_resolver().ok().map(|a| a.to_string())
 }
 
-/// Round-trip time through a resolver (`None`: the system one), with `count` probe queries (no session).
-#[uniffi::export]
-pub async fn measure_resolver(resolver: Option<String>, count: u32) -> RttReport {
+/// Round-trip time through a resolver (`None`: the system one), with `count` probe queries (no session);
+/// an answer that takes more than `timeout_ms` is counted as lost.
+#[uniffi::export(default(timeout_ms = 2000))]
+pub async fn measure_resolver(resolver: Option<String>, count: u32, timeout_ms: u32) -> RttReport {
     let label = resolver.clone().unwrap_or_else(|| system_resolver().unwrap_or_else(|| "system".into()));
     let mut cfg = Config::default();
     cfg.parallel = 8;
-    cfg.max_timeout = Duration::from_secs(2);
+    cfg.max_timeout = Duration::from_millis(timeout_ms as u64);
     if let Some(r) = resolver.as_deref() {
         match r.parse::<IpAddr>() {
             Ok(ip) => cfg.resolver = Some(ip),

@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Voeg een host toe met +.",
 "openPortal": "Inloggen of een account aanmaken",
 "tokenRefusedTitle": "Token geweigerd",
-"tokenRefused": "Dit token is niet meer geldig: het is verwijderd, of je account is verwijderd. Maak een nieuw token aan op het portaal en sla het op in Instellingen › VPN-over-DNS-account, of schakel over naar de anonieme modus."
+"tokenRefused": "Dit token is niet meer geldig: het is verwijderd, of je account is verwijderd. Maak een nieuw token aan op het portaal en sla het op in Instellingen › VPN-over-DNS-account, of schakel over naar de anonieme modus.",
+"resolverSilent": "{name} antwoordt niet. Kies een andere DNS-resolver: de verbinding wordt meteen opnieuw gestart.",
+  "keysSearched": "De app zoekt een SSH-sleutel met de naam id_ed25519, id_ecdsa of id_rsa in {dir}.",
+  "keyReplaceText": "{path} bestaat al. Als je de sleutel vervangt, wordt de oude definitief verwijderd: voeg daarna de nieuwe openbare sleutel toe aan je servers."
 }

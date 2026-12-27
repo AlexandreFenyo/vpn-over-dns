@@ -316,20 +316,21 @@ struct HostForm: View {
 
     /// One button: "Ouvrir un terminal" (accent) turns into "… sans enregistrer" (outlined) while changes are pending.
     private func openButton(_ openMissing: [String]) -> some View {
-        Button {
+        let off = !openMissing.isEmpty
+        return Button {
             app.openTerminal(saved)
         } label: {
             Text(dirty ? "Ouvrir un terminal sans enregistrer" : "Ouvrir un terminal")
                 .font(.system(size: dirty ? 13.5 : 14, weight: dirty ? .medium : .semibold))
-                .foregroundStyle(dirty ? C.text2 : C.onAccent)
+                .foregroundStyle(dirty ? C.text2 : (off ? C.onAccentOff : C.onAccent))
                 .contentTransition(.interpolate)
                 .padding(.horizontal, 14).frame(minHeight: 38)
-                .background(dirty ? C.card2 : C.accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(dirty ? C.card2 : (off ? C.accentOff : C.accent), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(dirty ? C.border2 : .clear))
         }
-        .buttonStyle(.plain)
-        .disabled(!openMissing.isEmpty)
-        .opacity(openMissing.isEmpty ? 1 : 0.4)
+        .buttonStyle(AsIsButtonStyle())
+        .disabled(off)
+        .opacity(off && dirty ? C.disabledOpacity : 1)
         .help(!openMissing.isEmpty ? (missing.isEmpty ? L("À remplir (réglages enregistrés) : \(openMissing.joined(separator: ", "))") : L("À remplir : \(openMissing.joined(separator: ", "))"))
             : (dirty ? L("Ouvre le terminal avec les réglages enregistrés ; vos modifications restent dans le formulaire") : ""))
     }
@@ -431,7 +432,7 @@ struct HostForm: View {
                         Text("Authentification par défaut, réglée dans Réglages : \(defaultAuthText).")
                             .font(.system(size: 13)).foregroundStyle(C.text2)
                     default:
-                        Text("Essaie \(Paths.shown("~/.ssh/id_ed25519")), id_ecdsa puis id_rsa.").font(.system(size: 13)).foregroundStyle(C.text2)
+                        Text("L’app cherche une clé SSH nommée id_ed25519, id_ecdsa ou id_rsa dans \(Paths.sshDirShown).").font(.system(size: 13)).foregroundStyle(C.text2)
                     }
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))
@@ -451,16 +452,10 @@ struct HostForm: View {
                 Button("Copier la clé publique") { copyToClipboard(pk); app.showToast(L("Clé publique copiée")) }
                     .buttonStyle(OutlineButtonStyle(small: true))
             }
-            Button("Générer une nouvelle clé") {
-                let stored = h.keyPath.trimmed.isEmpty ? "~/.ssh/id_ed25519_sshoverdns" : h.keyPath.trimmed
-                let (usable, msg) = AppState.generateKey(stored, secret)
-                app.showToast(msg)
-                if usable {
-                    h.keyPath = stored
-                    publicKey = AppState.publicKey(stored)
-                }
+            GenerateKeyButton(path: h.keyPath, passphrase: secret) { stored in
+                h.keyPath = stored
+                publicKey = AppState.publicKey(stored)
             }
-            .buttonStyle(OutlineButtonStyle(small: true))
         }
     }
 
@@ -533,7 +528,7 @@ struct HostForm: View {
 
     private var sessionField: some View {
         LabeledField(label: "Nom de la session", text: $h.sessionName, mono: true)
-            .opacity(h.persist == "off" ? 0.4 : 1)
+            .opacity(h.persist == "off" ? C.disabledOpacity : 1)
             .disabled(h.persist == "off")
     }
 

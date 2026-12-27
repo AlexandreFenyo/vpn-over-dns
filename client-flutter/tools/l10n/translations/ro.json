@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Adăugați un host cu +.",
 "openPortal": "Conectează-te sau creează un cont",
 "tokenRefusedTitle": "Token refuzat",
-"tokenRefused": "Acest token nu mai este valabil: a fost șters sau contul dvs. a fost șters. Creați un token nou pe portal și salvați-l în Setări › Cont VPN-over-DNS sau treceți în modul anonim."
+"tokenRefused": "Acest token nu mai este valabil: a fost șters sau contul dvs. a fost șters. Creați un token nou pe portal și salvați-l în Setări › Cont VPN-over-DNS sau treceți în modul anonim.",
+"resolverSilent": "{name} nu răspunde. Alegeți alt resolver DNS: conexiunea va fi reluată imediat.",
+  "keysSearched": "Aplicația caută o cheie SSH numită id_ed25519, id_ecdsa sau id_rsa în {dir}.",
+  "keyReplaceText": "{path} există deja. Înlocuirea șterge definitiv cheia veche: adăugați apoi noua cheie publică pe serverele dvs."
 }

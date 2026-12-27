@@ -245,5 +245,8 @@
 "emptyHostsPlus": "+로 호스트를 추가하세요.",
 "openPortal": "로그인 또는 계정 만들기",
 "tokenRefusedTitle": "토큰 거부됨",
-"tokenRefused": "이 토큰은 더 이상 유효하지 않습니다. 토큰이 삭제되었거나 계정이 삭제되었습니다. 포털에서 새 토큰을 만들어 설정 › VPN-over-DNS 계정에 저장하거나 익명 모드로 전환하세요."
+"tokenRefused": "이 토큰은 더 이상 유효하지 않습니다. 토큰이 삭제되었거나 계정이 삭제되었습니다. 포털에서 새 토큰을 만들어 설정 › VPN-over-DNS 계정에 저장하거나 익명 모드로 전환하세요.",
+"resolverSilent": "{name}이(가) 응답하지 않습니다. 다른 DNS 리졸버를 선택하면 바로 다시 연결합니다.",
+  "keysSearched": "앱은 {dir}에서 이름이 id_ed25519, id_ecdsa 또는 id_rsa인 SSH 키를 찾습니다.",
+  "keyReplaceText": "{path}이(가) 이미 있습니다. 교체하면 이전 키가 영구적으로 삭제됩니다. 이후 새 공개 키를 서버에 추가하세요."
 }

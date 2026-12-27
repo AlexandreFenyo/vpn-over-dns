@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Afegiu un amfitrió amb +.",
 "openPortal": "Inicia la sessió o crea un compte",
 "tokenRefusedTitle": "Testimoni rebutjat",
-"tokenRefused": "Aquest testimoni ja no és vàlid: s’ha suprimit, o s’ha suprimit el vostre compte. Creeu-ne un de nou al portal i deseu-lo a Ajustos › Compte de VPN-over-DNS, o passeu al mode anònim."
+"tokenRefused": "Aquest testimoni ja no és vàlid: s’ha suprimit, o s’ha suprimit el vostre compte. Creeu-ne un de nou al portal i deseu-lo a Ajustos › Compte de VPN-over-DNS, o passeu al mode anònim.",
+"resolverSilent": "{name} no respon. Trieu un altre resolutor DNS: la connexió es reiniciarà de seguida.",
+  "keysSearched": "L’app cerca una clau SSH anomenada id_ed25519, id_ecdsa o id_rsa a {dir}.",
+  "keyReplaceText": "{path} ja existeix. Si la substituïu, la clau antiga se suprimirà definitivament: afegiu després la nova clau pública als vostres servidors."
 }

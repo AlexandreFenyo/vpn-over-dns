@@ -107,9 +107,9 @@ struct LeftPanel: View {
                 .background(idle ? C.card2 : C.warnBg, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(idle ? C.border2 : C.warnBorder))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(AsIsButtonStyle())
         .disabled(idle && (!app.hasCredentials || app.settings.direct))
-        .opacity(idle && (!app.hasCredentials || app.settings.direct) ? 0.4 : 1)
+        .opacity(idle && (!app.hasCredentials || app.settings.direct) ? C.disabledOpacity : 1)
     }
 
     private var directSwitch: some View {

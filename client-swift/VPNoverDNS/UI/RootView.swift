@@ -38,6 +38,13 @@ struct RootView: View {
                 .environment(app)
                 .interactiveDismissDisabled()
         }
+        .background {
+            // on another view: one view presents one sheet (and the SSH questions come first)
+            Color.clear.sheet(isPresented: Binding(get: { app.resolverOffer && app.prompts.isEmpty },
+                                                   set: { if !$0 && app.prompts.isEmpty && app.resolverOffer { app.answerResolverOffer(nil) } })) {
+                ResolverSheet().environment(app)
+            }
+        }
     }
 
     private var compact: Bool {
@@ -224,7 +231,7 @@ struct PromptSheet: View {
         }
         .padding(24)
         .frame(minWidth: 380, maxWidth: 520)
-        .background(C.card2)
+        .presentationBackground(C.card2)
         .presentationDetents([.medium])
     }
 }

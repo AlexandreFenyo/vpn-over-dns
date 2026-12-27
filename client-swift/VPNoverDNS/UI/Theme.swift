@@ -13,10 +13,14 @@ enum C {
     static let bright = Color(hex: 0xF2F5FA)
     static let text2 = Color(hex: 0xC3CADA)
     static let muted = Color(hex: 0x8B95A8)
-    static let dim = Color(hex: 0x5D677B)
+    static let dim = Color(hex: 0x748097)
     static let tick = Color(hex: 0x3A4458)
     static let accent = Color(hex: 0xFF8A3D)
     static let onAccent = Color(hex: 0x1A0E05)
+    /// Disabled accent button: light text on dark brown, still readable (never dim it again with .opacity).
+    static let accentOff = Color(hex: 0x3A271C)
+    static let onAccentOff = Color(hex: 0xD9A882)
+    static let disabledOpacity = 0.65
     static let blue = Color(hex: 0x5AA9FF)
     static let blueText = Color(hex: 0x8CC4FF)
     static let green = Color(hex: 0x3DD68C)
@@ -114,6 +118,13 @@ struct Dot: View {
     }
 }
 
+/// The label as it is: `.plain` dims disabled buttons once more, which made their text unreadable.
+struct AsIsButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.75 : 1)
+    }
+}
+
 /// Orange filled button of the design.
 struct AccentButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var enabled
@@ -122,8 +133,8 @@ struct AccentButtonStyle: ButtonStyle {
             .font(.system(size: 14, weight: .semibold))
             .padding(.horizontal, 16)
             .frame(minHeight: 38)
-            .foregroundStyle(C.onAccent)
-            .background(C.accent.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35),
+            .foregroundStyle(enabled ? C.onAccent : C.onAccentOff)
+            .background(enabled ? C.accent.opacity(configuration.isPressed ? 0.8 : 1) : C.accentOff,
                         in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.snappy(duration: 0.15), value: configuration.isPressed)
@@ -143,7 +154,7 @@ struct OutlineButtonStyle: ButtonStyle {
             .foregroundStyle(danger ? Color(hex: 0xFFB585) : C.text2)
             .background(danger ? C.warnBg : C.card2, in: RoundedRectangle(cornerRadius: small ? 8 : 10, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: small ? 8 : 10, style: .continuous).strokeBorder(danger ? C.warnBorder : C.border2))
-            .opacity(enabled ? (configuration.isPressed ? 0.75 : 1) : 0.4)
+            .opacity(enabled ? (configuration.isPressed ? 0.75 : 1) : C.disabledOpacity)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.snappy(duration: 0.15), value: configuration.isPressed)
     }

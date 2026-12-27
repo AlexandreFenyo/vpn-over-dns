@@ -245,5 +245,8 @@
 "emptyHostsPlus": "點一下 + 加入主機。",
 "openPortal": "登入或建立帳戶",
 "tokenRefusedTitle": "權杖遭拒",
-"tokenRefused": "此權杖已失效：它已被刪除，或您的帳號已被刪除。請在入口網站建立新權杖並儲存到「設定 › VPN-over-DNS 帳號」，或切換到匿名模式。"
+"tokenRefused": "此權杖已失效：它已被刪除，或您的帳號已被刪除。請在入口網站建立新權杖並儲存到「設定 › VPN-over-DNS 帳號」，或切換到匿名模式。",
+"resolverSilent": "{name} 沒有回應。請選擇其他 DNS 解析器，連線將立即重新開始。",
+  "keysSearched": "App 會在 {dir} 中尋找名為 id_ed25519、id_ecdsa 或 id_rsa 的 SSH 金鑰。",
+  "keyReplaceText": "{path} 已存在。取代會永久刪除舊金鑰：之後請將新的公開金鑰加入您的伺服器。"
 }

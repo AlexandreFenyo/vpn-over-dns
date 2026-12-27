@@ -2692,6 +2692,305 @@
         }
       }
     },
+    "%@ existe déjà. La remplacer supprime définitivement l’ancienne clé : ajoutez ensuite la nouvelle clé publique sur vos serveurs.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ موجود بالفعل. استبداله يحذف المفتاح القديم نهائيًا: أضف بعد ذلك المفتاح العام الجديد إلى خوادمك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ আগে থেকেই আছে। এটি বদলালে পুরোনো কী স্থায়ীভাবে মুছে যাবে: এরপর নতুন পাবলিক কী আপনার সার্ভারগুলোতে যোগ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ja existeix. Si la substituïu, la clau antiga se suprimirà definitivament: afegiu després la nova clau pública als vostres servidors."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ už existuje. Nahrazením se starý klíč trvale smaže: potom přidejte nový veřejný klíč na své servery."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ findes allerede. Hvis den erstattes, slettes den gamle nøgle permanent: Tilføj derefter den nye offentlige nøgle på dine servere."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ist bereits vorhanden. Beim Ersetzen wird der alte Schlüssel endgültig gelöscht: Danach den neuen öffentlichen Schlüssel auf den Servern hinzufügen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το %1$@ υπάρχει ήδη. Η αντικατάσταση διαγράφει οριστικά το παλιό κλειδί: προσθέστε μετά το νέο δημόσιο κλειδί στους διακομιστές σας."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ already exists. Replacing it permanently deletes the old key: then add the new public key to your servers."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ already exists. Replacing it permanently deletes the old key: then add the new public key to your servers."
+          }
+        },
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ already exists. Replacing it permanently deletes the old key: then add the new public key to your servers."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ already exists. Replacing it permanently deletes the old key: then add the new public key to your servers."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ya existe. Al reemplazarla, la clave anterior se elimina definitivamente: después, añade la nueva clave pública a tus servidores."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ya existe. Al reemplazarla, la clave anterior se elimina definitivamente: después, agrega la nueva clave pública a tus servidores."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ on jo olemassa. Korvaaminen poistaa vanhan avaimen pysyvästi: lisää sitten uusi julkinen avain palvelimillesi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ existe déjà. La remplacer supprime définitivement l’ancienne clé : ajoutez ensuite la nouvelle clé publique sur vos serveurs."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ existe déjà. La remplacer supprime définitivement l’ancienne clé : ajoutez ensuite la nouvelle clé publique sur vos serveurs."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ પહેલેથી અસ્તિત્વમાં છે. તેને બદલવાથી જૂની કી કાયમ માટે ડિલીટ થશે: પછી નવી સાર્વજનિક કી તમારા સર્વર પર ઉમેરો."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ כבר קיים. ההחלפה מוחקת לצמיתות את המפתח הישן: לאחר מכן יש להוסיף את המפתח הציבורי החדש לשרתים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ पहले से मौजूद है। इसे बदलने पर पुरानी कुंजी हमेशा के लिए मिट जाएगी: इसके बाद नई सार्वजनिक कुंजी अपने सर्वरों पर जोड़ें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ već postoji. Zamjenom se stari ključ trajno briše: zatim dodajte novi javni ključ na svoje poslužitelje."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ már létezik. A csere véglegesen törli a régi kulcsot: ezután adja hozzá az új nyilvános kulcsot a szervereihez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sudah ada. Menggantinya akan menghapus kunci lama secara permanen: setelah itu, tambahkan kunci publik baru ke server Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ esiste già. Sostituendola, la vecchia chiave viene eliminata definitivamente: aggiungi poi la nuova chiave pubblica ai tuoi server."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ はすでに存在します。置き換えると古い鍵は完全に削除されます。その後、新しい公開鍵をサーバに追加してください。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ಈಗಾಗಲೇ ಇದೆ. ಇದನ್ನು ಬದಲಾಯಿಸಿದರೆ ಹಳೆಯ ಕೀ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲ್ಪಡುತ್ತದೆ: ನಂತರ ಹೊಸ ಸಾರ್ವಜನಿಕ ಕೀಯನ್ನು ನಿಮ್ಮ ಸರ್ವರ್‌ಗಳಿಗೆ ಸೇರಿಸಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@이(가) 이미 있습니다. 교체하면 이전 키가 영구적으로 삭제됩니다. 이후 새 공개 키를 서버에 추가하세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ഇതിനകം നിലവിലുണ്ട്. മാറ്റിയാൽ പഴയ കീ ശാശ്വതമായി ഇല്ലാതാകും: തുടർന്ന് പുതിയ പൊതു കീ നിങ്ങളുടെ സെർവറുകളിൽ ചേർക്കുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ आधीच अस्तित्वात आहे. ती बदलल्यास जुनी की कायमची हटवली जाईल: त्यानंतर नवीन सार्वजनिक की तुमच्या सर्व्हरवर जोडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sudah wujud. Menggantikannya akan memadamkan kunci lama secara kekal: kemudian tambahkan kunci awam baharu pada pelayan anda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ finnes allerede. Hvis du erstatter den, slettes den gamle nøkkelen permanent: Legg deretter til den nye offentlige nøkkelen på serverne dine."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bestaat al. Als je de sleutel vervangt, wordt de oude definitief verwijderd: voeg daarna de nieuwe openbare sleutel toe aan je servers."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ପୂର୍ବରୁ ଅଛି। ଏହାକୁ ବଦଳାଇଲେ ପୁରୁଣା କୀ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ ହେବ: ତା’ପରେ ନୂଆ ସାର୍ବଜନୀନ କୀ ଆପଣଙ୍କ ସର୍ଭରରେ ଯୋଡ଼ନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਇਸਨੂੰ ਬਦਲਣ ਨਾਲ ਪੁਰਾਣੀ ਕੁੰਜੀ ਪੱਕੇ ਤੌਰ ’ਤੇ ਮਿਟ ਜਾਵੇਗੀ: ਫਿਰ ਨਵੀਂ ਜਨਤਕ ਕੁੰਜੀ ਆਪਣੇ ਸਰਵਰਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ już istnieje. Zastąpienie trwale usunie stary klucz: następnie dodaj nowy klucz publiczny na swoich serwerach."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ já existe. Ao substituí-la, a chave antiga é apagada definitivamente: depois, adicione a nova chave pública aos seus servidores."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ există deja. Înlocuirea șterge definitiv cheia veche: adăugați apoi noua cheie publică pe serverele dvs."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ уже существует. При замене старый ключ удаляется безвозвратно: затем добавьте новый открытый ключ на свои серверы."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ už existuje. Nahradením sa starý kľúč natrvalo vymaže: potom pridajte nový verejný kľúč na svoje servery."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ že obstaja. Z zamenjavo se stari ključ trajno izbriše: nato dodajte novi javni ključ v svoje strežnike."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ finns redan. Om den ersätts raderas den gamla nyckeln permanent: lägg sedan till den nya offentliga nyckeln på dina servrar."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ஏற்கனவே உள்ளது. மாற்றினால் பழைய விசை நிரந்தரமாக நீக்கப்படும்: பிறகு புதிய பொது விசையை உங்கள் சேவையகங்களில் சேர்க்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ఇప్పటికే ఉంది. దీన్ని భర్తీ చేస్తే పాత కీ శాశ్వతంగా తొలగించబడుతుంది: తర్వాత కొత్త పబ్లిక్ కీని మీ సర్వర్‌లకు జోడించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ มีอยู่แล้ว การแทนที่จะลบคีย์เก่าอย่างถาวร จากนั้นให้เพิ่มคีย์สาธารณะใหม่ลงในเซิร์ฟเวอร์ของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ zaten var. Değiştirirseniz eski anahtar kalıcı olarak silinir: ardından yeni açık anahtarı sunucularınıza ekleyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ уже існує. Заміна остаточно видалить старий ключ: потім додайте новий відкритий ключ на свої сервери."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ پہلے سے موجود ہے۔ اسے تبدیل کرنے سے پرانی کلید مستقل طور پر حذف ہو جائے گی: پھر نئی عوامی کلید اپنے سرورز پر شامل کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ đã tồn tại. Việc thay thế sẽ xóa vĩnh viễn khóa cũ: sau đó hãy thêm khóa công khai mới vào các máy chủ của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 已存在。替换会永久删除旧密钥：之后请将新的公钥添加到您的服务器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 已存在。取代會永久刪除舊金鑰：之後請將新的公開金鑰加入您的伺服器。"
+          }
+        }
+      }
+    },
     "%@ introuvable": {
       "extractionState": "manual",
       "localizations": {
@@ -2987,6 +3286,305 @@
           "stringUnit": {
             "state": "translated",
             "value": "找不到 %1$@"
+          }
+        }
+      }
+    },
+    "%@ ne répond pas. Choisissez un autre résolveur DNS : la connexion sera relancée aussitôt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ لا يستجيب. اختر محلّل DNS آخر: سيُعاد الاتصال فورًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ সাড়া দিচ্ছে না। অন্য একটি DNS রিজলভার বেছে নিন: সংযোগ সঙ্গে সঙ্গে আবার শুরু হবে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ no respon. Trieu un altre resolutor DNS: la connexió es reiniciarà de seguida."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ neodpovídá. Vyberte jiný DNS resolver: připojení se ihned spustí znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ svarer ikke. Vælg en anden DNS-resolver: Forbindelsen startes igen med det samme."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ antwortet nicht. Einen anderen DNS-Resolver wählen: Die Verbindung wird sofort neu gestartet."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: δεν απαντά. Επιλέξτε άλλον επιλυτή DNS: η σύνδεση θα ξεκινήσει αμέσως ξανά."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is not answering. Choose another DNS resolver: the connection will start again at once."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is not answering. Choose another DNS resolver: the connection will start again at once."
+          }
+        },
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is not answering. Choose another DNS resolver: the connection will start again at once."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is not answering. Choose another DNS resolver: the connection will start again at once."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ no responde. Elige otro servidor DNS: la conexión se reiniciará de inmediato."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ no responde. Elige otro servidor DNS: la conexión se reiniciará de inmediato."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ei vastaa. Valitse toinen DNS-selvitin: yhteys käynnistetään heti uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ne répond pas. Choisissez un autre résolveur DNS : la connexion sera relancée aussitôt."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ne répond pas. Choisissez un autre résolveur DNS : la connexion sera relancée aussitôt."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ જવાબ આપતું નથી. બીજું DNS રિઝોલ્વર પસંદ કરો: કનેક્શન તરત જ ફરી શરૂ થશે."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ לא מגיב. יש לבחור שרת DNS אחר: החיבור יתחיל מחדש מיד."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ जवाब नहीं दे रहा है। कोई दूसरा DNS रिज़ॉल्वर चुनें: कनेक्शन तुरंत फिर से शुरू होगा।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ne odgovara. Odaberite drugi DNS razrješivač: veza će se odmah ponovno pokrenuti."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nem válaszol. Válasszon másik DNS-feloldót: a kapcsolat azonnal újraindul."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ tidak merespons. Pilih resolver DNS lain: koneksi akan segera dimulai ulang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ non risponde. Scegli un altro resolver DNS: la connessione ripartirà subito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ が応答しません。別の DNS リゾルバを選択すると、すぐに接続をやり直します。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ. ಬೇರೆ DNS ರಿಸಾಲ್ವರ್ ಆಯ್ಕೆಮಾಡಿ: ಸಂಪರ್ಕವು ತಕ್ಷಣ ಮತ್ತೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@이(가) 응답하지 않습니다. 다른 DNS 리졸버를 선택하면 바로 다시 연결합니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ പ്രതികരിക്കുന്നില്ല. മറ്റൊരു DNS റിസോൾവർ തിരഞ്ഞെടുക്കുക: കണക്ഷൻ ഉടൻ വീണ്ടും ആരംഭിക്കും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ प्रतिसाद देत नाही. दुसरा DNS रिझॉल्व्हर निवडा: कनेक्शन लगेच पुन्हा सुरू होईल."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ tidak menjawab. Pilih penyelesai DNS lain: sambungan akan dimulakan semula dengan segera."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ svarer ikke. Velg en annen DNS-resolver: Tilkoblingen startes på nytt med en gang."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ antwoordt niet. Kies een andere DNS-resolver: de verbinding wordt meteen opnieuw gestart."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ଉତ୍ତର ଦେଉନାହିଁ। ଅନ୍ୟ ଏକ DNS ରିଜଲଭର୍ ବାଛନ୍ତୁ: ସଂଯୋଗ ତୁରନ୍ତ ପୁଣି ଆରମ୍ଭ ହେବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ। ਕੋਈ ਹੋਰ DNS ਰਿਜ਼ੌਲਵਰ ਚੁਣੋ: ਕਨੈਕਸ਼ਨ ਤੁਰੰਤ ਮੁੜ ਸ਼ੁਰੂ ਹੋਵੇਗਾ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nie odpowiada. Wybierz inny resolver DNS: połączenie zostanie natychmiast wznowione."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ não responde. Escolha outro resolvedor DNS: a conexão será reiniciada imediatamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nu răspunde. Alegeți alt resolver DNS: conexiunea va fi reluată imediat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ не отвечает. Выберите другой DNS-резолвер: подключение сразу начнётся заново."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ neodpovedá. Vyberte iný DNS resolver: pripojenie sa ihneď spustí znova."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ se ne odziva. Izberite drug razreševalnik DNS: povezava se bo takoj znova vzpostavila."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ svarar inte. Välj en annan DNS-resolver: anslutningen startas om direkt."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ பதிலளிக்கவில்லை. வேறொரு DNS தீர்வியைத் தேர்ந்தெடுக்கவும்: இணைப்பு உடனே மீண்டும் தொடங்கும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ స్పందించడం లేదు. మరో DNS రిసాల్వర్‌ను ఎంచుకోండి: కనెక్షన్ వెంటనే మళ్లీ ప్రారంభమవుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ไม่ตอบสนอง เลือกตัวแก้ไข DNS อื่น แล้วการเชื่อมต่อจะเริ่มใหม่ทันที"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ yanıt vermiyor. Başka bir DNS çözümleyici seçin: bağlantı hemen yeniden başlatılır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ не відповідає. Виберіть інший DNS-резолвер: підключення одразу почнеться знову."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ جواب نہیں دے رہا۔ کوئی دوسرا DNS ریزولور منتخب کریں: کنکشن فوراً دوبارہ شروع ہو جائے گا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ không phản hồi. Hãy chọn trình phân giải DNS khác: kết nối sẽ được bắt đầu lại ngay."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 没有响应。请选择其他 DNS 解析器，连接将立即重新开始。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 沒有回應。請選擇其他 DNS 解析器，連線將立即重新開始。"
           }
         }
       }
@@ -35742,305 +36340,6 @@
         }
       }
     },
-    "Essaie %@, id_ecdsa puis id_rsa.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يجرّب %1$@ ثم id_ecdsa ثم id_rsa."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, তারপর id_ecdsa, তারপর id_rsa চেষ্টা করে।"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prova %1$@, després id_ecdsa i id_rsa."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zkusí %1$@, id_ecdsa a poté id_rsa."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prøver %1$@, derefter id_ecdsa og id_rsa."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probiert %1$@, id_ecdsa, dann id_rsa."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Δοκιμάζει το %1$@, μετά το id_ecdsa και το id_rsa."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tries %1$@, id_ecdsa, then id_rsa."
-          }
-        },
-        "en-AU": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tries %1$@, id_ecdsa, then id_rsa."
-          }
-        },
-        "en-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tries %1$@, id_ecdsa, then id_rsa."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tries %1$@, id_ecdsa, then id_rsa."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba %1$@, id_ecdsa y luego id_rsa."
-          }
-        },
-        "es-MX": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba %1$@, id_ecdsa y luego id_rsa."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kokeilee %1$@, sitten id_ecdsa ja id_rsa."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essaie %1$@, id_ecdsa puis id_rsa."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essaie %1$@, id_ecdsa puis id_rsa."
-          }
-        },
-        "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, પછી id_ecdsa, પછી id_rsa અજમાવે છે."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מנסה את %1$@, אחר כך id_ecdsa ואחר כך id_rsa."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, फिर id_ecdsa, फिर id_rsa आज़माता है।"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pokušava %1$@, zatim id_ecdsa i id_rsa."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kipróbálja: %1$@, majd id_ecdsa, majd id_rsa."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mencoba %1$@, lalu id_ecdsa dan id_rsa."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prova %1$@, id_ecdsa poi id_rsa."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@、id_ecdsa、id_rsa の順に試します。"
-          }
-        },
-        "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, ನಂತರ id_ecdsa, ನಂತರ id_rsa ಪ್ರಯತ್ನಿಸುತ್ತದೆ."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, id_ecdsa, id_rsa 순으로 시도합니다."
-          }
-        },
-        "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, പിന്നെ id_ecdsa, പിന്നെ id_rsa പരീക്ഷിക്കുന്നു."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, मग id_ecdsa, मग id_rsa वापरून पाहते."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mencuba %1$@, id_ecdsa kemudian id_rsa."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prøver %1$@, id_ecdsa og deretter id_rsa."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probeert %1$@, id_ecdsa en dan id_rsa."
-          }
-        },
-        "or": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, ତା’ପରେ id_ecdsa, ତା’ପରେ id_rsa ଚେଷ୍ଟା କରେ।"
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, ਫਿਰ id_ecdsa, ਫਿਰ id_rsa ਅਜ਼ਮਾਉਂਦਾ ਹੈ।"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Próbuje %1$@, potem id_ecdsa i id_rsa."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tenta %1$@, id_ecdsa e depois id_rsa."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Încearcă %1$@, apoi id_ecdsa și id_rsa."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пробует %1$@, затем id_ecdsa и id_rsa."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skúsi %1$@, id_ecdsa a potom id_rsa."
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poskusi %1$@, nato id_ecdsa in id_rsa."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provar %1$@, sedan id_ecdsa och id_rsa."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, பிறகு id_ecdsa, பிறகு id_rsa ஆகியவற்றை முயல்கிறது."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, తర్వాత id_ecdsa, ఆ తర్వాత id_rsa ప్రయత్నిస్తుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "จะลอง %1$@ จากนั้น id_ecdsa แล้วจึง id_rsa"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, sonra id_ecdsa ve id_rsa denenir."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пробує %1$@, потім id_ecdsa та id_rsa."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ آزماتا ہے، پھر id_ecdsa، پھر id_rsa۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thử %1$@, id_ecdsa rồi id_rsa."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "依次尝试 %1$@、id_ecdsa、id_rsa。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "依序嘗試 %1$@、id_ecdsa、id_rsa。"
-          }
-        }
-      }
-    },
     "Fermer la session SSH": {
       "extractionState": "manual",
       "localizations": {
@@ -48296,6 +48595,305 @@
           "stringUnit": {
             "state": "translated",
             "value": "本機 -L"
+          }
+        }
+      }
+    },
+    "L’app cherche une clé SSH nommée id_ed25519, id_ecdsa ou id_rsa dans %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبحث التطبيق عن مفتاح SSH باسم id_ed25519 أو id_ecdsa أو id_rsa في %1$@."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অ্যাপটি %1$@-এ id_ed25519, id_ecdsa বা id_rsa নামের একটি SSH কী খোঁজে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app cerca una clau SSH anomenada id_ed25519, id_ecdsa o id_rsa a %1$@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikace hledá klíč SSH s názvem id_ed25519, id_ecdsa nebo id_rsa v %1$@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appen søger efter en SSH-nøgle med navnet id_ed25519, id_ecdsa eller id_rsa i %1$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App sucht einen SSH-Schlüssel namens id_ed25519, id_ecdsa oder id_rsa in %1$@."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η εφαρμογή αναζητά κλειδί SSH με όνομα id_ed25519, id_ecdsa ή id_rsa στο %1$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app looks for an SSH key named id_ed25519, id_ecdsa or id_rsa in %1$@."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app looks for an SSH key named id_ed25519, id_ecdsa or id_rsa in %1$@."
+          }
+        },
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app looks for an SSH key named id_ed25519, id_ecdsa or id_rsa in %1$@."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app looks for an SSH key named id_ed25519, id_ecdsa or id_rsa in %1$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app busca una clave SSH llamada id_ed25519, id_ecdsa o id_rsa en %1$@."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app busca una clave SSH llamada id_ed25519, id_ecdsa o id_rsa en %1$@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appi etsii SSH-avainta nimeltä id_ed25519, id_ecdsa tai id_rsa sijainnista %1$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app cherche une clé SSH nommée id_ed25519, id_ecdsa ou id_rsa dans %1$@."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app cherche une clé SSH nommée id_ed25519, id_ecdsa ou id_rsa dans %1$@."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઍપ %1$@ માં id_ed25519, id_ecdsa અથવા id_rsa નામની SSH કી શોધે છે."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היישום מחפש מפתח SSH בשם id_ed25519, id_ecdsa או id_rsa ב-%1$@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप %1$@ में id_ed25519, id_ecdsa या id_rsa नाम की SSH कुंजी खोजता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacija traži SSH ključ pod nazivom id_ed25519, id_ecdsa ili id_rsa u %1$@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az app id_ed25519, id_ecdsa vagy id_rsa nevű SSH-kulcsot keres itt: %1$@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App mencari kunci SSH bernama id_ed25519, id_ecdsa, atau id_rsa di %1$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app cerca una chiave SSH chiamata id_ed25519, id_ecdsa o id_rsa in %1$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリは %1$@ で id_ed25519、id_ecdsa、id_rsa という名前の SSH 鍵を探します。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಆ್ಯಪ್ %1$@ ನಲ್ಲಿ id_ed25519, id_ecdsa ಅಥವಾ id_rsa ಹೆಸರಿನ SSH ಕೀಯನ್ನು ಹುಡುಕುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱은 %1$@에서 이름이 id_ed25519, id_ecdsa 또는 id_rsa인 SSH 키를 찾습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ആപ്പ് %1$@ എന്നതിൽ id_ed25519, id_ecdsa അല്ലെങ്കിൽ id_rsa എന്ന പേരുള്ള SSH കീ തിരയുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अॅप %1$@ मध्ये id_ed25519, id_ecdsa किंवा id_rsa नावाची SSH की शोधते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App mencari kunci SSH bernama id_ed25519, id_ecdsa atau id_rsa dalam %1$@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appen leter etter en SSH-nøkkel med navnet id_ed25519, id_ecdsa eller id_rsa i %1$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De app zoekt een SSH-sleutel met de naam id_ed25519, id_ecdsa of id_rsa in %1$@."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପ୍ %1$@ ରେ id_ed25519, id_ecdsa କିମ୍ବା id_rsa ନାମର SSH କୀ ଖୋଜେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਐਪ %1$@ ਵਿੱਚ id_ed25519, id_ecdsa ਜਾਂ id_rsa ਨਾਮ ਦੀ SSH ਕੁੰਜੀ ਲੱਭਦੀ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacja szuka klucza SSH o nazwie id_ed25519, id_ecdsa lub id_rsa w %1$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O app procura uma chave SSH chamada id_ed25519, id_ecdsa ou id_rsa em %1$@."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicația caută o cheie SSH numită id_ed25519, id_ecdsa sau id_rsa în %1$@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложение ищет ключ SSH с именем id_ed25519, id_ecdsa или id_rsa в %1$@."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikácia hľadá kľúč SSH s názvom id_ed25519, id_ecdsa alebo id_rsa v %1$@."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacija išče ključ SSH z imenom id_ed25519, id_ecdsa ali id_rsa v %1$@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appen letar efter en SSH-nyckel med namnet id_ed25519, id_ecdsa eller id_rsa i %1$@."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஆப் %1$@ இல் id_ed25519, id_ecdsa அல்லது id_rsa என்ற பெயருள்ள SSH விசையைத் தேடுகிறது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "యాప్ %1$@ లో id_ed25519, id_ecdsa లేదా id_rsa అనే పేరు గల SSH కీ కోసం వెతుకుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปจะค้นหาคีย์ SSH ชื่อ id_ed25519, id_ecdsa หรือ id_rsa ใน %1$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama, %1$@ konumunda id_ed25519, id_ecdsa veya id_rsa adlı bir SSH anahtarı arar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма шукає ключ SSH з назвою id_ed25519, id_ecdsa або id_rsa у %1$@."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایپ %1$@ میں id_ed25519، id_ecdsa یا id_rsa نام کی SSH کلید تلاش کرتی ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng tìm khóa SSH có tên id_ed25519, id_ecdsa hoặc id_rsa trong %1$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 会在 %1$@ 中查找名为 id_ed25519、id_ecdsa 或 id_rsa 的 SSH 密钥。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 會在 %1$@ 中尋找名為 id_ed25519、id_ecdsa 或 id_rsa 的 SSH 金鑰。"
           }
         }
       }

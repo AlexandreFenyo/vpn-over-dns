@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Pridajte hostiteľa tlačidlom +.",
 "openPortal": "Prihlásiť sa alebo vytvoriť účet",
 "tokenRefusedTitle": "Token odmietnutý",
-"tokenRefused": "Tento token už nie je platný: bol odstránený, alebo bol odstránený váš účet. Vytvorte na portáli nový token a uložte ho v Nastavenia › Účet VPN-over-DNS, alebo prejdite do anonymného režimu."
+"tokenRefused": "Tento token už nie je platný: bol odstránený, alebo bol odstránený váš účet. Vytvorte na portáli nový token a uložte ho v Nastavenia › Účet VPN-over-DNS, alebo prejdite do anonymného režimu.",
+"resolverSilent": "{name} neodpovedá. Vyberte iný DNS resolver: pripojenie sa ihneď spustí znova.",
+  "keysSearched": "Aplikácia hľadá kľúč SSH s názvom id_ed25519, id_ecdsa alebo id_rsa v {dir}.",
+  "keyReplaceText": "{path} už existuje. Nahradením sa starý kľúč natrvalo vymaže: potom pridajte nový verejný kľúč na svoje servery."
 }

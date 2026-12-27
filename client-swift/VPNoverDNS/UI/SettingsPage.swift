@@ -17,8 +17,8 @@ struct SettingsPage: View {
     @State private var importing = false
     @State private var loaded = false
 
-    private static let resolvers = [("", "Système"), ("8.8.8.8", "Google"), ("1.1.1.1", "Cloudflare"), ("9.9.9.9", "Quad9")]
-    private static let known = Set(resolvers.map(\.0))
+    static let resolvers = [("", "Système"), ("8.8.8.8", "Google"), ("1.1.1.1", "Cloudflare"), ("9.9.9.9", "Quad9")]
+    static let known = Set(resolvers.map(\.0))
 
     var body: some View {
         ScrollView {
@@ -233,7 +233,7 @@ struct SettingsPage: View {
             }
             .pickerStyle(.segmented).labelsHidden()
             if app.settings.defaultAuth == "default" {
-                Text("Essaie \(Paths.shown("~/.ssh/id_ed25519")), id_ecdsa puis id_rsa.").font(.system(size: 13)).foregroundStyle(C.text2)
+                Text("L’app cherche une clé SSH nommée id_ed25519, id_ecdsa ou id_rsa dans \(Paths.sshDirShown).").font(.system(size: 13)).foregroundStyle(C.text2)
                     .transition(.opacity)
             } else {
                 VStack(alignment: .leading, spacing: 10) {
@@ -250,16 +250,11 @@ struct SettingsPage: View {
                             Button("Copier la clé publique") { copyToClipboard(pk); app.showToast(L("Clé publique copiée")) }
                                 .buttonStyle(OutlineButtonStyle(small: true))
                         }
-                        Button("Générer une nouvelle clé") {
-                            let p = app.settings.defaultKeyPath.trimmed
-                            let stored = p.isEmpty ? "~/.ssh/id_ed25519_sshoverdns" : p
-                            let (_, msg) = AppState.generateKey(stored, passphrase)
-                            app.showToast(msg)
+                        GenerateKeyButton(path: app.settings.defaultKeyPath, passphrase: passphrase) { stored in
                             app.settings.defaultKeyPath = stored
                             app.applySettings()
                             publicKey = AppState.publicKey(stored)
                         }
-                        .buttonStyle(OutlineButtonStyle(small: true))
                     }
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))

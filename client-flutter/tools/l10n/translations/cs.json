@@ -403,5 +403,8 @@
 "emptyHostsPlus": "Přidejte hostitele tlačítkem +.",
 "openPortal": "Přihlásit se nebo vytvořit účet",
 "tokenRefusedTitle": "Token odmítnut",
-"tokenRefused": "Tento token již není platný: byl smazán, nebo byl smazán váš účet. Vytvořte na portálu nový token a uložte jej v Nastavení › Účet VPN-over-DNS, nebo přejděte do anonymního režimu."
+"tokenRefused": "Tento token již není platný: byl smazán, nebo byl smazán váš účet. Vytvořte na portálu nový token a uložte jej v Nastavení › Účet VPN-over-DNS, nebo přejděte do anonymního režimu.",
+"resolverSilent": "{name} neodpovídá. Vyberte jiný DNS resolver: připojení se ihned spustí znovu.",
+  "keysSearched": "Aplikace hledá klíč SSH s názvem id_ed25519, id_ecdsa nebo id_rsa v {dir}.",
+  "keyReplaceText": "{path} už existuje. Nahrazením se starý klíč trvale smaže: potom přidejte nový veřejný klíč na své servery."
 }

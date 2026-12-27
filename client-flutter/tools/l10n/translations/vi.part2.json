@@ -215,5 +215,8 @@
 "emptyHostsPlus": "Hãy thêm một máy chủ bằng +.",
 "openPortal": "Đăng nhập hoặc tạo tài khoản",
 "tokenRefusedTitle": "Mã thông báo bị từ chối",
-"tokenRefused": "Mã thông báo này không còn hợp lệ: nó đã bị xóa, hoặc tài khoản của bạn đã bị xóa. Hãy tạo mã thông báo mới trên cổng thông tin và lưu vào Cài đặt › Tài khoản VPN-over-DNS, hoặc chuyển sang chế độ ẩn danh."
+"tokenRefused": "Mã thông báo này không còn hợp lệ: nó đã bị xóa, hoặc tài khoản của bạn đã bị xóa. Hãy tạo mã thông báo mới trên cổng thông tin và lưu vào Cài đặt › Tài khoản VPN-over-DNS, hoặc chuyển sang chế độ ẩn danh.",
+"resolverSilent": "{name} không phản hồi. Hãy chọn trình phân giải DNS khác: kết nối sẽ được bắt đầu lại ngay.",
+  "keysSearched": "Ứng dụng tìm khóa SSH có tên id_ed25519, id_ecdsa hoặc id_rsa trong {dir}.",
+  "keyReplaceText": "{path} đã tồn tại. Việc thay thế sẽ xóa vĩnh viễn khóa cũ: sau đó hãy thêm khóa công khai mới vào các máy chủ của bạn."
 }
