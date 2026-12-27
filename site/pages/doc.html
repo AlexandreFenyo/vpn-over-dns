@@ -1,6 +1,10 @@
 <div class="panel">
 <h2>User's manual</h2>
-<p>This manual covers the applications (Windows, macOS, iPhone, iPad: they share the same features) and the command line clients.</p>
+<p>This manual covers the applications and the command line clients, version 3.2.1. There are two applications, which share the same features except where noted:</p>
+<ul class="list">
+<li><b>SSH-over-DNS</b>, the native application for iPhone, iPad (<a href="https://apps.apple.com/app/ssh-over-dns/id6842443793">App Store</a>) and <a href="/mac.html">Mac</a>;</li>
+<li><b>VPN-over-DNS</b>, the desktop application for <a href="/pc.html">Windows</a> and <a href="/mac.html">macOS</a>.</li>
+</ul>
 
 <h3>Table of contents</h3>
 <ul class="toc">
@@ -21,7 +25,7 @@
 <p>At the first launch, the application checks the DNS path: it sends a few queries through your resolver to our name servers and
 shows the round-trip time. If this test fails, the network blocks the DNS too and no DNS tunnel is possible from there.
 Then choose <b class="hl">anonymous access</b> or paste <b class="hl">your token</b>, add an SSH host and open a terminal: the DNS session opens
-by itself at the first connection.</p>
+by itself at the first connection. If the DNS does not answer, see <a href="#noanswer">When a resolver does not answer</a>.</p>
 
 <h3 id="anonymous">2- Anonymous access and accounts</h3>
 <dl>
@@ -44,9 +48,11 @@ your <code>~/.ssh/config</code>. For each host, choose its authentication:</p>
 <ul class="list">
 <li><b>Default</b>: the authentication chosen in <i>Settings</i> for all the hosts set this way (the choice of new hosts).</li>
 <li><b>SSH key</b>: a private key file (OpenSSH format, ed25519, ECDSA or RSA). Its passphrase can be kept in the keychain or the credential
-store, or asked when needed. The applications can generate an ed25519 key and copy its public key, to paste in <code>~/.ssh/authorized_keys</code> on the server.</li>
+store, or asked when needed. The applications can generate an ed25519 key and copy its public key, to paste in <code>~/.ssh/authorized_keys</code> on the server.
+In SSH-over-DNS, if the key file already exists, the application offers to replace it, after a confirmation: the old key is lost, so add the new public key to your servers.</li>
 <li><b>Password</b>: kept in the keychain or asked at each connection. Keyboard-interactive authentication (one-time codes) is supported too.</li>
-<li><b>Standard keys</b>: <code>~/.ssh/id_ed25519</code>, <code>id_ecdsa</code>, then <code>id_rsa</code>, like ssh does.</li>
+<li><b>Standard keys</b>: <code>~/.ssh/id_ed25519</code>, <code>id_ecdsa</code>, then <code>id_rsa</code>, like ssh does. On iPhone and iPad, these files are looked for in
+the <code>ssh</code> folder of the application, visible in <i>Files &gt; On My iPhone &gt; SSH-over-DNS</i>.</li>
 </ul>
 <p>Host keys: at the first connection, the application shows the fingerprint of the server key and asks you to check it; it is then remembered
 (trust on first use). If the key changes later, you are warned: it may be an interception, or a reinstalled server.</p>
@@ -99,6 +105,10 @@ resolver. The <i>Log</i> tab tells what the tunnel does.</p>
 <dl>
 <dt>Resolver</dt><dd>By default, the resolver of the system. The resolver weighs the most on the throughput: <i>Measure all</i> tests the usual ones
 (the system's, Google, Cloudflare, Quad9...) and offers the fastest working one. Some networks only let their own resolver through.</dd>
+<dt id="noanswer">When a resolver does not answer</dt><dd>Public resolvers sometimes refuse the queries of an address for a while (Quad9 does it at times), and some networks block them.
+The applications and the Rust command line client retry several times, then say what the resolver answered. In SSH-over-DNS, when no session opens within
+5 seconds, a window tests the other resolvers and shows which ones work: choose one, and the connection starts again with it. In VPN-over-DNS, use <i>Measure all</i>;
+with the command line clients, choose another resolver with <code>-N</code>.</dd>
 <dt>Encoding</dt><dd><i>Auto</i> probes what the resolver lets through: TXT records (raw or base64), AAAA or A records, and the largest working DNS message.
 Force one only when <i>Auto</i> picks badly.</dd>
 <dt>Parallel queries</dt><dd>16 by default. Beyond 400 queries per second, public resolvers throttle the address of our server: higher is not always faster.</dd>

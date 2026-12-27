@@ -29,6 +29,9 @@ struct TunnelsPage: View {
             .padding(24)
             .animation(.smooth, value: app.store.tunnels.map(\.id))
         }
+        #if DEBUG
+        .task { if DebugHooks.env["VOD_NEW_TUNNEL"] == "1" { creating = true } }
+        #endif
         .sheet(item: $editing) { t in TunnelEditor(tunnel: t, isNew: false) { app.saveTunnel($0, previous: t) } }
         .sheet(isPresented: $creating) { TunnelEditor(tunnel: TunnelDef(localPort: 0), isNew: true) { app.saveTunnel($0, previous: nil) } }
         .confirmationDialog("Supprimer le tunnel ?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
@@ -52,6 +55,17 @@ struct TunnelsPage: View {
         Button("+ Nouveau tunnel") { creating = true }.buttonStyle(AccentButtonStyle())
     }
 
+    private func source(_ t: TunnelDef) -> some View {
+        Text(verbatim: "\(t.bindAddress):\(t.localPort)").font(.mono(13)).lineLimit(1).minimumScaleFactor(0.8)
+    }
+
+    private func destination(_ t: TunnelDef) -> some View {
+        HStack(spacing: 6) {
+            Text("→").foregroundStyle(C.dim)
+            Text(verbatim: "\(t.host):\(t.port)").font(.mono(13)).foregroundStyle(C.text2).lineLimit(1).truncationMode(.middle)
+        }
+    }
+
     private func card(_ t: TunnelDef) -> some View {
         let st = app.tunnelStatus[t.id]
         let fs = app.forwardStats[t.label]
@@ -69,10 +83,9 @@ struct TunnelsPage: View {
             HStack(alignment: .center, spacing: 14) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(t.name).font(.system(size: 14, weight: .semibold))
-                    HStack(spacing: 6) {
-                        Text("\(t.bindAddress):\(t.localPort)").font(.mono(13))
-                        Text("→").foregroundStyle(C.dim)
-                        Text("\(t.host):\(t.port)").font(.mono(13)).foregroundStyle(C.text2).lineLimit(1)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 6) { source(t); destination(t) }
+                        VStack(alignment: .leading, spacing: 2) { source(t); destination(t) } // iPhone in portrait
                     }
                     HStack(spacing: 8) {
                         Dot(color: dot)
@@ -137,7 +150,11 @@ private struct TunnelEditor: View {
             }
         }
         .padding(24)
+        #if os(macOS)
         .frame(minWidth: 420, idealWidth: 540)
+        #else
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        #endif
         .background(C.card2)
         .animation(.smooth, value: error)
         .onAppear {

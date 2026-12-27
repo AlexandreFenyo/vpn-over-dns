@@ -1,28 +1,36 @@
 <div class="panel">
 <h2>VPN-over-DNS for macOS</h2>
-<p>Two applications are available on the Mac, with the same features and the same tunnel engine. Choose one:</p>
+<p id="choose">Two applications are available on the Mac, with the same tunnel engine, and the native one is also on the App Store. Choose one:</p>
 <div class="two">
 <div>
-<h3>Native application</h3>
+<h3>SSH-over-DNS, native application</h3>
 <p>Written in SwiftUI, the same application as on <a href="/ios.html">iPhone and iPad</a>: native look, animated interface, menu bar item.</p>
 <p>Apple silicon, macOS 14 (Sonoma) or later.</p>
-<p><a class="btn" href="/download/VPN-over-DNS-Native-3.1.0-macos-arm64.dmg">Download (7.6&nbsp;MB)</a></p>
+<p><a class="btn" href="/download/SSH-over-DNS-3.2.1-macos-arm64.dmg">Download (8.6&nbsp;MB)</a></p>
 </div>
 <div>
-<h3>Desktop application</h3>
+<h3>VPN-over-DNS, desktop application</h3>
 <p>The same application as on <a href="/pc.html">Windows</a>, with the same look everywhere: handy when you use several systems.</p>
 <p>Apple silicon and Intel, macOS 12 (Monterey) or later.</p>
-<p><a class="btn green" href="/download/VPN-over-DNS-GUI-3.1.0-macos.dmg">Download (26.9&nbsp;MB)</a></p>
+<p><a class="btn green" href="/download/VPN-over-DNS-GUI-3.2.1-macos.dmg">Download (29.5&nbsp;MB)</a></p>
 </div>
 </div>
 
-<h3>Installation</h3>
+<h3 id="appstore">On the App Store</h3>
+<p><a class="btn" href="https://apps.apple.com/app/ssh-over-dns/id6842443793">Get SSH-over-DNS on the App Store</a></p>
+<p>On a Mac with Apple silicon, the App Store installs the iPad version of SSH-over-DNS. It is the simplest way: no security warning, automatic updates.
+Two differences with the disk image: it keeps its SSH keys in a folder of its own (import them, or generate a new one) instead of using <code>~/.ssh</code>,
+and it has no menu bar item. Its App Store page says "Not verified for macOS": this version is designed for the iPad first.</p>
+
+<h3>Installation from a disk image</h3>
 <ol>
 <li>Download the disk image and check its SHA-256 checksum (<code>shasum -a 256 FILE.dmg</code>), given on the <a href="/download.html#mac">Download</a> page.</li>
 <li>Open it and drag the application to <i>Applications</i>.</li>
-<li>The applications are not notarized yet: the first time, macOS refuses to open them. Open <i>System Settings &gt; Privacy &amp; Security</i> and click <i>Open Anyway</i>,
+<li>The disk images are not notarized yet: the first time, macOS refuses to open them. Open <i>System Settings &gt; Privacy &amp; Security</i> and click <i>Open Anyway</i>,
 or remove the quarantine attribute in Terminal:
-<pre class="term">$ xattr -d com.apple.quarantine "/Applications/VPN-over-DNS.app"</pre></li>
+<pre class="term">$ xattr -d com.apple.quarantine "/Applications/VPN-over-DNS.app"
+$ xattr -d com.apple.quarantine "/Applications/SSH-over-DNS.app"</pre></li>
+<li>SSH-over-DNS replaces <i>VPN-over-DNS Native</i> (3.1.0): it keeps its settings, and you can delete the old application.</li>
 <li>Choose anonymous access or paste your token, then add your SSH hosts. See the <a href="/doc.html">manual</a>.</li>
 </ol>
 
@@ -36,9 +44,9 @@ and remembered (trust on first use).</p>
 They can start at login (<i>Settings</i>).</p>
 
 <h3>Command line client</h3>
-<p>For scripts and terminals: <a href="/download/vpnoverdns-cli-3.1.0-macos-arm64">vpnoverdns-cli-3.1.0-macos-arm64</a> (Apple silicon, single file):</p>
-<pre class="term">$ chmod +x vpnoverdns-cli-3.1.0-macos-arm64
-$ xattr -d com.apple.quarantine vpnoverdns-cli-3.1.0-macos-arm64
-$ ./vpnoverdns-cli-3.1.0-macos-arm64 -A -S your.server -o "-l user"</pre>
+<p>For scripts and terminals: <a href="/download/vpnoverdns-cli-3.2.1-macos-arm64">vpnoverdns-cli-3.2.1-macos-arm64</a> (Apple silicon, single file):</p>
+<pre class="term">$ chmod +x vpnoverdns-cli-3.2.1-macos-arm64
+$ xattr -d com.apple.quarantine vpnoverdns-cli-3.2.1-macos-arm64
+$ ./vpnoverdns-cli-3.2.1-macos-arm64 -A -S your.server -o "-l user"</pre>
 <p>The Perl client runs too, with the Perl shipped with macOS: see <a href="/perl.html">Unix/Linux</a>.</p>
 </div>

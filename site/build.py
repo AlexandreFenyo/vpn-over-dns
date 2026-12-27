@@ -91,6 +91,8 @@ BOTTOM = """</div>
 <h3>On 27th December 2026</h3>
 <p><b>SSH-over-DNS is on the App Store</b>
 The application for iPhone and iPad is available, free: <a href="https://apps.apple.com/app/ssh-over-dns/id6842443793">SSH-over-DNS on the App Store</a>. See <a href="/ios.html">iPhone &amp; iPad</a>.</p>
+<p><b>Version 3.2.1 for Windows and macOS</b>
+Applications in 49 languages, better resistance to resolvers that refuse queries. See <a href="/download.html">Download</a>.</p>
 <h3>On 2nd December 2026</h3>
 <p><b>Version 3.1: native apps for iPhone, iPad and Mac</b>
 A new native application (SwiftUI) joins the desktop application, and the direct SSH mode skips the DNS when the network is routed.
@@ -100,7 +102,7 @@ See <a href="/download.html">Download</a>.</p>
 Built-in SSH terminals, permanent tunnels and a speedometer, portable: no installation needed.</p>
 <h3>November 2026</h3>
 <p><b>New server, protocol v3</b>
-The service is back, 10 to 30 times faster than before. Old clients still work.</p>
+The service is back, 10 to 30 times faster than before.</p>
 <h3>On 31st July 2016</h3>
 <p><b>Server and clients are open-source: GPLv3</b>
 Explore the source tree on <a href="https://github.com/AlexandreFenyo/vpn-over-dns">GitHub</a>.</p>

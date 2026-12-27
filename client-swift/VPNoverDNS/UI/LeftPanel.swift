@@ -199,9 +199,9 @@ struct LeftPanel: View {
                     let n = Int(app.forwardStats[t.label]?.active ?? 0)
                     HStack(spacing: 8) {
                         Dot(color: n > 0 ? C.green : C.blue).animation(.smooth, value: n)
-                        Text(":\(app.tunnelStatus[t.id]?.localPort ?? 0)").font(.mono(13))
+                        Text(verbatim: ":\(app.tunnelStatus[t.id]?.localPort ?? 0)").font(.mono(13))
                         Text("→").foregroundStyle(C.dim)
-                        Text("\(t.host):\(t.port)").font(.system(size: 13)).foregroundStyle(C.text2).lineLimit(1)
+                        Text(verbatim: "\(t.host):\(t.port)").font(.system(size: 13)).foregroundStyle(C.text2).lineLimit(1)
                         Spacer()
                         Text(n == 0 ? L("en écoute") : L("\(n) connexions")).font(.system(size: 12)).foregroundStyle(C.muted)
                             .contentTransition(.numericText())

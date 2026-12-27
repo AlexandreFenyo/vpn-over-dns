@@ -8,6 +8,9 @@ import SwiftUI
 ///   VOD_SHOTS=dir                      macOS: PNG of the window every VOD_SHOT_EVERY seconds (default 4), VOD_SHOT_COUNT times (6)
 ///   VOD_TAB=hosts|tunnels|settings|log selects a tab at launch
 ///   VOD_TAB_AFTER=tab                  that tab a few seconds after VOD_TYPE (VOD_TAB_AFTER_WAIT, default 6)
+///   VOD_FORM=open|forward|key          iPhone: opens the first host (and adds a forwarding / chooses the key authentication)
+///   VOD_FORM_AT=center|bottom          the part of that form shown
+///   VOD_NEW_TUNNEL=1                   opens the new tunnel sheet (with VOD_TAB=tunnels)
 ///   VOD_TOKEN=vod3_...                 saves this token and leaves the anonymous mode (empty: removes the token)
 @MainActor
 enum DebugHooks {

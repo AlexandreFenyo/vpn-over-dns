@@ -70,6 +70,11 @@ struct HostsPage: View {
                 .animation(.smooth(duration: 0.3), value: selected)
             }
         }
+        #if DEBUG
+        .task { // VOD_FORM: opens the first host
+            if DebugHooks.env["VOD_FORM"] != nil, compact, path.isEmpty, let h = app.store.hosts.first { path = [h.id] }
+        }
+        #endif
         .confirmationDialog("Supprimer l’hôte ?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                             titleVisibility: .visible) {
             Button("Supprimer", role: .destructive) {
@@ -218,6 +223,7 @@ struct HostForm: View {
         VStack(spacing: 0) {
             header
             ScrollView { form.padding(EdgeInsets(top: 18, leading: 24, bottom: 24, trailing: 24)) }
+                .defaultScrollAnchor(debugAnchor)
         }
         .onAppear(perform: load)
         .onChange(of: h) { _, _ in touch() }
@@ -245,6 +251,14 @@ struct HostForm: View {
         if app.hostDrafts[host.id] == nil { secret = savedSecrets[isPassword] ?? "" }
         publicKey = AppState.publicKey(h.keyPath)
         loaded = true
+        #if DEBUG
+        // VOD_FORM=forward: adds a forwarding (and scrolls to it); key: the key authentication
+        switch DebugHooks.env["VOD_FORM"] {
+        case "forward": Task { try? await Task.sleep(for: .seconds(1)); withAnimation(.smooth) { h.forwards.append(SshForward()) } }
+        case "key": h.auth = "key"
+        default: break
+        }
+        #endif
     }
 
     /// After each change: the form is "modified" only while it differs from the saved host.
@@ -275,6 +289,15 @@ struct HostForm: View {
         app.showToast(L("Hôte « \(h.title) » enregistré"))
     }
 
+    /// Development only: VOD_FORM_AT=center|bottom, the part of the form shown at launch.
+    private var debugAnchor: UnitPoint? {
+        #if DEBUG
+        switch DebugHooks.env["VOD_FORM_AT"] { case "center": return .center; case "bottom": return .bottom; default: return nil }
+        #else
+        return nil
+        #endif
+    }
+
     // MARK: header
 
     private var header: some View {
@@ -291,20 +314,13 @@ struct HostForm: View {
                 if !dirty { openButton(openMissing).transition(.opacity) }
             }
             if dirty {
-                HStack(spacing: 8) {
-                    Spacer(minLength: 0)
-                    openButton(openMissing)
-                    Button("Annuler") {
-                        app.hostDrafts[h.id] = nil
-                        withAnimation(.smooth) { onCancel() }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { Spacer(minLength: 0); openButton(openMissing); cancelButton; saveButton }
+                    VStack(alignment: .trailing, spacing: 8) {
+                        openButton(openMissing)
+                        HStack(spacing: 8) { cancelButton; saveButton }
                     }
-                    .buttonStyle(OutlineButtonStyle())
-                    .help("Annuler les modifications : le formulaire revient aux réglages enregistrés")
-                    Button("Enregistrer") { withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { save() } }
-                        .buttonStyle(AccentButtonStyle())
-                        .disabled(!missing.isEmpty)
-                        .help(missing.isEmpty ? "" : L("À remplir avant d’enregistrer : \(missing.joined(separator: ", "))"))
-                        .keyboardShortcut("s", modifiers: .command)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
                 }
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
@@ -312,6 +328,23 @@ struct HostForm: View {
         .padding(EdgeInsets(top: 18, leading: 24, bottom: 14, trailing: 24))
         .overlay(alignment: .bottom) { Rectangle().fill(C.border).frame(height: 1) }
         .animation(.spring(response: 0.42, dampingFraction: 0.82), value: dirty)
+    }
+
+    private var cancelButton: some View {
+        Button("Annuler") {
+            app.hostDrafts[h.id] = nil
+            withAnimation(.smooth) { onCancel() }
+        }
+        .buttonStyle(OutlineButtonStyle())
+        .help("Annuler les modifications : le formulaire revient aux réglages enregistrés")
+    }
+
+    private var saveButton: some View {
+        Button("Enregistrer") { withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { save() } }
+            .buttonStyle(AccentButtonStyle())
+            .disabled(!missing.isEmpty)
+            .help(missing.isEmpty ? "" : L("À remplir avant d’enregistrer : \(missing.joined(separator: ", "))"))
+            .keyboardShortcut("s", modifiers: .command)
     }
 
     /// One button: "Ouvrir un terminal" (accent) turns into "… sans enregistrer" (outlined) while changes are pending.
@@ -594,21 +627,31 @@ private struct ForwardRow: View {
     @State private var targetPort = ""
 
     var body: some View {
-        HStack(spacing: 8) {
-            Picker("Type", selection: $f.type) {
-                Text("Locale -L").tag("L")
-                Text("Distante -R").tag("R")
+        // The ideal widths are fixed: the choice depends on the room available, never on the text typed (a switch would lose the focus).
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                typePicker.frame(width: 130)
+                listenField.frame(minWidth: 70, idealWidth: 70)
+                Text("→").foregroundStyle(C.dim)
+                targetField.frame(minWidth: 120, idealWidth: 120)
+                targetPortField.frame(minWidth: 70, idealWidth: 70)
+                removeButton
             }
-            .labelsHidden().frame(width: 130)
-            FieldBox(text: $listen, hint: "port", mono: true, missing: !SshForward.validPort(f.listenPort), problem: "Port de 1 à 65535")
-                .frame(minWidth: 70)
-            Text("→").foregroundStyle(C.dim)
-            FieldBox(text: $target, hint: "hôte de destination", mono: true, missing: !SshForward.validHost(f.targetHost),
-                     problem: f.targetHost.trimmed.isEmpty ? "Obligatoire" : "L’hôte seul : le port va dans le champ de droite")
-                .frame(minWidth: 120)
-            FieldBox(text: $targetPort, hint: "port", mono: true, missing: !SshForward.validPort(f.targetPort), problem: "Port de 1 à 65535")
-                .frame(minWidth: 70)
-            Button(action: remove) { Image(systemName: "xmark") }.buttonStyle(.plain).foregroundStyle(C.muted).help("Supprimer la redirection")
+            // iPhone in portrait: two lines
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    typePicker.fixedSize()
+                    listenField
+                    removeButton.padding(.leading, 4)
+                }
+                HStack(spacing: 8) {
+                    Text("→").foregroundStyle(C.dim)
+                    targetField
+                    targetPortField.frame(width: 92)
+                }
+            }
+            .padding(10)
+            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(C.border))
         }
         .onAppear {
             listen = f.listenPort == 0 ? "" : "\(f.listenPort)"
@@ -618,5 +661,30 @@ private struct ForwardRow: View {
         .onChange(of: listen) { _, v in f.listenPort = Int(v.trimmed) ?? 0 }
         .onChange(of: target) { _, v in f.targetHost = v.trimmed }
         .onChange(of: targetPort) { _, v in f.targetPort = Int(v.trimmed) ?? 0 }
+    }
+
+    private var typePicker: some View {
+        Picker("Type", selection: $f.type) {
+            Text("Locale -L").tag("L")
+            Text("Distante -R").tag("R")
+        }
+        .labelsHidden()
+    }
+
+    private var listenField: some View {
+        FieldBox(text: $listen, hint: "port", mono: true, missing: !SshForward.validPort(f.listenPort), problem: "Port de 1 à 65535")
+    }
+
+    private var targetField: some View {
+        FieldBox(text: $target, hint: "hôte de destination", mono: true, missing: !SshForward.validHost(f.targetHost),
+                 problem: f.targetHost.trimmed.isEmpty ? "Obligatoire" : "L’hôte seul : le port va dans le champ de droite")
+    }
+
+    private var targetPortField: some View {
+        FieldBox(text: $targetPort, hint: "port", mono: true, missing: !SshForward.validPort(f.targetPort), problem: "Port de 1 à 65535")
+    }
+
+    private var removeButton: some View {
+        Button(action: remove) { Image(systemName: "xmark") }.buttonStyle(.plain).foregroundStyle(C.muted).help("Supprimer la redirection")
     }
 }
